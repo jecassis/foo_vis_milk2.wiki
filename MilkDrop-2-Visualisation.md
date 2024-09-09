@@ -579,29 +579,7 @@ If you are doing shows using live audio, and if you have a multiple monitor setu
 
 ## 9. Acknowledgements
 
-A very special thanks and triple word scores out to Francis Gastellu and Justin Frankel for the use of their quite-excellent realtime mathematical expression evaluation library, evallib.
-
-A huge thanks to Rovastar for running milkdrop.co.uk and all of the work and passion he has put into making MilkDrop great.
-
-Also, a super special thanks go out to the following preset authors for their excellent artistic and mathematical work:
-
-Aderrasi  
-Bill Melgren  
-Che  
-CTho  
-Idiot  
-Illusion  
-Krash  
-Mstress  
-Rovastar  
-Rozzor  
-Studiomusic  
-Telek  
-Tobias Wolf Boi  
-Unchained  
-Zylot
-
-...and to everyone else who has contributed.
+Thank you to everyone who has contributed.
 
 *foo_vis_milk2* is released under the Mozilla Public License (MPL) version 2.0. Component source code can be obtained from:
 
@@ -618,8 +596,47 @@ Zylot
 
 ## 10. Version History
 
-**MILKDROP 2.1 (February 2009)**  
-a Winamp visualization plug-in by Ryan Geiss  
-copyright (c) 2001-2009 Nullsoft, Inc.
+**_foo_vis_milk2_**  
+[0.0.299-alpha](https://github.com/jecassis/foo_vis_milk2/releases/tag/v0.0.299-alpha) - 2024-09-08  
+0.0.260-alpha - 2024-08-18  
+0.0.250-alpha - 2024-08-16  
+0.0.230-alpha - 2024-02-20  
+0.0.229-alpha - 2024-02-14  
+0.0.227-alpha - 2024-02-05  
+0.0.226-alpha - 2024-02-04  
+0.0.225-alpha - 2024-02-02
+
+***
+
+**MILKDROP**  
+&nbsp;&nbsp;&nbsp;&nbsp;a Winamp visualization plug-in by Ryan Geiss  
+&nbsp;&nbsp;&nbsp;&nbsp;copyright (c) 2001-2013 Nullsoft, Inc.  
+2.25c - 15 May 2013  
+2.2 - November 2009  
+2.1 - January 2009  
+2.0e - August 2008  
+2.0d - January 2008  
+2.0c - December 2007 (bundled with Winamp 5.51)  
+2.0 - 10 October 2007 (bundled with Winamp 5.5)  
+1.04L - 04 May 2007  
+1.04d - 13 February 2007  
+1.04c - 21 June 2006  
+1.04b - 10 October 2003  
+1.04 - 31 July 2003  
+1.03 final - 19 June 2002  
+1.03 beta 3 - 15 May 2002  
+1.03 beta 2 - 1 May 2002  
+1.02 - 2/7/02  
+1.01 - 12/7/01  
+1.0 - 10/30/01  
+0.99g - 9/11/01  
+0.99f - 8/22/01  
+0.99e - 7/5/01  
+0.99d - 6/5/01  
+0.99c - 5/21/01  
+0.99b - 5/16/01  
+0.99 - 5/11/01  
+
+---
 
 [return to top](#wiki-wrapper)
