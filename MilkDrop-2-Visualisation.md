@@ -219,7 +219,7 @@ SHADERS
    and modify the code.
 ```
 
-Note that there are more keys available, but because many are only relevant to people designing their own presets, they are listed in the [preset authoring guide](milkdrop_preset_authoring.html) instead.
+Note that there are more keys available, but because many are only relevant to people designing their own presets, they are listed in the [preset authoring guide](https://github.com/jecassis/foo_vis_milk2/wiki/MilkDrop-Preset-Authoring-Guide) instead.
 
 ### 4.b. Preferences Page
 
@@ -229,7 +229,7 @@ Once in the preferences page, tooltips guide you on the purpose of each setting.
 
 ### 4.c. Preset Authoring
 
-See the [MilkDrop Preset Authoring](milkdrop_preset_authoring.html) document for instructions on how to create and save your own presets.
+See the [preset authoring guide](https://github.com/jecassis/foo_vis_milk2/wiki/MilkDrop-Preset-Authoring-Guide) for instructions on how to create and save your own presets.
 
 ### 4.d. Rating System
 
@@ -622,4 +622,4 @@ Zylot
 a Winamp visualization plug-in by Ryan Geiss  
 copyright (c) 2001-2009 Nullsoft, Inc.
 
-[return to top](#milkdrop-2-visualisation)
+[return to top](#wiki-wrapper)
