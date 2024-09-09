@@ -1,5 +1,3 @@
-# MilkDrop 2 Visualisation
-
 *foo_vis_milk2* is a [foobar2000](https://www.foobar2000.org/) component that ports Winamp's MilkDrop 2 music visualizer. It additionally migrates rendering from DirectX 9 to DirectX 11.
 
 ## What is MilkDrop?
@@ -10,7 +8,7 @@
 
 ## Why *foo_vis_milk*?
 
-The **Milkdrop 2** dynamically-linked library (DLL) [called *vis_milk2.dll*] requires both installing Winamp and the legacy DirectX runtime. Porting the library to DirectX 11 allows the visualization to be used with the DirectX runtimes included with Windows since version 7 SP1 and take advantage of better hardware rendering on modern GPUs. DirectX 11.1 in *foo_vis_milk* is a collection of multimedia application programming interfaces (APIs) which includes Direct3D 11.1, DXGI 1.6, Direct2D 1.1, and DirectWrite 1.1. Further, *foo_vis_milk* runs on both 32- and 64-bit operating systems and on Intel and ARM instruction set architectures (ISAs) and, importantly, leverages foobar2000's rich feature set and extensibility.
+The **Milkdrop 2** dynamically-linked library (DLL) [called *vis_milk2.dll*] requires both installing Winamp and the legacy DirectX runtime. Porting the library to DirectX 11 allows the visualization to be used with the DirectX runtimes included with Windows since version 7 SP1 and take advantage of better hardware rendering on modern GPUs. DirectX 11.1 in *foo_vis_milk* refers to a collection of multimedia application programming interfaces (APIs) which includes Direct3D 11.1, DXGI 1.6, Direct2D 1.1, and DirectWrite 1.1 included with Windows. Further, *foo_vis_milk* runs on both 32- and 64-bit operating systems (OSes) and on Intel and ARM instruction set architectures (ISAs) and, importantly, leverages foobar2000's rich feature set and extensibility.
 
 ### Useful *foo_vis_milk2* Links
 
@@ -43,8 +41,8 @@ The **Milkdrop 2** dynamically-linked library (DLL) [called *vis_milk2.dll*] req
 
 ## 1. Requirements
 
-1. foobar2000 2.0 or later ([https://www.foobar2000.org/](https://www.foobar2000.org/)).
-2. Windows 7 SP1 or later for [DirectX 11.1](https://learn.microsoft.com/en-us/windows/win32/directx). Uses DirectX 11.1 (Direct3D 11.1, DXGI 1.6, Direct2D 1.1, DirectWrite 1.1) for rendering.
+1. [foobar2000](https://www.foobar2000.org/) 2.0 or later.
+2. Windows 7 SP1 or later for [DirectX 11.1](https://learn.microsoft.com/en-us/windows/win32/directx). The component renders using Direct3D 11.1, DXGI 1.6, Direct2D 1.1 and DirectWrite 1.1.
 3. Hardware-based 3D graphics acceleration (i.e., a video card with 3D support) supporting DirectX 9 with at least 8 MB of video memory.
 4. MilkDrop presets.
 
@@ -52,8 +50,8 @@ The **Milkdrop 2** dynamically-linked library (DLL) [called *vis_milk2.dll*] req
 
 *foo_vis_milk2* can be downloaded from the [foobar2000 component browser](https://www.foobar2000.org/components/view/foo_vis_milk2). To install it:
 
-- Download [foobar2000](https://www.foobar2000.org/download) and install.
-- Import `foo_vis_milk2.fbk2-component` into foobar2000 using the "_File > Preferences > Components > Install..._" menu item and restart foobar2000 when prompted.
+- Download [foobar2000](https://www.foobar2000.org/download) and install it.
+- Import `foo_vis_milk2.fbk2-component` into foobar2000 using the _File > Preferences > Components > Install..._ menu item and restart foobar2000 when prompted.
 - Download and extract presets into this component's directory of foobar2000. This should be `<foobar2000 install folder>\profile\milkdrop2\presets`.
 - Textures can also be added to `<foobar2000 install folder>\profile\milkdrop2\textures` and referenced in their accompanying configuration file `<foobar2000 install folder>\profile\milkdrop2\milk2_img.ini`.
 - Custom messages can be entered into `<foobar2000 install folder>\profile\milkdrop2\milk2_msg.ini`.
@@ -64,9 +62,9 @@ Once *foo_vis_milk2* is installed, launch it. Use _View > Visualizations > MilkD
 
 Quick Tips:
 
-- To go fullscreen, double-click on the visualizer itself.
+- To go fullscreen, double-click on the visualizer window.
 - To configure MilkDrop's options find the MilkDrop preferences page under _File > Preferences > Visualisations > MilkDrop_ or right click the visualizer and select _Launch Preferences Page_.
-- Rigth click the visualizer for more options in the context menu.
+- Right click the visualizer for more options in the context menu.
 
 If you have trouble getting MilkDrop to run properly after installation, try installing recent WHQL drivers for your video card. See the [troubleshooting](#5-troubleshooting) section of the documentation for more information.
 
@@ -88,7 +86,7 @@ When you run MilkDrop fullscreen, it runs in ["immersive" fullscreen](https://wa
 
 ### b) Canvas Stretch
 
-This option lets you trade resolution (crispness) for speed. If MilkDrop runs too slow, in any mode (windowed/fullscreen), try cranking up the canvas stretch to, say, 1.5X or 2X. The image will not look as crisp, but MilkDrop will probably run much faster (assuming that the graphics chip was the bottleneck).
+This option lets you trade resolution (crispness) for speed. If MilkDrop runs too slow, in any mode (windowed/fullscreen), try cranking up the canvas stretch to, say, 1.5X or 2X. The image will not look as crisp, but MilkDrop will probably run much faster (assuming that the graphics processor (GPU) was the bottleneck).
 
 ### c) Mesh Size
 
@@ -96,16 +94,11 @@ This is the main option that affects how much processor (CPU) MilkDrop uses. If 
 
 ### d) Maximum Frame Rate
 
-Most LCD screens usually run at a fixed frequency only - usually 60 Hz - meaning that they update the screen 60 times per second. However, sometimes the video driver reports that it supports other refresh rates, such as 72, 75, 85, etc... It is strongly recommended that (for fullscreen mode and for Windows in general) you choose a display mode with a 60 Hz refresh rate, for the smoothest possible animation. For this component, you will also want to choose maximum framerates that divide evenly into 60 - such as 60, 30, 20, 15, 12, 10, 6, 5, and so on - so that the number of times the LCD shows each frame of animation remains constant, resulting in the smoothest possible animation.
+Most screens usually run at a fixed frequency only—usually 60 Hz—meaning that they update the screen 60 times per second. For this component, you will also want to choose maximum framerates that divide evenly into 60 - such as 60, 30, 20, 15, 12, 10, 6, 5, and so on - so that the number of times the LCD shows each frame of animation remains constant, resulting in the smoothest possible animation. If you have a variable refresh rate screen (VRR), set the _Allow Page Tearing_ option.
 
-### e) Color (Bit) Depth: 16 or 32?
+### e) Color (Bit) Depth
 
-The answer, nowadays, is a resounding "32". Video memory is plentiful these days; use 32 bit color, for both your Windows desktop (...so that MilkDrop's windowed mode can
-run at 32 bits) and for MilkDrop's Fullscreen Display Mode setting (where "B8G8R8A8" denotes 32 bits). In fact Windows 10 or later runs 32-bit only.
-
-Some ancient video cards don't have enough memory to run MilkDrop properly (or smoothly) in 32 bits, though; you might want to try 16-bit color if your card has less than 32 MB of video memory, if you are using a laptop, or if your video card is significantly old. In the MilkDrop config panel, 16-bit modes show up as "555" or "565".
-
-Windows 32-bit, runs with Gamma set to 2.2. Consequently, the 16-bit color Brightness slider has been removed. [The goal is to make the image as bright as possible, without oversaturating it (washing it out, often to bright pink or white). This setting also varies for different cards, depending on how the card rounds color values, so we recommend seeing how bright you can set the slider (closer to '0') without oversaturating the image. Usually, a setting of '0' or '2' works the best.]
+Windows 10 and onwards runs exclusively with 32-bit color with gamma set to 2.2. Consequently, the 16-bit color Brightness slider has been removed. Its use was to find the setting that would make the image as bright as possible, without oversaturating it (washing it out, often to bright pink or white). This setting varied for different GPUs, depending on their color values rounding. The recommendation was seeing how bright you can set the slider (closer to '0') without oversaturating the image. Usually, a setting of '0' or '2' worked the best.
 
 ## 4. Usage
 
@@ -230,7 +223,7 @@ Note that there are more keys available, but because many are only relevant to p
 
 ### 4.b. Preferences Page
 
-The preferences page lets you customize the way MilkDrop runs. To learn how to get to the configuration panel, see the [Installation](#2-installation) section above.
+The preferences page lets you customize the way MilkDrop runs. To learn how to get to the preferences page, see the [installation](#2-installation) section above.
 
 Once in the preferences page, tooltips guide you on the purpose of each setting. Just hover the mouse over the setting to see it.
 
@@ -253,7 +246,7 @@ Here's a recommended interpretation of the numeric values:
 4 = good  
 5 = downright stimulating
 
-If a preset seems "lost" because its rating is 0 and it won't ever come back, you can always load it up by hitting `L` to bring up the 'Load Preset' menu. Then find the preset you want, load it (with `ENTER`) and hitting `+` to update its rating.
+If a preset seems "lost" because its rating is 0 and it won't ever come back, you can always load it up by hitting `L` to bring up the "Load Preset" menu. Then find the preset you want, load it (with `ENTER`) and hitting `+` to update its rating.
 
 ### 4.e. Custom Messages
 
@@ -266,13 +259,12 @@ The "Custom Message" feature of MilkDrop allows you to display short text messag
 You can save up to 100 messages in the file `milk2_msg.ini` under the `profile\milkdrop2\` directory inside the foobar2000 installation location. To open this file, go to the Milkdrop Preferences Page screen (`CTRL + P`) and click the _Edit Custom Messages_ button. Or, you can just edit it
 manually; it's plain text.
 
-The first thing you see when you open the file is a bunch of lines that start with two forward slashes (`//`). These are comment lines, and they explain the syntax for adding a font or a message to the file. This is your main reference for finding out what all the parameters do for the fonts and messages; it is recommended that you leave this information in the file, although it can be removed or (modified) and the messages will
+The first thing you see when you open the file is a bunch of lines that start with two forward slashes (`//`). These are comment lines, and they explain the syntax for adding a font or a message to the file. This is your main reference for finding out what all the parameters do for the fonts and messages; it is recommended that you leave this information in the file, although it can be removed (or modified) and the messages will
 still work.
 
-After the comments come first the fonts, then the messages. The fonts are simply a way to specify a typeface, bold state, italics state, and red/green/blue color for the font. You can configure up to 16 fonts like this (numbered 00-15). These fonts will serve as template fonts for the custom messages.
+After the comments the fonts are defined first, then the messages. The fonts are simply a way to specify a typeface, bold state, italics state, and red/green/blue color for the font. You can configure up to 16 fonts (numbered 00-15) this way. These fonts will serve as template fonts for the custom messages.
 
-The next section is the actual messages. Each one has a text message (the `text` parameter) that will be shown to the user, and each one references one of the 16 fonts that were defined in the previous section. You can also specify the size (`size`), position (`x`, `y`), a growth factor (`growth`) that will grow/shrink the message over its lifetime, the number of seconds to show the message (`time`), and the fraction of that
-time that is spent fading in (`fade`).
+The next section is the actual messages. Each one has a text message (the `text` parameter) that will be shown to the user, and each one references one of the 16 fonts that were defined in the previous section. You can also specify the size (`size`), position (`x`, `y`), a growth factor (`growth`) that will grow/shrink the message over its lifetime, the number of seconds to show the message (`time`), and the fraction of that time that is spent fading in (`fade`).
 
 You can also randomize some of these values: `randx` and `randy` will randomly perturb the (x,y) coordinates every time the message is shown to the user, and `randr`, `randg` and `randb` will randomly perturb the (r,g,b) colors in the same way.
 
@@ -289,7 +281,7 @@ The manual way is to type in the two-digit code (00-99) of the message while Mil
 
 > Note: you can't use the numeric keypad for message selection. Use the number row near the top of the keyboard.
 
-Note that if you change the `milk2_msg.ini` file while MilkDrop is running, you will not be able to see the changes until you hit `F7`, which tells MilkDrop to re-read the file from disk.
+Note that if you change the `milk2_msg.ini` file while MilkDrop is running, you will not be able to see the changes until you hit `Y` then `F7`, which tells MilkDrop to re-read the file from disk.
 
 ### 4.f. Sprites
 
@@ -298,7 +290,7 @@ Note that if you change the `milk2_msg.ini` file while MilkDrop is running, you 
 The "Sprite" feature of MilkDrop allows you to display any image of your choice in the foreground (on top of MilkDrop) while it runs. The sprites can fade in and out, move around, respond to the music, and so on. You define them in the file `milk2_img.ini` under the `profile\milkdrop2\` directory inside the foobar2000 installation location—much like you define custom messages—each having an identifying code number from 00 through 99 (used
 to invoke them). However, the way the individual sprites are defined is different; _you write code for them_, instead of just setting parameter values. This is a little bit tougher to do (it's very much like preset authoring), but adds a great deal of flexibility to what you can do with the sprites.
 
-For album art, define a `img100` entry. Here is an example for a spinning animation:
+For *album art*, specifically, define a `img100` entry. Here is an example for a spinning animation:
 
 ```ini
 [img100]
@@ -315,8 +307,7 @@ code_6=a = a * 0.03 + 0.10 * new_alpha;
 
 You can define up to 100 sprites in `milk2_img.ini`. To open this file, go to the Milkdrop Preferences Page screen (`CTRL+P`) and click the _Edit Sprites_ button. Or, you can just edit it manually; it's plain text.
 
-The first thing you see when you open the file is a bunch of lines that start with two forward slashes (`//`). These are comment lines, and they explain the syntax for creating a sprite. This is your main reference for finding out what all the parameters do for the fonts and messages; it is recommended that you leave this information in the file, although it can be removed
-(or modified) and the sprites will still work.
+The first thing you see when you open the file is a bunch of lines that start with two forward slashes (`//`). These are comment lines, and they explain the syntax for creating a sprite. This is your main reference for finding out what all the parameters do for the fonts and messages; it is recommended that you leave this information in the file, although it can be removed (or modified) and the sprites will still work.
 
 After the comments come the sprite definitions. Each sprite is made up of one parameter that indicates the image file to use (this is the 'img=...' line), and two types of code: initialization code, and regular code.
 
@@ -328,7 +319,7 @@ See the comments included in the `milk2_img.ini` for full details and examples o
 
 #### INVOCATION AND USAGE
 
-There is currently only one way to invoke sprites: manually. To do this, first press `K` to enter "sprite mode" (while running MilkDrop). Now, whenever you type in a two-digit code (00-99), MilkDrop will try to find and launch the sprite you've requested, from the `milk2_img.ini` file. If there is an error, it will display an error message in the upper-right corner. Note that to enter the two-digit code.
+There is currently only one way to invoke sprites (other than album art): manually. To do this, first press `K` to enter "sprite mode" (while running MilkDrop). Now, whenever you type in a two-digit code (00-99), MilkDrop will try to find and launch the sprite you've requested, from the `milk2_img.ini` file. If there is an error, it will display an error message in the upper-right corner.
 
 > Note: you can't use the numeric keypad for message selection. Use the number row near the top of the keyboard.
 
@@ -338,72 +329,70 @@ If you want to clear sprites by their 2-digit code, press `SHIFT + K` to enter "
 
 ## 5. TROUBLESHOOTING
 
-If MilkDrop has a critical problem (e.g. fails to load, freezes, etc.) or if the image is distorted, torn, corrupted, or all one solid color,
+If MilkDrop has a critical problem (e.g., fails to load, freezes, etc...) or if the image is distorted, torn, corrupted, or all one solid color,
 try the following two suggestions to resolve the problem. In 90% of these cases it can be fixed. If you have a different problem, scroll down past this part and try to find the appropriate symptom and its solution.
 
-1.  UPDATE YOUR VIDEO DRIVER, OR TRY OTHER DRIVERS  
-Almost all display problems are caused by buggy video drivers!  
-A "driver" is a piece of software that translates graphics-related commands from programs, like MilkDrop, into the native language of your specific graphics hardware.  
-In general, it's a very good idea to use only Microsoft-certified WHQL drivers for your video card.
+1. CHANGE THE PRESET  
+Some presets might contain errors or use features that are no longer supported. So, using a different one might make the errors disappear.
 
-2.  \[RE\]INSTALL THE COMPONENT  
+2. \[RE\]INSTALL THE COMPONENT  
 If you're having a non-critical problem, browse the following list of common problems and their causes and solutions. Note that for each symptom-cause-solution block, there can be multiple symptoms with the same cause and solution, and the same symptom might be listed in multiple blocks.  
 If the solutions below don't work for you, please visit the forums at [Hydrogen Audio](https://hydrogenaud.io/index.php/topic,125418.0.html), where you can read the most recent troubleshooting issues and solutions.
 
+3. UPDATE YOUR VIDEO DRIVER
+Almost all display problems are caused by buggy video drivers!  
+A "driver" is a piece of software that translates graphics-related commands from programs, like MilkDrop, into the native language of your specific graphics hardware. Use only Microsoft-certified WHQL drivers for your video card.
+
 ### ENTRY 1
 
-#### SYMPTOM:
+#### SYMPTOM
 
-- Any error message saying "Failed to create ..." or "not enough memory...", or only a portion of the screen displays correctly; the rest is either filled with garbage or badly flickering
+- Any error message saying "Failed to create ..." or "Not enough memory...", or only a portion of the screen displays correctly; the rest is either filled with garbage or badly flickering.
 
-#### CAUSE:
+#### CAUSE
 
 1. Your video card might not have enough memory to run MilkDrop at the resolution (screen width and height) you've picked,
 2. Your drivers might be out of date,
-3. you might need to reinstall DirectX (very very rare), or
-4. your graphics card might be to crappy to _actually_ run pixel shaders well.
+3. You might need to reinstall DirectX (very, very rare), or
+4. Your graphics card might be too crappy to _actually_ run pixel shaders well.
 
-#### SOLUTION:
+#### SOLUTION
 
 1. To battle video memory problems:  
-Go to the config panel and try smaller video modes (e.g., 320x240 is smaller than 640x480). Even better is to try a lower color bit depth; if you'd selected a 32-bit ("8888") video mode before, try a 16- ("565" or "555") or 24-bit ("888") one, for example. Note that it might only work in one of them; so make sure you try them all. Trying these things is especially important on laptops with limited video memory, or older video cards with a small amount of video memory.  
-Finally, you can try locking the texture size (or "canvas size") to 256x256 pixels, just to see if that fixes the problem. If it does, try using a smaller fullscreen video mode to free up some memory, or if running windowed, close other graphics-hungry applications.
-
-2. See below.
-
-3. For instructions on how to reinstall DirectX or update drivers, [go here](#5-troubleshooting).
-
-4. Go to the MilkDrop config panel (hit ALT + K) and on the second tab, in the "Pixel Shaders" box, select "None." Now does MilkDrop run ok? If so, your video card probably just can't reliably run pixel shaders, due to either inferior hardware, or it could be the driver. You can always try setting "Pixel Shaders" back to "Auto" and then installing a newer (preferably WHQL) video driver.
+You can try locking the texture size (or "canvas size") to 256x256 pixels, just to see if that fixes the problem. If it does, try to close other graphics-hungry applications.
+<!--
+2. Go to the MilkDrop Preferences Page (`CTRL + P`) and in the _Pixel Shaders_ box, select "None". Now, does MilkDrop run OK? If so, your video card probably just can't reliably run pixel shaders, due to either inferior hardware, or it could be the driver. You can always try setting _Pixel Shaders_ back to "Auto" and then installing a newer WHQL video driver. -->
 
 ### ENTRY 2
 
-#### SYMPTOM:
+#### SYMPTOM
 
-- When I go to the Load Preset menu ('L') in MilkDrop, some of the presets on disk are missing.
-- I downloaded some new presets and put them in my Plugins\\MilkDrop2\\Presets directory, but I can't access them from within MilkDrop.
+- When I go to the Load Preset menu (`L`) in MilkDrop, some of the presets on disk are missing.
+- I put new presets in `<foobar2000 install folder>\profile\milkdrop2\presets` directory, but I can't access them from within MilkDrop.
 
-#### CAUSE:
+#### CAUSE
 
 You probably have an older video card that can't handle the pixel shaders needed to run some of the presets. MilkDrop automatically hides any presets from you that you can't run.
 
-#### SOLUTION:
+#### SOLUTION
 
-- You could buy a new graphics card - one that meets the minimum recommendation for MilkDrop 2. These cost less than $40.
-- You could try forcing MilkDrop to try to run these presets. Sometimes MilkDrop just hides them from you because it predicts they will run horribly slow on your graphics card; in case it is wrong about that, try this. Go into the MilkDrop config panel (ALT + K) and go to the Additional Settings tab. Under the "Pixel Shaders" option, change it from "Auto" to "Shader Model 2" or "Shader Model 3". Then try to run MilkDrop and see if the presets appear. If they do, you're in luck; if they don't, your GPU really doesn't support those shader models.
+- This should be incredibly rare in *foo_vis_milk2* because all presets specifying Shader Model 2.0 can be compiled into Shader Model 4.0 which is a requirement to support DirectX 11.
+<!-- - You could try forcing MilkDrop to try to run these presets. Sometimes MilkDrop just hides them from you because it predicts they will run horribly slow on your graphics card; in case it is wrong about that, try this. Go into the MilkDrop preferences page (`CTRL + P`). Under the _Pixel Shaders_ option, change it from "Auto" to "Shader Model 2" or "Shader Model 3". Then try to run MilkDrop and see if the presets appear. If they do, you're in luck; if they don't, your GPU really doesn't support those shader models. -->
+- You could buy a new graphics card—one that meets the minimum recommendation for MilkDrop 2—actually you will have worse problems than MilkDrop if you get here.
 
 ### ENTRY 3
 
-#### SYMPTOM:
+#### SYMPTOM
 
-MilkDrop always looks the same - it's always showing the same preset, and it never changes to a new preset unless I tell it to.
+MilkDrop always looks the same—it's always showing the same preset, and it never changes to a new preset unless I tell it to.
 
-#### CAUSE:
+#### CAUSE
 
-Scroll Lock is on.
+"Scroll Lock" is on.
 
-#### SOLUTION:
+#### SOLUTION
 
-The Scroll Lock key is how you tell MilkDrop to lock the current preset - i.e., don't randomly transition to a new preset unless you do it. The state of the Scroll Lock key is remembered when you start or stop MilkDrop, too, so be careful of that. If you are experiencing this problem, you can fix it in any of the following three ways:
+The Scroll Lock key is how you tell MilkDrop to lock the current preset—i.e., don't randomly transition to a new preset unless you do it. The state of the Scroll Lock key is remembered when you start or stop MilkDrop, too, so be careful of that. If you are experiencing this problem, you can fix it in any of the following three ways:
 
 1. hit Scroll Lock while MilkDrop is running (and the viz window is active);
 2. load up the MilkDrop config panel (ALT + K), go to the Additional Settings tab, and uncheck the "Start milkdrop with preset lock (scroll lock) key ON" box;
