@@ -450,21 +450,18 @@ Here are the settings list, where they can be found and their default values (mo
 
 Settings controlled in the MilkDrop Preferences page:
 
+- `bPresetLockOnAtStartup` (false, unchecked): Check this box to make MilkDrop automatically start in 'preset lock' mode, meaning that the preset will not change until it is manually changed.  
+Manual changes are either by pressing `SPACE`, hitting `H` for a hard cut, or by selecting a new preset from the `L`oad menu.  
+Use the SCROLL LOCK key while MilkDrop is running to toggle the preset lock on or off. When the SCROLL LOCK light is on, that means that the preset lock is also on, and vice versa.
+- `bPreventScollLockHandling` (true, checked): Check this box to prevent MilkDrop from controlling the Scroll Lock key state.
+- `bWarningsDisabled2` (false, unchecked): Check this box to disable all errors and warning messages that appear in the upper-right corner of the screen.
+- `bEnableRating` (true, checked): Check this box to turn off the preset rating system. Normally, when MilkDrop randomly selects presets, it weighs them based on their ratings. This setting will bypass the weighing so all presets to have an equal chance of being chosen.
+- `bShowPressF1ForHelp` (true, checked): Uncheck this box to prevent the "Press F1 for Help" message from appearing when MilkDrop starts.
+
 ```
-bPresetLockOnAtStartup = false
-    Check this box to make MilkDrop automatically start in 'preset lock' mode, meaning that the preset will not change until it is manually changed.
-    Manual changes are either by pressing `SPACE`, hitting `H` for a hard cut, or by selecting a new preset from the `L`oad menu.
-    Use the SCROLL LOCK key while MilkDrop is running to toggle the preset lock on or off. When the SCROLL LOCK light is on, that means that the preset lock is also on, and vice versa.
-bPreventScollLockHandling = true // overridden from false in milk2.ini
-    Check this box to prevent MilkDrop from controlling the Scroll Lock key state.
-bWarningsDisabled2 = false
-    Check this box to disable all errors and warning messages that appear in the upper-right corner of the screen.
-bEnableRating = true
-    Check this box to turn off the preset rating system. Normally, when MilkDrop randomly selects presets, it weighs them based on their ratings. This setting will bypass the weighing so all presets to have an equal chance of being chosen.
 max_fps_fs = 30
     This selection controls the maximum number of times the image will be updated, per second." //\nFramerate is also commonly called 'FPS', or 'frames per second.'\n\nIf the plug-in is running too quickly for your taste, you can lower the maximum framerate to slow it down. You might also want to do this if the plug-in is 'hogging the CPU' and slowing down other applications.\n\nTypically, a framerate of 30 looks good; 60 looks great. The human eye has a hard time processing more than 60 frames per second, though.\n\nNote that if the animation is rendering below the maximum framerate here, your CPU will likely be in 100%% use, leaving your computer somewhat unresponsive. If this is the case, try lowering the maximum. framerate until it takes effect, and then your computer should become more responsive.\n\nAlso keep in mind that it's a good idea to try and set the maximum framerate to the current refresh rate of your monitor (e.g., 60 Hz, 72 Hz, etc.) or an integer factor of that number; for example, at a 72 Hz monitor refresh rate, good maximum framerates would be 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, or 72.
-bShowPressF1ForHelp = true
-    Uncheck this box to prevent the "Press F1 for Help" message from appearing when MilkDrop starts.
+
 allow_page_tearing_fs = false
 fTimeBetweenPresets = 16.0f
     The minimum amount of time that elapses between preset changes (excluding hard cuts, which take priority). The old preset will begin to blend or fade into a new preset after this amount of time, plus some random amount of time." //(as specified below in the 'additional random time' box). Add these two values together to get the maximum amount of time that will elapse between preset changes."
@@ -514,10 +511,8 @@ stFontInfo = _stFonts.fontinfo
 
 Settings controlled in the foobar2000 Advanced Preferences page:
 
-```
-bDebugOutput = false
-szPresetDir
-```
+- `bDebugOutput` (false, unchecked)
+- `szPresetDir`
 
 State settings saved on close and restored on launch. Several of these are controlled in either the context menu or via the keyboard shortcuts:
 ```
@@ -570,14 +565,12 @@ If you want to use your sound card's Line-In or CD Audio inputs for sound data (
 
 1. CONNECT WIRES  
    Connect your audio source (a stereo, a live feed, whatever) into the line-in (or microphone) 1/8" jack on your sound card. You might want to test and verify that your cable is good before doing this.
-2. SELECT SOUND INPUT CHANNEL & ADJUST VOLUME  
-   In Windows, double-click the speaker icon in your systray (where the clock is). Then, on the menu, go to Options -> Properties and select the "Recording" option. Then make sure the Line In (or Microphone) input channel (whichever is appropriate for your case) is SELECTED (with a check mark) and that the volume is close to, or at, the maximum. Hit OK.
+2. SELECT SOUND INPUT CHANNEL AND ADJUST VOLUME  
+In Windows, right click the speaker icon in the System Tray (where the clock is). Select "Volume mixer". Use the "Input device" dropdown to select the input device, possibly Line-In or Microphone) input channel. Ensure that the volume slider is close to, or at, the maximum.
 3. TELL FOOBAR2000 TO USE LINE-IN  
-   Open foobar2000, and hit CTRL + L (the "Open Location" hotkey). Now type in "record://" as the location you want to open. (Leave out the quotes and make sure you use FORWARD slashes.) Hit PLAY ('x' key for the lazy), and the little built-in oscilloscope (or spectrum analyzer) in foobar2000 should start showing your signal.
+Open foobar2000, and hit `CTRL + U` (the "_File > Add location..._" hotkey). Now type in "record://" as the location you want to open and press "OK". Hit Press Play ('x' key for the lazy), and the little built-in oscilloscope (or spectrum analyzer) in foobar2000 should be showing your signal.
 4. RUN MILKDROP  
-   Run MilkDrop as usual. If the waves are too small or large, either adjust the volume from Windows' Volume Control, or adjust the sound level at the source.
-
-If you are doing shows using live audio, and if you have a multiple monitor setup, you might also want to use the "VJ mode" feature, which lets you control MilkDrop (even editing shaders on the fly, etc.) via a separate monitor.
+Run MilkDrop as usual. If the waves are too small or large, either adjust the volume in foobar2000, the Windows Volume Control, or adjust the sound level at the source.
 
 ## 9. Acknowledgements
 
