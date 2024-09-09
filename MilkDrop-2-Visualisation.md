@@ -52,9 +52,9 @@ The **Milkdrop 2** dynamically-linked library (DLL) [called *vis_milk2.dll*] req
 
 - Download [foobar2000](https://www.foobar2000.org/download) and install it.
 - Import `foo_vis_milk2.fbk2-component` into foobar2000 using the _File > Preferences > Components > Install..._ menu item and restart foobar2000 when prompted.
-- Download and extract presets into this component's directory of foobar2000. This should be `<foobar2000 install folder>\profile\milkdrop2\presets`.
-- Textures can also be added to `<foobar2000 install folder>\profile\milkdrop2\textures` and referenced in their accompanying configuration file `<foobar2000 install folder>\profile\milkdrop2\milk2_img.ini`.
-- Custom messages can be entered into `<foobar2000 install folder>\profile\milkdrop2\milk2_msg.ini`.
+- Download and extract presets into this component's directory of foobar2000. This should be `<foobar2000 profile folder>\milkdrop2\presets`.
+- Textures can also be added to `<foobar2000 profile folder>\milkdrop2\textures` and referenced in their accompanying configuration file `<foobar2000 profile folder>\milkdrop2\milk2_img.ini`.
+- Custom messages can be entered into `<foobar2000 profile folder>\milkdrop2\milk2_msg.ini`.
 
 > See [here](https://wiki.hydrogenaud.io/index.php?title=Foobar2000:Preferences:Components) for more information on installing components.
 
@@ -388,61 +388,61 @@ MilkDrop always looks the same—it's always showing the same preset, and it nev
 
 #### CAUSE
 
-"Scroll Lock" is on.
+Scroll Lock is on.
 
 #### SOLUTION
 
 The Scroll Lock key is how you tell MilkDrop to lock the current preset—i.e., don't randomly transition to a new preset unless you do it. The state of the Scroll Lock key is remembered when you start or stop MilkDrop, too, so be careful of that. If you are experiencing this problem, you can fix it in any of the following three ways:
 
-1. hit Scroll Lock while MilkDrop is running (and the viz window is active);
-2. load up the MilkDrop config panel (ALT + K), go to the Additional Settings tab, and uncheck the "Start milkdrop with preset lock (scroll lock) key ON" box;
-3. if you're using a modern skin, there is a "random" button on the frame of the window, which is the inverse of the Scroll Lock state - i.e. you probably have Scroll Lock on and "random" off. Click the "Random" button to turn random transitions back on (and notice that scroll lock gets turned off as a result).
+1. Hit Scroll Lock while MilkDrop is running (and the visualization window is active).
+2. Load up the MilkDrop Preferences Page (`CTRL + P`) and uncheck the "_Start MilkDrop with preset lock [Scroll Lock key] on_" box.
+3. Right click on the visualization window and click on the _Lock Preset_ option IF it has a tick mark next to it.
 
 ### ENTRY 4
 
-#### SYMPTOM:
+#### SYMPTOM
 
-I was browsing for presets from within MilkDrop ('L') key and got lost. How do I get back to my presets?
+I was browsing for presets from within MilkDrop (`L`) key and got lost. How do I get back to my presets?
 
 #### SOLUTION:
 
-Two ways to fix this. The easiest is to just reset MilkDrop to its defaults - hit ALT + K to load the MilkDrop config panel, then click the 'Defaults' button. The next time you launch MilkDrop, it will start you in the default preset directory.
+Two ways to fix this:
 
-To fix it manually (and preserve all your settings), run MilkDrop, hit F8, and paste in this path: C:\\Program Files\\Winamp\\Plugins\\Milkdrop2\\presets \[or  equivalent\].
-
-Another way to fix it is to hit 'L', and browse all the way down to the root folder (repeatedly select ".."), then go into Program Files, Winamp, Plugins, MilkDrop2, and finally, presets.
+1. To fix it manually (and preserve all your settings), run MilkDrop, hit `F8`, and paste in [the equivalent of] this path: `<foobar2000 install folder>\profile\milkdrop2\presets`.
+2. Another way is to just reset MilkDrop to its defaults—load up the MilkDrop Preferences Page (`CTRL + P`), then click the "Reset page" button. The next time you launch MilkDrop, it will start you in the default preset directory.
+3. Load the Advanced Preferences Page (`CTRL + P`) in foobar2000, update the path under _Display > Visualisations > MilkDrop > Preset directory_. The next time you launch MilkDrop, it will start you in the default preset directory.
+4. Another way to fix it is to hit `L`, and browse to the root folder (repeatedly select ".."), then navigate every level into `<foobar2000 install folder>\profile\milkdrop2\presets`.
 
 ### ENTRY 5
 
-#### SYMPTOM:
+#### SYMPTOM
 
-- things flicker through (such as my AIM window ticker, taskbar clock, web page animations, etc.) when I'm running MilkDrop in fullscreen mode.
+- Things flicker through (such as taskbar clock, web page animations, etc...) when I'm running MilkDrop in fullscreen mode.
 
-#### CAUSE:
+#### CAUSE
 
-You're probably running MilkDrop fullscreen at the same resolution and color depth as your desktop, and Windows isn't properly handling MilkDrop's request for exclusive access to the screen, and is still letting other applications paint (draw) themselves.
+You're probably running MilkDrop fullscreen and Windows isn't properly handling MilkDrop's request for topmost access to the screen, and is still letting other applications paint (draw) themselves.
 
 #### SOLUTION:
 
-Change either your Windows desktop resolution or color depth, or MilkDrop's fullscreen resolution or color depth, so that there is some difference between the two. (To change your Windows display settings, go to the Start Menu -> Settings -> Control Panel -> Display -> Settings tab, and then change the "colors" or "screen area" settings from there.) Also make sure you're not using "fake" fullscreen mode (...uncheck this box on the main screen of the config panel).
+Not much to do since foobar2000 does not use "fullscreen exclusive" (FSE) mode when fullscreen.
 
-## 6. Known Issues / Tips:
+## 6. Known Issues / Tips
 
 1. Tip for video capture:  
-   If you'd like to save sequences of video from this plugin, there are several programs out there that will let you do this. One such program is [OBS](https://obsproject.com/).
+If you'd like to save sequences of video from this component, there are several programs that will let you do this. One such program is [OBS](https://obsproject.com/).
 
-   > Warning: you will need a ton of free hard drive space, and a fast CPU helps.
+> Warning: you will need a ton of free hard drive space, and a fast CPU helps.
 
 2. Close other apps:  
-   For the best graphics performance, try to close as many other applications as you can, before running the plugin, especially those that tend to work in the background, such as anti-virus or file-swapping software. Also, if you must leave other applications open, try to minimize them (i.e. shrink the window down to the taskbar) so that they stay out of the painting loop.
+For the best graphics performance, try to close as many other applications as you can, before running the plugin, especially those that tend to work in the background, such as anti-virus or file-swapping software. Also, if you must leave other applications open, try to minimize them (i.e. shrink the window down to the taskbar) so that they stay out of the painting loop.
 
-3. Windows / foobar2000 with per-user settings:
-   Be aware that if you're running Windows as a non-admin user, you can't write to (or delete from) files in the Program Files directory. So, anything you try to write or save (like milkdrop's settings file, milk2.ini; or presets) will probably end up deep in some user-specific,
-   virtualized "Program Files" directory somewhere on your hard drive.
+3. Windows / foobar2000 with per-user settings:  
+Be aware that if you're running Windows as a non-admin user, you can't write to (or delete from) files in the `Program Files` directory. Which is why foobar2000's "Standard installation" uses per-user settings. These settings are located in `C:\Users\<user name>\AppData\Roaming\foobar2000-v2\` (i.e., the profile directory). Add a `milkdrop2\presets\` directory to this folder to contain the presets and a `milkdrop2\textures\` directory for sprites. Also, the optional `milk2_img.ini` and `milk2_msg.ini` files are placed here.
 
-Also, if you installed Winamp with per-user settings (instead of shared settings) - on any OS - be aware that your .INI files (milk2.ini, milk2_img.ini, milk2_cfg.ini) are all stored in a folder like this: `C:\\Documents and Settings\\\\Application Data\\Winamp\\Plugins`
+> Note: "Application Data" or "AppData" is a hidden folder.
 
-(Note that 'Application Data' is a hidden folder.) However, presets, textures, and things like that are all shared between users, in the real `c:\\Program Files\\\winamp\\plugins\\milkdrop2` folder. If you want to keep your presets separate, you can still do that, though - just put them in a personal folder, and then seek to it from within MilkDrop. If you're using per-user settings in Winamp, it will remember which folder you last used.
+If you installed foobar2000 with the "Portable installation" option, then the settings will be located inside the `profile\` folder inside the foobar2000 installation directory.
 
 ## 7. Settings List
 
@@ -452,7 +452,9 @@ Settings controlled in the MilkDrop Preferences page:
 
 ```
 bPresetLockOnAtStartup = false
-    Check this box to make MilkDrop automatically start in 'preset lock' mode, meaning that the preset will not change until it is manually changed." //\n(either by pressing SPACE, hitting H for a hard cut, or by selecting a new preset from the 'L'oad menu).\n\nUse the SCROLL LOCK key while MilkDrop is running to toggle the preset\nlock on or off. When the SCROLL LOCK light is on, that means that the preset lock is also on, and vice versa.
+    Check this box to make MilkDrop automatically start in 'preset lock' mode, meaning that the preset will not change until it is manually changed.
+    Manual changes are either by pressing `SPACE`, hitting `H` for a hard cut, or by selecting a new preset from the `L`oad menu.
+    Use the SCROLL LOCK key while MilkDrop is running to toggle the preset lock on or off. When the SCROLL LOCK light is on, that means that the preset lock is also on, and vice versa.
 bPreventScollLockHandling = true // overridden from false in milk2.ini
     Check this box to prevent MilkDrop from controlling the Scroll Lock key state.
 bWarningsDisabled2 = false
