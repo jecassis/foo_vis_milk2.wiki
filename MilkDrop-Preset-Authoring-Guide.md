@@ -1,6 +1,8 @@
-***
+---
+
 This guide gives the bare technical specifications for writing your own presets. Other guides that complement it are very highly recommended to anyone who wishes to learn more about creating their own presets.
-***
+
+---
 
 ## Section Listing
 
@@ -23,12 +25,12 @@ This guide gives the bare technical specifications for writing your own presets.
       [texture sampling](#texture-sampling)  
       [milkdrop's built-in textures - main, blur, and noise](#milkdrops-built-in-textures---main-blur-and-noise)
       1. [main](#main)
-      2. [blur1, blur2, blur3](#blur1-blur2-blur3)  
+      2. [blur1, blur2, blur3](#blur1-blur2-blur3)
       3. [noise](#noise)  
-      [reading textures from disk](#reading-textures-from-disk)  
-      [random texture selection](#random-texture-selection)  
-      [misc. cool shader tricks](#misc-cool-shader-tricks)  
-      [quality assurance for shaders](#quality-assurance-for-shaders)
+         [reading textures from disk](#reading-textures-from-disk)  
+         [random texture selection](#random-texture-selection)  
+         [misc. cool shader tricks](#misc-cool-shader-tricks)  
+         [quality assurance for shaders](#quality-assurance-for-shaders)
    7. [quality assurance](#3g-quality-assurance)
    8. [debugging](#3h-debugging)
    9. [function reference](#3i-function-reference) (for expressions, not shaders)
@@ -97,7 +99,7 @@ However, presets get far more interesting if you can take these parameters (such
 You can do this - by writing 'per-frame' and 'per-vertex' equations. Let's start with 'per-frame' equations. These are executed once per frame. So, if you were to type the following equation in:
 
 ```
-    zoom = zoom + 0.1*sin(time);
+zoom = zoom + 0.1*sin(time);
 ```
 
 ...then the zoom amount would oscillate between 0.9 and 1.1 over time. (Recall from your geometry classes that sin() returns a value between -1 and 1.) The equation says: "take the static value of 'zoom', then replace it with that value, plus some variation." This particular equation would oscillate (cycle) every 6.28 seconds, since the sin() function's period is 6.28 (PI\*2) seconds. If you wanted it to make it cycle every 2 seconds, you could use:
@@ -241,7 +243,7 @@ So far we've discussed only how to change parameters based on time. What if you 
 The code for this per-vertex equation is simple:
 
 ```
-    zoom = zoom + rad*0.1;
+zoom = zoom + rad*0.1;
 ```
 
 Where 'rad' is the radius of the pixel if it were cast into polar coordinates; from another perspective, 'rad' is the distance of the pixel from the center of the screen. 'rad is zero at the center, and 1 at the corners. So if we run the above code, the image will be zoomed into 10% more at the edges of the screen than at the center.
@@ -840,7 +842,7 @@ float3 hue_shader;  // .xyz = a color that varies across the screen
                     //          (the old 'hue shader' effect from MilkDrop 1).
 ```
 
-Note that for both shaders, the vertex-interpolated angle value (ang) gets a bit wonky near the center of the screen, where it is very difficult to interpolate well (because it wraps suddenly from 0 to PI*2 at 9 o'clock on your screen). If you see artifacts due to this, just use
+Note that for both shaders, the vertex-interpolated angle value (ang) gets a bit wonky near the center of the screen, where it is very difficult to interpolate well (because it wraps suddenly from 0 to PI\*2 at 9 o'clock on your screen). If you see artifacts due to this, just use
 
 ```
 float better_ang = atan2(uv.y - 0.5, uv.x - 0.5);
@@ -1010,7 +1012,7 @@ The "skin dots" effect in some of the presets (it makes spots and stripes like y
 
 Note that you can do some cool glow effects by raising the "min" values above 0. Say, for example, you set blur1_min to 0.5. That means that any pixels with color values below 0.5 will get clipped to 0.5. So, when you call GetBlur1(), it's going to give you values in the range \[0.5 .. 1.0\]. However, because you were only using half the range of possible values, the precision of these values will be twice as good. That's the purpose of the min/max values. Watch out, though - having your values clipped to a minimum of 0.5 would look bad if you actually had colors that are over 0.5, and you're not subtracting that 0.5 off.
 
-However, if you do set a min and then subtract it off, you can also get some great glow effects, where only really bright pixels contribute to the "glow"  If you set the min to 0.7, for example, and then sample like this:
+However, if you do set a min and then subtract it off, you can also get some great glow effects, where only really bright pixels contribute to the "glow" If you set the min to 0.7, for example, and then sample like this:
 
 ```
 ret += (GetBlur1(uv) - blur1_min)*2;
@@ -1043,8 +1045,8 @@ The \_lq, \_mq, and \_hq suffixes denote low, medium, or high quality. The \_lq 
 
 The higher-quality textures aren't any slower to use, as long as you're sampling them at the right frequency. If you sample any of these at too high a frequency (i.e. tile them like crazy / multiply the UV's by a large number) your video memory texture cache will bring your GPU to a grinding halt. Don't do it!
 
-If using Noise textures with the default sampler settings (filtering and wrap), you don't need to declare them above the shader\_body; they are always available. However, if you want to sample them with special options (clamping or point sampling), then you do have to.
-(ex: "sampler sampler\_fc\_noise\_lq", or "sampler\_pw\_noise\_lq").
+If using Noise textures with the default sampler settings (filtering and wrap), you don't need to declare them above the shader_body; they are always available. However, if you want to sample them with special options (clamping or point sampling), then you do have to.
+(ex: "sampler sampler_fc_noise_lq", or "sampler_pw_noise_lq").
 
 To sample a color value from a noise texture, add code like this:
 
@@ -1065,15 +1067,16 @@ Also, recall that the size of the Main canvas is universally available to all sh
 ```
 float4 texsize       // .xy = (w,h); .zw = (1/(float)w, 1/(float)h)
 ```
+
 So, if we change our sampling code to look like this:
 
 ```
 float4 noiseVal = tex2D(sampler_noise_lq, uv_orig*texsize.xy*texsize_noise_lq.zw );
 ```
 
-It's going to do exactly that. This is a very common and useful technique. uv\_orig gives you the original (unwarped) UV coordinates \[0..1\]. If we then multiply by texsize.xy, we get the pixel number we are on. For example, if the screen was 1280 x 1024 pixels, we'd get float2 in the range \[0..1279, 0..1023\]. If we then multiply by texsize\_noise\_lq.zw, we're dividing by the size of the noise texture, in pixels (this one is 256x256). So, we'd end up with UV coords roughly in the range \[0..5, 0..4\] - our image has been perfect tiled onto the screen, with the pixels displaying 1:1.
+It's going to do exactly that. This is a very common and useful technique. uv_orig gives you the original (unwarped) UV coordinates \[0..1\]. If we then multiply by texsize.xy, we get the pixel number we are on. For example, if the screen was 1280 x 1024 pixels, we'd get float2 in the range \[0..1279, 0..1023\]. If we then multiply by texsize_noise_lq.zw, we're dividing by the size of the noise texture, in pixels (this one is 256x256). So, we'd end up with UV coords roughly in the range \[0..5, 0..4\] - our image has been perfect tiled onto the screen, with the pixels displaying 1:1.
 
-This can be used to mix a bit of random noise into the image each frame, which can increase image quality - it's similar to error diffusion dithering (which is one of the things that set the original Geiss plugin/screensaver apart from the others, image-quality wise!). You can ponder the reasons why. Also, further adding "rand\_frame.xy" to the UV coords will reposition the noise values every frame, making it seem like truly random \[changing\] noise:
+This can be used to mix a bit of random noise into the image each frame, which can increase image quality - it's similar to error diffusion dithering (which is one of the things that set the original Geiss plugin/screensaver apart from the others, image-quality wise!). You can ponder the reasons why. Also, further adding "rand_frame.xy" to the UV coords will reposition the noise values every frame, making it seem like truly random \[changing\] noise:
 
 ```
 float2 noise_uv = uv_orig*texsize.xy*texsize_noise_lq.zw + rand_frame.xy;
@@ -1089,7 +1092,7 @@ ret = tex2D(sampler_main, uv);
 ret += (noiseVal.xyz*2-1) * 0.01;
 ```
 
-This will add a good deal of noise into the image each frame. Adding 'rand\_frame.xy' to the UV coordinate serves to randomly place the noise texture each frame, preventing the noise imprint from being exactly the same each frame, which would cause artifact buildup.
+This will add a good deal of noise into the image each frame. Adding 'rand_frame.xy' to the UV coordinate serves to randomly place the noise texture each frame, preventing the noise imprint from being exactly the same each frame, which would cause artifact buildup.
 
 Important: Note that the medium- and high-quality textures should never be used for 1:1 mapping! - it is a huge waste. You will only benefit from their higher quality if you are \*zoomed in\* on these textures, seeing them magnified, sampling them at a low frequency. If they are minified (sampled at a high frequency / zoomed out of) or even displayed at 1:1, you will thrash your video memory cache and the preset will run very slow.
 
@@ -1105,13 +1108,13 @@ c:\program files\winamp\plugins\milkdrop2\textures
 
 or wherever you installed Winamp and MilkDrop to. Let's imagine you called your texture billy.jpg.
 
-Then, in any shader, above the shader\_body section, declare a sampler for the texture:
+Then, in any shader, above the shader_body section, declare a sampler for the texture:
 
 ```
 sampler sampler_billy;
 ```
 
-That's all you have to do. It will find the file (billy.jpg) and load it. Note that the sampler name DOES have to start with "sampler\_", and if you want, you could prefix it with "sampler\_pc\_" or "sampler\_fw\_" (or whatever) to turn on texture clamp and/or point sampling.
+That's all you have to do. It will find the file (billy.jpg) and load it. Note that the sampler name DOES have to start with "sampler\_", and if you want, you could prefix it with "sampler_pc\_" or "sampler_fw\_" (or whatever) to turn on texture clamp and/or point sampling.
 
 Texture formats supported include: \[in order of priority\]
 
@@ -1124,7 +1127,7 @@ bmp   (puke)
 dib   (puke)
 ```
 
-Now that you've declared the texture, you can sample it like this, from within the shader\_body section:
+Now that you've declared the texture, you can sample it like this, from within the shader_body section:
 
 ```
 float3 mypixel = tex2D(sampler_billy, uv2).xyz;
@@ -1132,7 +1135,7 @@ float3 mypixel = tex2D(sampler_billy, uv2).xyz;
 
 So first it will try to find billy.jpg; then billy.dds; and so on, until it finds a valid texture. If the texture can not be found in the "milkdrop2\\textures" directory, it will then also try to find it \*\*in the current preset directory\*\*; this is done so that preset downloaders can be lazy and just put the presets, along with the textures that come with them, into the same directory.
 
-If your shader wants to know how big the texture is, declare this (also above the shader\_body section):
+If your shader wants to know how big the texture is, declare this (also above the shader_body section):
 
 ```
 float4 texsize_billy;    // .xy = (w,h); .zw = (1/w, 1/h)
@@ -1170,7 +1173,7 @@ Or to zoom into the center 20% of the image:
 ret = tex2D(sampler_billy, (uv-0.5)*0.2 + 0.5 ).xyz;
 ```
 
-Of course, you could also declare sampler\_pw\_billy, to do point sampling, or sampler\_fc\_billy, for clamping, and so on.
+Of course, you could also declare sampler_pw_billy, to do point sampling, or sampler_fc_billy, for clamping, and so on.
 
 #### RANDOM TEXTURE SELECTION
 
@@ -1241,35 +1244,41 @@ Note that the inputs must be in the \[0..1\] range.
 1. use small (256x256 or less) textures; save as jpg 95%-so your presets are small to download, and so they load w/o a pause.
 
 2. make sure your shaders are zippy.
-  - avoid 'if' statements.
-  - avoid "massive zoom-outs" of any texture. Sampling textures at too high a frequency thrashes your texture cache and will drop your framerate like mad. Sample things near 1:1, or feel free to zoom in close on them, but avoid extreme zoom-outs.
-  - avoid sin() and cos() functions if you can. If their inputs don't vary from pixel to pixel, calculate the sin/cos values in the per-frame equations, then store them in q1-q32, and read them into your shader from there.
-  - any calculation that results in the same value for all pixels on the screen should be offloaded into MilkDrop's per-frame equations, then passed to the shader via the q1-q32 variables.  
+
+- avoid 'if' statements.
+- avoid "massive zoom-outs" of any texture. Sampling textures at too high a frequency thrashes your texture cache and will drop your framerate like mad. Sample things near 1:1, or feel free to zoom in close on them, but avoid extreme zoom-outs.
+- avoid sin() and cos() functions if you can. If their inputs don't vary from pixel to pixel, calculate the sin/cos values in the per-frame equations, then store them in q1-q32, and read them into your shader from there.
+- any calculation that results in the same value for all pixels on the screen should be offloaded into MilkDrop's per-frame equations, then passed to the shader via the q1-q32 variables.  
   These variables are directly accessible from all shaders (q1, q2, etc.) and can also be read in as float4's for convenience
   (q1-q4 make up a float4 called \_qa; q5-q8 come together in \_qb; etc.).
-  - also avoid doing motion/warping calculations in the warp shader, that you could do in the per-vertex equations. Those run on the CPU, which is a huge resource that is almost never completely used; the GPU, although processing 1,000 times as much math because it works per-pixel instead of per-vertex, can use as much of a break as it can get. Any low-frequency effects (values that vary slowly over the screen) should go in the per-vertex equations, and only the high-frequency component of the motion or warping should come from the pixel shader.
-  - keep in mind that the DirectX shader compiler is superb at optimizing; anything that can be thrown out, will be. Things like
+- also avoid doing motion/warping calculations in the warp shader, that you could do in the per-vertex equations. Those run on the CPU, which is a huge resource that is almost never completely used; the GPU, although processing 1,000 times as much math because it works per-pixel instead of per-vertex, can use as much of a break as it can get. Any low-frequency effects (values that vary slowly over the screen) should go in the per-vertex equations, and only the high-frequency component of the motion or warping should come from the pixel shader.
+- keep in mind that the DirectX shader compiler is superb at optimizing; anything that can be thrown out, will be. Things like
+
 ```
 ret *= 1.0;
 ret += 0;
 ret += tex2D(mytex, uv).xyz * 0;
 ```
-  will completely disappear. If you sample a texture and then the sample doesn't end up making it into the final output color value, the texture will never even get bound (or loaded from disk), let alone sampled. And so on.
-  - you can use the 'half' type wherever you don't need full 'float' precision. Generally use 'float' for UVs and time values, and 'half' for almost everything else. However, don't stress about it too much, because most GPUs run everything at full-precision & full-speed nowadays - and for the older GPUs that don't, the driver is probably very smart (if it's an Nvidia or ATI card) about auto-substituting halfs for floats wherever possible.
+
+will completely disappear. If you sample a texture and then the sample doesn't end up making it into the final output color value, the texture will never even get bound (or loaded from disk), let alone sampled. And so on.
+
+- you can use the 'half' type wherever you don't need full 'float' precision. Generally use 'float' for UVs and time values, and 'half' for almost everything else. However, don't stress about it too much, because most GPUs run everything at full-precision & full-speed nowadays - and for the older GPUs that don't, the driver is probably very smart (if it's an Nvidia or ATI card) about auto-substituting halfs for floats wherever possible.
 
 3. before sharing your presets, please make sure they look good in a SQUARE or WIDESCREEN window. If they don't, scan these guidelines and you will probably be able to easily fix it.
 
 The overall design goal in MilkDrop, concerning aspect ratio, is to fit the preset to the long axis of the window, and to crop the rest, but to do all of this without any stretching or zooming (so all internal canvas pixels map 1:1 to screen pixels).
 
 - per-frame/per-vertex equations:
-  * multiply XY coords by the values "aspectx" and "aspecty", respectively.
+
+  - multiply XY coords by the values "aspectx" and "aspecty", respectively.
 
 - shader code:
-  * multiply UV coordinates by 'aspect.xy', prior to using them to sample a texture, to make the texture fit on the screen properly.
-(For example, if the screen is wide, the image will be fitted to cover the width of the screen, and it will be cropped at the top and bottom.) 
-  * multiply by 'aspect.zw' to make it fit the other way (it will fit the image to be completely visible in one dimension, and tiled in the other direction).
-  * any time you perturb the UV coordinates in the warp shader, prior to sampling the Main texture, you should multiply the "delta" you are applying by aspect.xy. Otherwise, in a widescreen window, the "delta" will actually be dramatically squished, or in a tall window, the change would be elongated very vertically.
-  * the 'ang' value is aspect-aware, in the per-vertex equations, as well as in the warp and composite shaders. However, if you generate your own high-quality "ang" value using atan2(), beware - you really should multiply the UV's by aspect.xy beforehand, like this:
+  - multiply UV coordinates by 'aspect.xy', prior to using them to sample a texture, to make the texture fit on the screen properly.
+    (For example, if the screen is wide, the image will be fitted to cover the width of the screen, and it will be cropped at the top and bottom.)
+  - multiply by 'aspect.zw' to make it fit the other way (it will fit the image to be completely visible in one dimension, and tiled in the other direction).
+  - any time you perturb the UV coordinates in the warp shader, prior to sampling the Main texture, you should multiply the "delta" you are applying by aspect.xy. Otherwise, in a widescreen window, the "delta" will actually be dramatically squished, or in a tall window, the change would be elongated very vertically.
+  - the 'ang' value is aspect-aware, in the per-vertex equations, as well as in the warp and composite shaders. However, if you generate your own high-quality "ang" value using atan2(), beware - you really should multiply the UV's by aspect.xy beforehand, like this:
+
 ```
 float2 uv2 = (uv-0.5)*aspect.xy;
 float ang = atan2(uv2.y,uv2.x);
@@ -1283,13 +1292,13 @@ When designing presets, please adhere to the pixel shader 'quality assurance' gu
 
 2. Design your presets using the default mesh size option from the config panel, or at least check, before you distribute them, to make sure they look correct at the default mesh size. If your mesh is too coarse (small), then a viewer with the default mesh size might see unexpected "bonus" effects that you might not have intended, and might mess up your preset. If your mesh is too fine, then a viewer with the default might not see all the detail you intended, and it might look bad.
 
-2. Try to design your presets in a 32-bit video mode, so that its brightness levels are standard. The thing to really watch out for is designing your presets in 16-bit color when the "fix pink/white color saturation artifact" checkbox is checked. This checkbox keeps the image extra dark to avoid color saturation, which is only necessary on some cards, in 16-bit color. If this is the case for you, and you write a preset, then when you run it on another machine, it might appear insanely bright.
+3. Try to design your presets in a 32-bit video mode, so that its brightness levels are standard. The thing to really watch out for is designing your presets in 16-bit color when the "fix pink/white color saturation artifact" checkbox is checked. This checkbox keeps the image extra dark to avoid color saturation, which is only necessary on some cards, in 16-bit color. If this is the case for you, and you write a preset, then when you run it on another machine, it might appear insanely bright.
 
-3. Don't underestimate the power of the 'dx' and 'dy' parameters (in the per-vertex equations). Some of the best presets are based on using these. If you strip everything out of a preset so that there's no motion at all, then you can use the dx and dy parameters to have precise manual control over the motion. Basically, all the other effects (zoom, warp, rot, etc.) are just complicated abstractions; they could all be simulated by using only { x, y, rad, ang } and { dx, dy }.
+4. Don't underestimate the power of the 'dx' and 'dy' parameters (in the per-vertex equations). Some of the best presets are based on using these. If you strip everything out of a preset so that there's no motion at all, then you can use the dx and dy parameters to have precise manual control over the motion. Basically, all the other effects (zoom, warp, rot, etc.) are just complicated abstractions; they could all be simulated by using only { x, y, rad, ang } and { dx, dy }.
 
-4. If you use the 'progress' variable in a preset, make sure you try the preset out with several values for 'Time Between Auto Preset Changes'. The biggest thing to avoid is using something like sin(progress), since the rate at which 'progress' increases can vary drastically from system to system, dependong on the user's setting for 'Time Between Auto Preset Changes'.
+5. If you use the 'progress' variable in a preset, make sure you try the preset out with several values for 'Time Between Auto Preset Changes'. The biggest thing to avoid is using something like sin(progress), since the rate at which 'progress' increases can vary drastically from system to system, dependong on the user's setting for 'Time Between Auto Preset Changes'.
 
-5. if writing shaders, please also see the 'Quality Assurance for Shaders' section above.
+6. if writing shaders, please also see the 'Quality Assurance for Shaders' section above.
 
 ### 3h. DEBUGGING
 
