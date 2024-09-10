@@ -1,7 +1,5 @@
 ---
-
 This guide gives the bare technical specifications for writing your own presets. Other guides that complement it are very highly recommended to anyone who wishes to learn more about creating their own presets.
-
 ---
 
 ## Section Listing
@@ -9,31 +7,31 @@ This guide gives the bare technical specifications for writing your own presets.
 1. [About Presets](#1-about-presets)
 2. [Preset Authoring - Basic](#2-preset-authoring---basic)
 3. [Preset Authoring - Advanced](#3-preset-authoring---advanced)
-   1. [per-frame equations](#3a-per-frame-equations)
-   2. [per-vertex equations](#3b-per-vertex-equations)
-   3. [variable pools, declaring your own variables, persistence of values](#3c-variable-pools-declaring-your-own-variables-persistence-of-values)
-   4. [preset init code; carrying values between variable pools, using q1-q32](#3d-preset-init-code-carrying-values-between-variable-pools-using-q1-q32)
-   5. [custom shapes & waves](#3e-custom-shapes-and-waves)
-   6. [pixel shaders](#3f-pixel-shaders)  
-      [conceptual overview](#conceptual-overview)  
-      [the WARP shader](#warp-shader)  
-      [the COMPOSITE shader](#composite-shader)  
-      [pixel shader reference](#pixel-shader-reference)  
-      [intrinsic instructions](#intrinsic-instructions)  
-      [per-vertex shader inputs](#per-vertex-shader-inputs)  
-      [per-frame shader inputs](#per-frame-shader-inputs)  
-      [texture sampling](#texture-sampling)  
-      [milkdrop's built-in textures - main, blur, and noise](#milkdrops-built-in-textures---main-blur-and-noise)
-      1. [main](#main)
-      2. [blur1, blur2, blur3](#blur1-blur2-blur3)
-      3. [noise](#noise)  
-         [reading textures from disk](#reading-textures-from-disk)  
-         [random texture selection](#random-texture-selection)  
-         [misc. cool shader tricks](#misc-cool-shader-tricks)  
-         [quality assurance for shaders](#quality-assurance-for-shaders)
-   7. [quality assurance](#3g-quality-assurance)
-   8. [debugging](#3h-debugging)
-   9. [function reference](#3i-function-reference) (for expressions, not shaders)
+   1. [Per-Frame Equations](#3a-per-frame-equations)
+   2. [Per-Vertex Equations](#3b-per-vertex-equations)
+   3. [Variable Pools, Declaring Your Own Variables, Persistence of Values](#3c-variable-pools-declaring-your-own-variables-persistence-of-values)
+   4. [Preset Init Code; Carrying Values Between Variable Pools, Using q1-q32](#3d-preset-init-code-carrying-values-between-variable-pools-using-q1-q32)
+   5. [Custom Shapes and Waves](#3e-custom-shapes-and-waves)
+   6. [Pixel Shaders](#3f-pixel-shaders)  
+      [Conceptual Overview](#conceptual-overview)  
+      [The Warp Shader](#warp-shader)  
+      [The Composite Shader](#composite-shader)  
+      [Pixel Shader Reference](#pixel-shader-reference)  
+      [Intrinsic Instructions](#intrinsic-instructions)  
+      [Per-Vertex Shader Inputs](#per-vertex-shader-inputs)  
+      [Per-Frame Shader Inputs](#per-frame-shader-inputs)  
+      [Texture Sampling](#texture-sampling)  
+      [MilkDrop's Built-In Textures - Main, Blur, and Noise](#milkdrops-built-in-textures---main-blur-and-noise)
+      1. [Main](#main)
+      2. [Blur1, Blur2, Blur3](#blur1-blur2-blur3)
+      3. [Noise](#noise)  
+         [Reading Textures from Disk](#reading-textures-from-disk)  
+         [Random Texture Selection](#random-texture-selection)  
+         [Misc. Cool Shader Tricks](#misc-cool-shader-tricks)  
+         [Quality Assurance for Shaders](#quality-assurance-for-shaders)
+   7. [Quality Assurance](#3g-quality-assurance)
+   8. [Debugging](#3h-debugging)
+   9. [Function Reference](#3i-function-reference) (for expressions, not shaders)
 
 ## 1. About Presets
 
@@ -1012,7 +1010,7 @@ The "skin dots" effect in some of the presets (it makes spots and stripes like y
 
 Note that you can do some cool glow effects by raising the "min" values above 0. Say, for example, you set blur1_min to 0.5. That means that any pixels with color values below 0.5 will get clipped to 0.5. So, when you call GetBlur1(), it's going to give you values in the range \[0.5 .. 1.0\]. However, because you were only using half the range of possible values, the precision of these values will be twice as good. That's the purpose of the min/max values. Watch out, though - having your values clipped to a minimum of 0.5 would look bad if you actually had colors that are over 0.5, and you're not subtracting that 0.5 off.
 
-However, if you do set a min and then subtract it off, you can also get some great glow effects, where only really bright pixels contribute to the "glow" If you set the min to 0.7, for example, and then sample like this:
+However, if you do set a min and then subtract it off, you can also get some great glow effects, where only really bright pixels contribute to the "glow". If you set the min to 0.7, for example, and then sample like this:
 
 ```
 ret += (GetBlur1(uv) - blur1_min)*2;
@@ -1245,14 +1243,13 @@ Note that the inputs must be in the \[0..1\] range.
 
 2. make sure your shaders are zippy.
 
-- avoid 'if' statements.
-- avoid "massive zoom-outs" of any texture. Sampling textures at too high a frequency thrashes your texture cache and will drop your framerate like mad. Sample things near 1:1, or feel free to zoom in close on them, but avoid extreme zoom-outs.
-- avoid sin() and cos() functions if you can. If their inputs don't vary from pixel to pixel, calculate the sin/cos values in the per-frame equations, then store them in q1-q32, and read them into your shader from there.
-- any calculation that results in the same value for all pixels on the screen should be offloaded into MilkDrop's per-frame equations, then passed to the shader via the q1-q32 variables.  
-  These variables are directly accessible from all shaders (q1, q2, etc.) and can also be read in as float4's for convenience
-  (q1-q4 make up a float4 called \_qa; q5-q8 come together in \_qb; etc.).
-- also avoid doing motion/warping calculations in the warp shader, that you could do in the per-vertex equations. Those run on the CPU, which is a huge resource that is almost never completely used; the GPU, although processing 1,000 times as much math because it works per-pixel instead of per-vertex, can use as much of a break as it can get. Any low-frequency effects (values that vary slowly over the screen) should go in the per-vertex equations, and only the high-frequency component of the motion or warping should come from the pixel shader.
-- keep in mind that the DirectX shader compiler is superb at optimizing; anything that can be thrown out, will be. Things like
+   - avoid 'if' statements.
+   - avoid "massive zoom-outs" of any texture. Sampling textures at too high a frequency thrashes your texture cache and will drop your framerate like mad. Sample things near 1:1, or feel free to zoom in close on them, but avoid extreme zoom-outs.
+   - avoid sin() and cos() functions if you can. If their inputs don't vary from pixel to pixel, calculate the sin/cos values in the per-frame equations, then store them in q1-q32, and read them into your shader from there.
+   - any calculation that results in the same value for all pixels on the screen should be offloaded into MilkDrop's per-frame equations, then passed to the shader via the q1-q32 variables.  
+     These variables are directly accessible from all shaders (q1, q2, etc.) and can also be read in as float4's for convenience (q1-q4 make up a float4 called \_qa; q5-q8 come together in \_qb; etc.).
+   - also avoid doing motion/warping calculations in the warp shader, that you could do in the per-vertex equations. Those run on the CPU, which is a huge resource that is almost never completely used; the GPU, although processing 1,000 times as much math because it works per-pixel instead of per-vertex, can use as much of a break as it can get. Any low-frequency effects (values that vary slowly over the screen) should go in the per-vertex equations, and only the high-frequency component of the motion or warping should come from the pixel shader.
+   - keep in mind that the DirectX shader compiler is superb at optimizing; anything that can be thrown out, will be. Things like
 
 ```
 ret *= 1.0;
@@ -1264,20 +1261,16 @@ will completely disappear. If you sample a texture and then the sample doesn't e
 
 - you can use the 'half' type wherever you don't need full 'float' precision. Generally use 'float' for UVs and time values, and 'half' for almost everything else. However, don't stress about it too much, because most GPUs run everything at full-precision & full-speed nowadays - and for the older GPUs that don't, the driver is probably very smart (if it's an Nvidia or ATI card) about auto-substituting halfs for floats wherever possible.
 
-3. before sharing your presets, please make sure they look good in a SQUARE or WIDESCREEN window. If they don't, scan these guidelines and you will probably be able to easily fix it.
-
-The overall design goal in MilkDrop, concerning aspect ratio, is to fit the preset to the long axis of the window, and to crop the rest, but to do all of this without any stretching or zooming (so all internal canvas pixels map 1:1 to screen pixels).
-
-- per-frame/per-vertex equations:
-
-  - multiply XY coords by the values "aspectx" and "aspecty", respectively.
-
-- shader code:
-  - multiply UV coordinates by 'aspect.xy', prior to using them to sample a texture, to make the texture fit on the screen properly.
-    (For example, if the screen is wide, the image will be fitted to cover the width of the screen, and it will be cropped at the top and bottom.)
-  - multiply by 'aspect.zw' to make it fit the other way (it will fit the image to be completely visible in one dimension, and tiled in the other direction).
-  - any time you perturb the UV coordinates in the warp shader, prior to sampling the Main texture, you should multiply the "delta" you are applying by aspect.xy. Otherwise, in a widescreen window, the "delta" will actually be dramatically squished, or in a tall window, the change would be elongated very vertically.
-  - the 'ang' value is aspect-aware, in the per-vertex equations, as well as in the warp and composite shaders. However, if you generate your own high-quality "ang" value using atan2(), beware - you really should multiply the UV's by aspect.xy beforehand, like this:
+3. Before sharing your presets, please make sure they look good in a SQUARE or WIDESCREEN window. If they don't, scan these guidelines and you will probably be able to easily fix it.  
+   The overall design goal in MilkDrop, concerning aspect ratio, is to fit the preset to the long axis of the window, and to crop the rest, but to do all of this without any stretching or zooming (so all internal canvas pixels map 1:1 to screen pixels).
+   - per-frame/per-vertex equations:
+     - multiply XY coords by the values "aspectx" and "aspecty", respectively.
+   - shader code:
+     - multiply UV coordinates by 'aspect.xy', prior to using them to sample a texture, to make the texture fit on the screen properly.
+       (For example, if the screen is wide, the image will be fitted to cover the width of the screen, and it will be cropped at the top and bottom.)
+     - multiply by 'aspect.zw' to make it fit the other way (it will fit the image to be completely visible in one dimension, and tiled in the other direction).
+     - any time you perturb the UV coordinates in the warp shader, prior to sampling the Main texture, you should multiply the "delta" you are applying by aspect.xy. Otherwise, in a widescreen window, the "delta" will actually be dramatically squished, or in a tall window, the change would be elongated very vertically.
+     - the 'ang' value is aspect-aware, in the per-vertex equations, as well as in the warp and composite shaders. However, if you generate your own high-quality "ang" value using atan2(), beware - you really should multiply the UV's by aspect.xy beforehand, like this:
 
 ```
 float2 uv2 = (uv-0.5)*aspect.xy;
