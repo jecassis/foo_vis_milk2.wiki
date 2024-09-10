@@ -1,5 +1,7 @@
 ---
+
 This guide gives the bare technical specifications for writing your own presets. Other guides that complement it are very highly recommended to anyone who wishes to learn more about creating their own presets.
+
 ---
 
 ## Section Listing
@@ -12,23 +14,23 @@ This guide gives the bare technical specifications for writing your own presets.
    3. [Variable Pools, Declaring Your Own Variables, Persistence of Values](#3c-variable-pools-declaring-your-own-variables-persistence-of-values)
    4. [Preset Init Code; Carrying Values Between Variable Pools, Using q1-q32](#3d-preset-init-code-carrying-values-between-variable-pools-using-q1-q32)
    5. [Custom Shapes and Waves](#3e-custom-shapes-and-waves)
-   6. [Pixel Shaders](#3f-pixel-shaders)  
-      [Conceptual Overview](#conceptual-overview)  
-      [The Warp Shader](#warp-shader)  
-      [The Composite Shader](#composite-shader)  
-      [Pixel Shader Reference](#pixel-shader-reference)  
-      [Intrinsic Instructions](#intrinsic-instructions)  
-      [Per-Vertex Shader Inputs](#per-vertex-shader-inputs)  
-      [Per-Frame Shader Inputs](#per-frame-shader-inputs)  
-      [Texture Sampling](#texture-sampling)  
-      [MilkDrop's Built-In Textures - Main, Blur, and Noise](#milkdrops-built-in-textures---main-blur-and-noise)
-      1. [Main](#main)
-      2. [Blur1, Blur2, Blur3](#blur1-blur2-blur3)
-      3. [Noise](#noise)  
-         [Reading Textures from Disk](#reading-textures-from-disk)  
-         [Random Texture Selection](#random-texture-selection)  
-         [Misc. Cool Shader Tricks](#misc-cool-shader-tricks)  
-         [Quality Assurance for Shaders](#quality-assurance-for-shaders)
+   6. [Pixel Shaders](#3f-pixel-shaders)
+      - [Conceptual Overview](#conceptual-overview)
+      - [The Warp Shader](#warp-shader)
+      - [The Composite Shader](#composite-shader)
+      - [Pixel Shader Reference](#pixel-shader-reference)
+      - [Intrinsic Instructions](#intrinsic-instructions)
+      - [Per-Vertex Shader Inputs](#per-vertex-shader-inputs)
+      - [Per-Frame Shader Inputs](#per-frame-shader-inputs)
+      - [Texture Sampling](#texture-sampling)
+      - [MilkDrop's Built-In Textures - Main, Blur, and Noise](#milkdrops-built-in-textures---main-blur-and-noise)
+        1. [Main](#main)
+        2. [Blur1, Blur2, Blur3](#blur1-blur2-blur3)
+        3. [Noise](#noise)
+      - [Reading Textures from Disk](#reading-textures-from-disk)
+      - [Random Texture Selection](#random-texture-selection)
+      - [Misc. Cool Shader Tricks](#misc-cool-shader-tricks)
+      - [Quality Assurance for Shaders](#quality-assurance-for-shaders)
    7. [Quality Assurance](#3g-quality-assurance)
    8. [Debugging](#3h-debugging)
    9. [Function Reference](#3i-function-reference) (for expressions, not shaders)
