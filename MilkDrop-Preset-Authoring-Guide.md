@@ -61,7 +61,7 @@ There are also some hotkeys that will allow you to change certain common paramet
 ```
 MOTION
     i/I - zoom in/out
-    \[ / \] - push motion to the left/right (dx)
+    [ / ] - push motion to the left/right (dx)
     { / } - push motion up/down (dy)
     < / > - rotate left/right (rot)
     o/O - shrink/grow the amplitude of the warp effect
@@ -71,14 +71,14 @@ WAVEFORM
     j/J - scale waveform down/up
     e/E - make the waveform more transparent/more solid
 
-BRIGHTNESS \*\*
-    g/G - decrease, increase gamma (brightness) \*\*
+BRIGHTNESS **
+    g/G - decrease, increase gamma (brightness) **
 
-VIDEO ECHO effect \*\*
-    q/Q - scale 2nd graphics layer down/up \*\*
-    F - flip 2nd graphics layer (cycles through 4 fixed orientations) \*\*
+VIDEO ECHO effect **
+    q/Q - scale 2nd graphics layer down/up **
+    F - flip 2nd graphics layer (cycles through 4 fixed orientations) **
 
-\*\* these keys only have an effect if you are running a
+** these keys only have an effect if you are running a
     MilkDrop 1-era preset. In MilkDrop 2-era presets,
     these values are embedded in the shader, so you need
     to go into the composite shader and tweak the code.
@@ -97,22 +97,22 @@ However, presets get far more interesting if you can take these parameters (such
 You can do this - by writing 'per-frame' and 'per-vertex' equations. Let's start with 'per-frame' equations. These are executed once per frame. So, if you were to type the following equation in:
 
 ```
-    zoom = zoom + 0.1\*sin(time);
+    zoom = zoom + 0.1*sin(time);
 ```
 
 ...then the zoom amount would oscillate between 0.9 and 1.1 over time. (Recall from your geometry classes that sin() returns a value between -1 and 1.) The equation says: "take the static value of 'zoom', then replace it with that value, plus some variation." This particular equation would oscillate (cycle) every 6.28 seconds, since the sin() function's period is 6.28 (PI\*2) seconds. If you wanted it to make it cycle every 2 seconds, you could use:
 
 ```
-zoom = zoom + 0.1\*sin(time\*3.14);
+zoom = zoom + 0.1*sin(time*3.14);
 ```
 
 Now, let's say you wanted to make the color of the waveform (sound wave) that gets plotted on the screen vary through time.
 The color is defined by three values, one for each of the main color components (red, green, and blue), each in the range 0 to 1 (0 is dark, 1 is full intensity). You could use something like this:
 
 ```
-wave\_r = wave\_r + 0.5\*sin(time\*1.13);
-wave\_g = wave\_g + 0.5\*sin(time\*1.23);
-wave\_b = wave\_b + 0.5\*sin(time\*1.33);
+wave_r = wave_r + 0.5*sin(time*1.13);
+wave_g = wave_g + 0.5*sin(time*1.23);
+wave_b = wave_b + 0.5*sin(time*1.33);
 ```
 
 It's nice to stagger the frequencies (1.13, 1.23, and 1.33) of the sine functions for the red, green, and blue color components of the wave so that they cycle at different rates, to avoid them always being all the same (which would create a greyscale wave).
@@ -132,43 +132,43 @@ dx             yes           controls amount of constant horizontal motion; -0.0
 dy             yes           controls amount of constant vertical motion; -0.01 = move up 1% per frame, 0=none, 0.01 = move down 1%
 sx             yes    >0     controls amount of constant horizontal stretching; 0.99=shrink 1%, 1=normal, 1.01=stretch 1%
 sy             yes    >0     controls amount of constant vertical stretching; 0.99=shrink 1%, 1=normal, 1.01=stretch 1%
-wave\_mode      yes    0,1,2,3,4,5,6,7  controls which of the 8 types of waveform is drawn
-wave\_x         yes    0..1   position of the waveform: 0 = far left edge of screen, 0.5 = center, 1 = far right
-wave\_y         yes    0..1   position of the waveform: 0 = very bottom of screen, 0.5 = center, 1 = top
-wave\_r         yes    0..1   amount of red color in the wave (0..1),
-wave\_g         yes    0..1   amount of green color in the wave (0..1)
-wave\_b         yes    0..1   amount of blue color in the wave (0..1)
-wave\_a         yes    0..1   opacity of the wave (0..1) \[0=transparent, 1=opaque\]
-wave\_mystery   yes    -1..1  what this parameter does is a mystery. (honestly, though, this value does different things for each waveform; for example, it could control angle at which the waveform was drawn.)
-wave\_usedots   yes    0/1    if 1, the waveform is drawn as dots (instead of lines)
-wave\_thick     yes    0/1    if 1, the waveform's lines (or dots) are drawn with double thickness
-wave\_additive  yes    0/1    if 1, the wave is drawn additively, saturating the image at white
-wave\_brighten  yes    0/1    if 1, all 3 r/g/b colors will be scaled up until at least one reaches 1.0
-ob\_size        yes    0..0.5 thickness of the outer border drawn at the edges of the screen every frame
-ob\_r           yes    0..1   amount of red color in the outer border
-ob\_g           yes    0..1   amount of green color in the outer border
-ob\_b           yes    0..1   amount of blue color in the outer border
-ob\_a           yes    0..1   opacity of the outer border (0=transparent, 1=opaque)
-ib\_size        yes    0..0.5 thickness of the inner border drawn at the edges of the screen every frame
-ib\_r           yes    0..1   amount of red color in the inner border
-ib\_g           yes    0..1   amount of green color in the inner border
-ib\_b           yes    0..1   amount of blue color in the inner border
-ib\_a           yes    0..1   opacity of the inner border (0=transparent, 1=opaque)
-mv\_r           yes    0..1   amount of red color in the motion vectors
-mv\_g           yes    0..1   amount of green color in the motion vectors
-mv\_b           yes    0..1   amount of blue color in the motion vectors
-mv\_a           yes    0..1   opacity of the motion vectors (0=transparent, 1=opaque)
-mv\_x           yes    0..64  the number of motion vectors in the X direction
-mv\_y           yes    0..48  the number of motion vectors in the Y direction
-mv\_l           yes    0..5   the length of the motion vectors (0=no trail, 1=normal, 2=double...)
-mv\_dx          yes    -1..1  horizontal placement offset of the motion vectors
-mv\_dy          yes    -1..1  vertical placement offset of the motion vectors
+wave_mode      yes    0,1,2,3,4,5,6,7  controls which of the 8 types of waveform is drawn
+wave_x         yes    0..1   position of the waveform: 0 = far left edge of screen, 0.5 = center, 1 = far right
+wave_y         yes    0..1   position of the waveform: 0 = very bottom of screen, 0.5 = center, 1 = top
+wave_r         yes    0..1   amount of red color in the wave (0..1),
+wave_g         yes    0..1   amount of green color in the wave (0..1)
+wave_b         yes    0..1   amount of blue color in the wave (0..1)
+wave_a         yes    0..1   opacity of the wave (0..1) [0=transparent, 1=opaque]
+wave_mystery   yes    -1..1  what this parameter does is a mystery. (honestly, though, this value does different things for each waveform; for example, it could control angle at which the waveform was drawn.)
+wave_usedots   yes    0/1    if 1, the waveform is drawn as dots (instead of lines)
+wave_thick     yes    0/1    if 1, the waveform's lines (or dots) are drawn with double thickness
+wave_additive  yes    0/1    if 1, the wave is drawn additively, saturating the image at white
+wave_brighten  yes    0/1    if 1, all 3 r/g/b colors will be scaled up until at least one reaches 1.0
+ob_size        yes    0..0.5 thickness of the outer border drawn at the edges of the screen every frame
+ob_r           yes    0..1   amount of red color in the outer border
+ob_g           yes    0..1   amount of green color in the outer border
+ob_b           yes    0..1   amount of blue color in the outer border
+ob_a           yes    0..1   opacity of the outer border (0=transparent, 1=opaque)
+ib_size        yes    0..0.5 thickness of the inner border drawn at the edges of the screen every frame
+ib_r           yes    0..1   amount of red color in the inner border
+ib_g           yes    0..1   amount of green color in the inner border
+ib_b           yes    0..1   amount of blue color in the inner border
+ib_a           yes    0..1   opacity of the inner border (0=transparent, 1=opaque)
+mv_r           yes    0..1   amount of red color in the motion vectors
+mv_g           yes    0..1   amount of green color in the motion vectors
+mv_b           yes    0..1   amount of blue color in the motion vectors
+mv_a           yes    0..1   opacity of the motion vectors (0=transparent, 1=opaque)
+mv_x           yes    0..64  the number of motion vectors in the X direction
+mv_y           yes    0..48  the number of motion vectors in the Y direction
+mv_l           yes    0..5   the length of the motion vectors (0=no trail, 1=normal, 2=double...)
+mv_dx          yes    -1..1  horizontal placement offset of the motion vectors
+mv_dy          yes    -1..1  vertical placement offset of the motion vectors
 decay          yes    0..1   controls the eventual fade to black; 1=no fade, 0.9=strong fade, 0.98=recommended
 gamma          yes    >0     controls display brightness; 1=normal, 2=double, 3=triple, etc.
-echo\_zoom      yes    >0     controls the size of the second graphics layer
-echo\_alpha     yes    >0     controls the opacity of the second graphics layer; 0=transparent (off), 0.5=half-mix, 1=opaque
-echo\_orient    yes    0,1,2,3 selects an orientation for the second graphics layer. 0=normal, 1=flip on x, 2=flip on y, 3=flip on both
-darken\_center  yes    0/1    if 1, help keeps the image from getting too bright by continually dimming the center point
+echo_zoom      yes    >0     controls the size of the second graphics layer
+echo_alpha     yes    >0     controls the opacity of the second graphics layer; 0=transparent (off), 0.5=half-mix, 1=opaque
+echo_orient    yes    0,1,2,3 selects an orientation for the second graphics layer. 0=normal, 1=flip on x, 2=flip on y, 3=flip on both
+darken_center  yes    0/1    if 1, help keeps the image from getting too bright by continually dimming the center point
 wrap           yes    0/1    sets whether or not screen elements can drift off of one side and onto the other
 invert         yes    0/1    inverts the colors in the image
 brighten       yes    0/1    brightens the darker parts of the image (nonlinear; square root filter)
@@ -187,9 +187,9 @@ progress       NO     0..1   progress through the current preset; if preset was 
 bass           NO     >0     retrieves the current amount of bass. 1 is normal; below ~0.7 is quiet; above ~1.3 is loud bass
 mid            NO     >0       -same, but for mids (middle frequencies)
 treb           NO     >0       -same, but for treble (high) frequencies
-bass\_att       NO     >0     retrieves an attenuated reading on the bass, meaning that it is damped in time and doesn't change so rapidly.
-mid\_att        NO     >0       -same, but for mids (middle frequencies)
-treb\_att       NO     >0       -same, but for treble (high) frequencies
+bass_att       NO     >0     retrieves an attenuated reading on the bass, meaning that it is damped in time and doesn't change so rapidly.
+mid_att        NO     >0       -same, but for mids (middle frequencies)
+treb_att       NO     >0       -same, but for treble (high) frequencies
 
 meshx          NO     8-128  tells you the user's mesh size in the X direction. always an integer value.
 meshy          NO     6-96   tells you the user's mesh size in the Y direction. always an integer value.
@@ -200,13 +200,13 @@ aspectx        NO     >0     multiply an x-coordinate by this to make the preset
 aspecty        NO     >0     multiply a y-coordinate by this to make the preset look the same at any aspect (window height:width) ratio.
                                -value: if widescreen, w/h; if window is tall, 1.
 
-blur1\_min      yes    0..1   Normally these are set to 0 (min) and 1 (max).
-blur2\_min      yes    0..1   You can clamp the values in the blur texture to a tighter
-blur3\_min      yes    0..1     range, though.
-blur1\_max      yes    0..1   This will increase the precision in the blur textures,
-blur2\_max      yes    0..1     but you run the risk of clamping values to your min/max.
-blur3\_max      yes    0..1   If you use the GetBlur1() .. GetBlur3() functions to sample
-blur1\_edge\_darken yes 0..1     the blur texture, they will automatically "unpack" the
+blur1_min      yes    0..1   Normally these are set to 0 (min) and 1 (max).
+blur2_min      yes    0..1   You can clamp the values in the blur texture to a tighter
+blur3_min      yes    0..1     range, though.
+blur1_max      yes    0..1   This will increase the precision in the blur textures,
+blur2_max      yes    0..1     but you run the risk of clamping values to your min/max.
+blur3_max      yes    0..1   If you use the GetBlur1() .. GetBlur3() functions to sample
+blur1_edge_darken yes 0..1     the blur texture, they will automatically "unpack" the
                                values for you in the end!
 
 q1             yes    any    } Used to carry values along a chain
@@ -216,7 +216,7 @@ q4             yes    any    }    to the preset per-vertex code;
 q5             yes    any    }    or to the custom shape per-frame code,
 q6             yes    any    }    or to the custom wave per-frame code,
 q7             yes    any    }      then to the custom wave per-vertex code;
-...                        }    or to the \[pixel\] shader code.
+...                        }    or to the [pixel] shader code.
 q31            yes    any    } **[Click here to see a diagram for the Q vars](q_vars.gif).**
 q32            yes    any    }
 ```
@@ -226,8 +226,8 @@ Some of the variables are read-only, meaning that you shouldn't change their val
 You can also make up to 30 of your own variables. For example:
 
 ```
-    my\_volume = (bass + mid + treb)/3;
-    zoom = zoom + 0.1\*(my\_volume - 1);
+my_volume = (bass + mid + treb)/3;
+zoom = zoom + 0.1*(my_volume - 1);
 ```
 
 This would make the zoom amount increase when the music is loud, and decrease when the music is quiet.
@@ -241,7 +241,7 @@ So far we've discussed only how to change parameters based on time. What if you 
 The code for this per-vertex equation is simple:
 
 ```
-    zoom = zoom + rad\*0.1;
+    zoom = zoom + rad*0.1;
 ```
 
 Where 'rad' is the radius of the pixel if it were cast into polar coordinates; from another perspective, 'rad' is the distance of the pixel from the center of the screen. 'rad is zero at the center, and 1 at the corners. So if we run the above code, the image will be zoomed into 10% more at the edges of the screen than at the center.
@@ -256,8 +256,8 @@ y          NO     0..1     retrieves the y-position of the current pixel. At the
 rad        NO     0..1     retrives the distance of the pixel from the center of the screen. At the center of the screen this will be zero, and at the corners, 1.
                                 (The middle of the edges will be 0.707 (half of the square root of 2).
 ang        NO     0..6.28  retrieves the angle of the current pixel, with respect to the center of the screen.
-                                If the point is to the right of the center, this is zero; above it, it is PI/2 (1.57); to the left, it is PI (3.14); and below, it is 4.71 (PI\*3/2).
-                                If it is just a dab below being directly to the right of the center of the screen, the value will approach 6.28 (PI\*2).
+                                If the point is to the right of the center, this is zero; above it, it is PI/2 (1.57); to the left, it is PI (3.14); and below, it is 4.71 (PI*3/2).
+                                If it is just a dab below being directly to the right of the center of the screen, the value will approach 6.28 (PI*2).
                                 (note: this is simply the arctangent of y over x, precomputed for you.)
 
 zoom       yes    >0       controls inward/outward motion. 0.9=zoom out 10% per frame, 1.0=no zoom, 1.1=zoom in 10%
@@ -280,9 +280,9 @@ progress   NO     0..1     progress through the current preset; if preset was ju
 bass       NO     >0       retrieves the current amount of bass. 1 is normal; below ~0.7 is quiet; above ~1.3 is loud bass
 mid        NO     >0         -same, but for mids (middle frequencies)
 treb       NO     >0         -same, but for treble (high) frequencies
-bass\_att   NO     >0       retrieves an attenuated reading on the bass, meaning that it is damped in time and doesn't change so rapidly.
-mid\_att    NO     >0         -same, but for mids (middle frequencies)
-treb\_att   NO     >0         -same, but for treble (high) frequencies
+bass_att   NO     >0       retrieves an attenuated reading on the bass, meaning that it is damped in time and doesn't change so rapidly.
+mid_att    NO     >0         -same, but for mids (middle frequencies)
+treb_att   NO     >0         -same, but for treble (high) frequencies
 
 meshx      NO     8-192    tells you the user's mesh size in the X direction. always an integer value.
 meshy      NO     6-144    tells you the user's mesh size in the Y direction. always an integer value.
@@ -300,7 +300,7 @@ q4         yes    any      }    to the preset per-vertex code;
 q5         yes    any      }    or to the custom shape per-frame code,
 q6         yes    any      }    or to the custom wave per-frame code,
 q7         yes    any      }      then to the custom wave per-vertex code;
-...                      }    or to the \[pixel\] shader code.
+...                      }    or to the [pixel] shader code.
 q31        yes    any      } **[Click here to see a diagram for the Q vars](q_vars.gif).**
 q32        yes    any      }
 ```
@@ -396,18 +396,18 @@ CUSTOM SHAPE PER-FRAME VARIABLES
 ----------------------
 NAME    WRITABLE? RANGE    DESCRIPTION
 ----    --------- -----    -----------
-num\_inst   no     1-1024   The total # of instances (the number of times to repeat the per-frame equations for, & draw, this shape).
-instance   no     0..num\_inst-1   The current instance number that the equations are being executed for.
+num_inst   no     1-1024   The total # of instances (the number of times to repeat the per-frame equations for, & draw, this shape).
+instance   no     0..num_inst-1   The current instance number that the equations are being executed for.
 sides      yes    3-100    the default number of sides that make up the polygonal shape
 thick      yes    0/1      if ON, the border will be overdrawn 4X to make it thicker, bolder, and more visible
 additive   yes    0/1      if ON, the shape will add color to sature the image toward white; otherwise, it will replace what's there.
 x          yes    0..1     default x position of the shape (0..1; 0=left side, 1=right side)
 y          yes    0..1     default y position of the shape (0..1; 0=bottom, 1=top of screen)
 rad        yes    0+       default radius of the shape (0+)
-ang        yes    0..6.28  default rotation angle of the shape (0...2\*pi)
+ang        yes    0..6.28  default rotation angle of the shape (0...2*pi)
 textured   yes    0/1      if ON, the shape will be textured with the image from the previous frame
-tex\_zoom   yes    >0       the portion of the previous frame's image to use with the shape
-tex\_ang    yes    0..6.28  the angle at which to rotate the previous frame's image before applying it to the shape
+tex_zoom   yes    >0       the portion of the previous frame's image to use with the shape
+tex_ang    yes    0..6.28  the angle at which to rotate the previous frame's image before applying it to the shape
 r          yes    0..1     default amount of red color toward the center of the shape (0..1)
 g          yes    0..1     default amount of green color toward the center of the shape (0..1)
 b          yes    0..1     default amount of blue color toward the center of the shape (0..1)
@@ -416,10 +416,10 @@ r2         yes    0..1     default amount of red color toward the outer edge of 
 g2         yes    0..1     default amount of green color toward the outer edge of the shape (0..1)
 b2         yes    0..1     default amount of blue color toward the outer edge of the shape (0..1)
 a2         yes    0..1     default opacity of the outer edge of the shape; 0=transparent, 1=opaque
-border\_r   yes    0..1     default amount of red color in the shape's border (0..1)
-border\_g   yes    0..1     default amount of green color in the shape's border (0..1)
-border\_b   yes    0..1     default amount of blue color in the shape's border (0..1)
-border\_a   yes    0..1     default opacity of the shape's border; 0=transparent, 1=opaque
+border_r   yes    0..1     default amount of red color in the shape's border (0..1)
+border_g   yes    0..1     default amount of green color in the shape's border (0..1)
+border_b   yes    0..1     default amount of blue color in the shape's border (0..1)
+border_a   yes    0..1     default opacity of the shape's border; 0=transparent, 1=opaque
 
 time       NO     >0       retrieves the current time, in seconds, since MilkDrop started running
 fps        NO     >0       retrieves the current framerate, in frames per second.
@@ -430,9 +430,9 @@ progress   NO     0..1     progress through the current preset; if preset was ju
 bass       NO     >0       retrieves the current amount of bass. 1 is normal; below ~0.7 is quiet; above ~1.3 is loud bass
 mid        NO     >0         -same, but for mids (middle frequencies)
 treb       NO     >0         -same, but for treble (high) frequencies
-bass\_att   NO     >0       retrieves an attenuated reading on the bass, meaning that it is damped in time and doesn't change so rapidly.
-mid\_att    NO     >0         -same, but for mids (middle frequencies)
-treb\_att   NO     >0         -same, but for treble (high) frequencies
+bass_att   NO     >0       retrieves an attenuated reading on the bass, meaning that it is damped in time and doesn't change so rapidly.
+mid_att    NO     >0         -same, but for mids (middle frequencies)
+treb_att   NO     >0         -same, but for treble (high) frequencies
 
 q1         yes    any      } Used to carry values along a chain
 q2         yes    any      }  from the preset init code,
@@ -441,7 +441,7 @@ q4         yes    any      }    to the preset per-vertex code;
 q5         yes    any      }    or to the custom shape per-frame code,
 q6         yes    any      }    or to the custom wave per-frame code,
 q7         yes    any      }      then to the custom wave per-vertex code;
-...                      }    or to the \[pixel\] shader code.
+...                      }    or to the [pixel] shader code.
 q31        yes    any      } **[Click here to see a diagram for the Q vars](q_vars.gif).**
 q32        yes    any      }
 
@@ -476,9 +476,9 @@ progress   NO     0..1     progress through the current preset; if preset was ju
 bass       NO     >0       retrieves the current amount of bass. 1 is normal; below ~0.7 is quiet; above ~1.3 is loud bass
 mid        NO     >0         -same, but for mids (middle frequencies)
 treb       NO     >0         -same, but for treble (high) frequencies
-bass\_att   NO     >0       retrieves an attenuated reading on the bass, meaning that it is damped in time and doesn't change so rapidly.
-mid\_att    NO     >0         -same, but for mids (middle frequencies)
-treb\_att   NO     >0         -same, but for treble (high) frequencies
+bass_att   NO     >0       retrieves an attenuated reading on the bass, meaning that it is damped in time and doesn't change so rapidly.
+mid_att    NO     >0         -same, but for mids (middle frequencies)
+treb_att   NO     >0         -same, but for treble (high) frequencies
 
 q1         yes    any      } Used to carry values along a chain
 q2         yes    any      }  from the preset init code,
@@ -487,7 +487,7 @@ q4         yes    any      }    to the preset per-vertex code;
 q5         yes    any      }    or to the custom shape per-frame code,
 q6         yes    any      }    or to the custom wave per-frame code,
 q7         yes    any      }      then to the custom wave per-vertex code;
-...                      }    or to the \[pixel\] shader code.
+...                      }    or to the [pixel] shader code.
 q31        yes    any      } **[Click here to see a diagram for the Q vars](q_vars.gif).**
 q32        yes    any      }
 
@@ -525,9 +525,9 @@ progress   NO     0..1     progress through the current preset; if preset was ju
 bass       NO     >0       retrieves the current amount of bass. 1 is normal; below ~0.7 is quiet; above ~1.3 is loud bass
 mid        NO     >0         -same, but for mids (middle frequencies)
 treb       NO     >0         -same, but for treble (high) frequencies
-bass\_att   NO     >0       retrieves an attenuated reading on the bass, meaning that it is damped in time and doesn't change so rapidly.
-mid\_att    NO     >0         -same, but for mids (middle frequencies)
-treb\_att   NO     >0         -same, but for treble (high) frequencies
+bass_att   NO     >0       retrieves an attenuated reading on the bass, meaning that it is damped in time and doesn't change so rapidly.
+mid_att    NO     >0         -same, but for mids (middle frequencies)
+treb_att   NO     >0         -same, but for treble (high) frequencies
 
 q1         yes    any      } Used to carry values along a chain
 q2         yes    any      }  from the preset init code,
@@ -536,7 +536,7 @@ q4         yes    any      }    to the preset per-vertex code;
 q5         yes    any      }    or to the custom shape per-frame code,
 q6         yes    any      }    or to the custom wave per-frame code,
 q7         yes    any      }      then to the custom wave per-vertex code;
-...                      }    or to the \[pixel\] shader code.
+...                      }    or to the [pixel] shader code.
 q31        yes    any      } **[Click here to see a diagram for the Q vars](q_vars.gif).**
 q32        yes    any      }
 
@@ -589,7 +589,7 @@ You can then sample that image (or others), do some math on the result, sample s
 
 Each preset in MilkDrop 2 has two pixel shaders: the warp shader, which warps the image from frame to frame, and the composite shader, which draws the frame to the screen (with or without special effects).
 
-To edit or experiment with these shaders, while MilkDrop is running, hit 'M' to view the preset editing menu. The scroll down to either `\[edit warp shader\]` or `\[edit composite shader\]` and hit ENTER. If you don't see either of these options, it means the current preset is an old MilkDrop 1 preset; in this case, you can either try a different preset, or you can upgrade the current preset by selecting `update preset's pixel shader version` toward the bottom of the menu. Keep in mind that if you upgrade a preset's pixel shader version and then save it to disk, it might not be usable anymore on other computers with older graphics chips.
+To edit or experiment with these shaders, while MilkDrop is running, hit 'M' to view the preset editing menu. The scroll down to either `[edit warp shader]` or `[edit composite shader]` and hit ENTER. If you don't see either of these options, it means the current preset is an old MilkDrop 1 preset; in this case, you can either try a different preset, or you can upgrade the current preset by selecting `update preset's pixel shader version` toward the bottom of the menu. Keep in mind that if you upgrade a preset's pixel shader version and then save it to disk, it might not be usable anymore on other computers with older graphics chips.
 
 Now go edit one of the two shaders. Once you're in there, editing, hit F9 - this will toggle the onscreen quick reference for writing shaders. It's very handy. Press F9 again to hide it.
 
@@ -598,15 +598,15 @@ Now go edit one of the two shaders. Once you're in there, editing, hit F9 - this
 Here is an example of a simple WARP shader. It is run over every pixel of the internal canvas, with the output being back to the canvas itself (it's a double-buffered texture). Any special effects that happen here get "baked" into the image, and will persist into the next frame.
 
 ```
-shader\_body
+shader_body
 {
     // sample a pixel from the previous frame.
     // uv coord is slightly warped (driven by the per-vertex equations),
     //   and is what creates the main "movement" in our preset.
-    ret = tex2D( sampler\_main, uv ).xyz;
+    ret = tex2D( sampler_main, uv ).xyz;
 
     // darken over time
-    ret \*= 0.97;
+    ret *= 0.97;
 }
 ```
 
@@ -617,11 +617,10 @@ If the preset had no motion in it, or if we used uv_orig instead of uv, we would
 
 Note that MilkDrop's internal canvas (texture) can only store colors in the \[0..1\] range, so if your shader outputs values beyond that range, the values will be clipped to 0 or 1. Within the body of the shader, you can go nuts, using any number ranges you want; this restriction only applies to the final output.
 
-Note that there are several ways to darken pixels over time, and the color precision (8 bits per color channel, or 256 shades, or \[0..1\]
-in increments of 0.004) means you have to be careful about darkening the color over time. If you're going to darken using this:
+Note that there are several ways to darken pixels over time, and the color precision (8 bits per color channel, or 256 shades, or \[0..1\] in increments of 0.004) means you have to be careful about darkening the color over time. If you're going to darken using this:
 
 ```
-ret \*= 0.97;
+ret *= 0.97;
 ```
 
 then you shouldn't use a multiplier above 0.98, because, due to precision, dark-ish pixels will never become fully dark. Another way to do it is this:
@@ -635,7 +634,7 @@ The above darkening method will make the pixels go dark, although, sometimes too
 Probably the best thing is to combine the two:
 
 ```
-ret = (ret - 0.002)\*0.99;
+ret = (ret - 0.002)*0.99;
 ```
 
 This gives you a partially constant, partially linear darkening effect, and it tends to look the best. Tweak the values as needed.
@@ -645,15 +644,15 @@ This gives you a partially constant, partially linear darkening effect, and it t
 Here is an example of a simple COMPOSITE shader. It is run over every pixel in the visualizer window, the output being the actual screen that you see. Anything you do here will NOT affect the subsequent frame - it will only affect the display of the _current_ frame.
 
 ```
-shader\_body
+shader_body
 {
     // sample the corresponding pixel from the internal rendering canvas
     // note that, here, 'uv' is undistorted.
-    // in the warp shader, 'uv' is warped, and 'uv\_orig' is undistorted!
-    ret = tex2D(sampler\_main, uv).xyz;
+    // in the warp shader, 'uv' is warped, and 'uv_orig' is undistorted!
+    ret = tex2D(sampler_main, uv).xyz;
 
     // make it a little bit "overbright"
-    ret \*= 1.8;
+    ret *= 1.8;
 }
 ```
 
@@ -662,9 +661,9 @@ The composite shader is easy to understand. We just sample the internal canvas a
 Note that we could do other fancy stuff here instead, like:
 
 ```
-float2 uv\_flipped = 1 - uv;    // '1' auto-replicates to float2(1,1)
-    ret = max( tex2D(sampler\_main, uv).xyz,
-                tex2D(sampler\_main, uv\_flipped).xyz );
+float2 uv_flipped = 1 - uv;    // '1' auto-replicates to float2(1,1)
+    ret = max( tex2D(sampler_main, uv).xyz,
+                tex2D(sampler_main, uv_flipped).xyz );
     ret = pow(ret, float3(0.5, 1, 2));
 ```
 
@@ -697,9 +696,9 @@ float4x3    3d transformation matrix. (Rotate, scale, translation.)
 
 Operators
 ----------
-+ - \* /     typical arithmetic operators.
++ - * /     typical arithmetic operators.
 
-a += b      same as "a = a + b". Also valid:  -=  \*=  /=
+a += b      same as "a = a + b". Also valid:  -=  *=  /=
 
 ==          equality test.
 <           less than.
@@ -742,22 +741,22 @@ abs(a)        Absolute value. Returns max(a, -a).
 frac(a)       Fractional value. Returns (a - (int)a). (the part after the decimal)
 floor(a)      Floor. Returns ((int)a). (the part before the decimal)
                 Only works on single floats.
-saturate(a)   Clamps a to the \[0..1\] range. Often FREE (costs no extra instructions).
+saturate(a)   Clamps a to the [0..1] range. Often FREE (costs no extra instructions).
 max(a,b)      Returns the greater of each component between a and b.
 min(a,b)      Returns the lesser of each component between a and b.
 sqrt(a)       Returns square root of input(s). Input should be >= 0. Output always positive.
 pow(a,b)      Returns a^b. b can be same type as a, or just a scalar (single float).
 exp(a)        Returns 2^a.
 log(a)        Returns log2(a).
-lerp(a,b,c)   Linear interpolate... blends from a to b based on the value of c\[0..1\].
-                (Or extrapolates, if c is outside \[0..1\] range.)
+lerp(a,b,c)   Linear interpolate... blends from a to b based on the value of c[0..1].
+                (Or extrapolates, if c is outside [0..1] range.)
                 a and b must be same type; can can be that same type, or just float.
-                Returns a + c\*(b-a). Return type is same as a and b.
+                Returns a + c*(b-a). Return type is same as a and b.
 dot(a,b)      Dot product. All versions return _A SINGLE FLOAT_.
                 dot(float  a, float  b) returns a+b.
-                dot(float2 a, float2 b) returns a.x\*b.x + a.y\*b.y.
-                dot(float3 a, float3 b) returns a.x\*b.x + a.y\*b.y + a.z\*b.z.
-                dot(float4 a, float4 b) returns a.x\*b.x + a.y\*b.y + a.z\*b.z + a.w\*b.w.
+                dot(float2 a, float2 b) returns a.x*b.x + a.y*b.y.
+                dot(float3 a, float3 b) returns a.x*b.x + a.y*b.y + a.z*b.z.
+                dot(float4 a, float4 b) returns a.x*b.x + a.y*b.y + a.z*b.z + a.w*b.w.
 lum(a)        Converts a color (float3) to greyscale, or "luminance", for the human eye.
                 Returns dot(a, float3(0.32,0.49,0.29)).
                 Tip: oversaturate a color using "col = lerp(lum(col), col, 2);"
@@ -768,11 +767,11 @@ normalize(a)  Input is float2, float3, or float4 vector; normalizes it to unit l
 
 texture operations
 ------------------
-    tex2D(sampler\_name, uv)
+    tex2D(sampler_name, uv)
                 Samples a 2D texture at the coordinates 'uv', where UV is a float2.
                 Returns a float4 (r,g,b,alpha).
 
-tex3D(sampler\_name, uvw)
+tex3D(sampler_name, uvw)
                 Samples a volume (3D) texture at the coordinates 'uvw', where UVW is a float3.
                 You could use this to sample a built-in "noise volume" or a volume texture
                 from a .DDS texture (that holds a 3D texture).
@@ -793,15 +792,15 @@ atan2(y,x)    Returns the arctangent of y/x. In english, this means that if you 
                 it a Y and X coordinate (with the origin at zero), it will tell you
                 the angle you are at, with respect to the origin. The signs of x and y
                 are used to determine the quadrant of the return values in the range
-                \[-pi, pi\]. atan2 is well-defined for every point other than the origin.
+                [-pi, pi]. atan2 is well-defined for every point other than the origin.
                 You basically always want to use it like this:
-                    float2 uv2 = (uv-0.5)\*aspect.xy;  // widescreen- or 4:3-friendly
+                    float2 uv2 = (uv-0.5)*aspect.xy;  // widescreen- or 4:3-friendly
                     float ang = atan2(uv2.y,uv2.x);
                 SLOW - use with care.
 mul(a,b)      Multiplies a vector and a matrix together. You can treat the matrix
                 as row-major or column-major based on whether you do mul(vec,mat)
                 or mul(mat,vec).
-cross(a,b)    Cross product. Returns (a.yzx\*b.zxy - a.zxy\*b.yzx).
+cross(a,b)    Cross product. Returns (a.yzx*b.zxy - a.zxy*b.yzx).
                 Input and output must be float3's.
                 Slow - use with care.
 if (a == b)   'If' blocks work in pixel shaders, although they can be very slow;
@@ -825,32 +824,32 @@ Also, you can divide by an integer constant without suffixing it with ".0"; in C
 Warp shader:
 
 ```
-float2 uv;          // .xy = warped UV coords, ~\[0..1\]
-float2 uv\_orig;     // .xy = original (un-warped) UV coords. \[0..1\]
-float  rad;         // radius of the current pixel from center of screen \[0..1\]
-float  ang;         // angle of the current pixel from center of screen \[0..2\*PI\]
+float2 uv;          // .xy = warped UV coords, ~[0..1]
+float2 uv_orig;     // .xy = original (un-warped) UV coords. [0..1]
+float  rad;         // radius of the current pixel from center of screen [0..1]
+float  ang;         // angle of the current pixel from center of screen [0..2*PI]
 ```
 
 Composite shader:
 
 ```
-float2 uv;          // .xy = \[un-warped\] UV coords.
-float  rad;         // radius of the current pixel from center of screen \[0..1\]
-float  ang;         // angle of the current pixel from center of screen \[0..2\*PI\]
-float3 hue\_shader;  // .xyz = a color that varies across the screen
+float2 uv;          // .xy = [un-warped] UV coords.
+float  rad;         // radius of the current pixel from center of screen [0..1]
+float  ang;         // angle of the current pixel from center of screen [0..2*PI]
+float3 hue_shader;  // .xyz = a color that varies across the screen
                     //          (the old 'hue shader' effect from MilkDrop 1).
 ```
 
-Note that for both shaders, the vertex-interpolated angle value (ang) gets a bit wonky near the center of the screen, where it is very difficult to interpolate well (because it wraps suddenly from 0 to PI\*2 at 9 o'clock on your screen). If you see artifacts due to this, just use
+Note that for both shaders, the vertex-interpolated angle value (ang) gets a bit wonky near the center of the screen, where it is very difficult to interpolate well (because it wraps suddenly from 0 to PI*2 at 9 o'clock on your screen). If you see artifacts due to this, just use
 
 ```
-float better\_ang = atan2(uv.y - 0.5, uv.x - 0.5);
+float better_ang = atan2(uv.y - 0.5, uv.x - 0.5);
 ```
 
 It's very slow, but will give you perfect results. Also, if you want a slightly higher-quality value for the radius, use:
 
 ```
-float better\_rad = length(uv - 0.5);
+float better_rad = length(uv - 0.5);
 ```
 
 The unwarped UV values will always be of impeccable quality, though, because they will be interpolated in the direction that they vary, and the rectilinear mesh is aligned perfectly for this.
@@ -860,35 +859,35 @@ The unwarped UV values will always be of impeccable quality, though, because the
 MilkDrop feeds lots of data into the the shaders. Here is a list of everything that the shaders can access.
 
 ```
-float4 rand\_preset;  // 4 random floats \[0..1\], updated once per preset
-float4 rand\_frame;   // 4 random floats \[0..1\], updated each frame
-float  time;         // the time, in seconds, starting at zero when the \*preset\* starts.
+float4 rand_preset;  // 4 random floats [0..1], updated once per preset
+float4 rand_frame;   // 4 random floats [0..1], updated each frame
+float  time;         // the time, in seconds, starting at zero when the *preset* starts.
                     //   (wraps back to zero after 10,000 seconds locked on a single preset.)
 float  fps;          // the current framerate (frames per second).
 float  frame;        // the current frame #.
-float  progress;     // the progress through the current preset. \[0..1\]
+float  progress;     // the progress through the current preset. [0..1]
 
 float  bass;         // immediate info about audio levels,
 float  mid;          //  just like in the per-frame equations,
 float  treb;         //   etc.
 float  vol;          //
-float  bass\_att;     // slightly dampened info about audio levels.
-float  mid\_att;      //  look at bass/bass\_att, for example;
-float  treb\_att;     //   if it's >1, then the bass is spiking.
-float  vol\_att;      //
+float  bass_att;     // slightly dampened info about audio levels.
+float  mid_att;      //  look at bass/bass_att, for example;
+float  treb_att;     //   if it's >1, then the bass is spiking.
+float  vol_att;      //
 
-float4 aspect        // .xy: multiplier to use on UV's to paste an image fullscreen, \*aspect-aware\*; .zw = inverse.
+float4 aspect        // .xy: multiplier to use on UV's to paste an image fullscreen, *aspect-aware*; .zw = inverse.
 float4 texsize       // info about the size of the internal canvas, in pixels.
                     //   .xy = (width,height); .zw = (1/(float)w, 1/(float)h)
 
-// here are some values that roam around in the \[0..1\] range at varying speeds.
-float4 slow\_roam\_cos // .xyzw ~= 0.5 + 0.5\*cos(time \* float4(~0.005, ~0.008, ~0.013, ~0.022))
-float4 roam\_cos      // .xyzw ~= 0.5 + 0.5\*cos(time \* float4(~0.3, ~1.3, ~5, ~20))
+// here are some values that roam around in the [0..1] range at varying speeds.
+float4 slow_roam_cos // .xyzw ~= 0.5 + 0.5*cos(time * float4(~0.005, ~0.008, ~0.013, ~0.022))
+float4 roam_cos      // .xyzw ~= 0.5 + 0.5*cos(time * float4(~0.3, ~1.3, ~5, ~20))
 // here are the corresponding sine values, in case you want them.
 // pick a cos/sin pair and use the same accessor on it (.x, .z, etc.)
 // to get plot a point making a circle over time.
-float4 slow\_roam\_sin // .xyzw ~= same, but using sin()
-float4 roam\_sin      // .xyzw ~= same, but using sin()
+float4 slow_roam_sin // .xyzw ~= same, but using sin()
+float4 roam_sin      // .xyzw ~= same, but using sin()
 // of course, if you want anything more complicated, just generate it
 // yourself in the per-frame equations, save it in q1-q32, and it will
 // be available to your shaders!
@@ -899,54 +898,54 @@ float  q2;           //  as output by the preset's per-frame equations.
 float  q31;          //
 float  q32;          //
 
-float4 \_qa;          // q1-q4    The values of the q1-q32 variables,
-float4 \_qb;          // q5-q8     grouped into float4's
-float4 \_qc;          // q9-q12     for more convenient access.
-float4 \_qd;          // q13-q16
-float4 \_qe;          // q17-q20
-float4 \_qf;          // q21-q24
-float4 \_qg;          // q25-q28
-float4 \_qh;          // q29-q32
+float4 _qa;          // q1-q4    The values of the q1-q32 variables,
+float4 _qb;          // q5-q8     grouped into float4's
+float4 _qc;          // q9-q12     for more convenient access.
+float4 _qd;          // q13-q16
+float4 _qe;          // q17-q20
+float4 _qf;          // q21-q24
+float4 _qg;          // q25-q28
+float4 _qh;          // q29-q32
 
-float  blur1\_min     // these are the values of the min/max
-float  blur1\_max     //  allowable color values for the 3 blur passes,
-float  blur2\_min     //   as set from the onscreen menus.
-float  blur2\_max     //    more info below.
-float  blur3\_min     //
-float  blur3\_max     //
+float  blur1_min     // these are the values of the min/max
+float  blur1_max     //  allowable color values for the 3 blur passes,
+float  blur2_min     //   as set from the onscreen menus.
+float  blur2_max     //    more info below.
+float  blur3_min     //
+float  blur3_max     //
 
 // note/warning: in general, don't use the current time value
-// as an input to the \*dynamic\* rotations; as time gets large,
+// as an input to the *dynamic* rotations; as time gets large,
 // the results will become total chaos.
-float4x3 rot\_s1;  // four random, static rotations.
-float4x3 rot\_s2;  //  randomized @ preset load time.
-float4x3 rot\_s3;  //   minor translation component (<1).
-float4x3 rot\_s4;
+float4x3 rot_s1;  // four random, static rotations.
+float4x3 rot_s2;  //  randomized @ preset load time.
+float4x3 rot_s3;  //   minor translation component (<1).
+float4x3 rot_s4;
 
-float4x3 rot\_d1;  // four random, slowly changing rotations.
-float4x3 rot\_d2;
-float4x3 rot\_d3;
-float4x3 rot\_d4;
+float4x3 rot_d1;  // four random, slowly changing rotations.
+float4x3 rot_d2;
+float4x3 rot_d3;
+float4x3 rot_d4;
 
-float4x3 rot\_f1;  // faster-changing.
-float4x3 rot\_f2;
-float4x3 rot\_f3;
-float4x3 rot\_f4;
+float4x3 rot_f1;  // faster-changing.
+float4x3 rot_f2;
+float4x3 rot_f3;
+float4x3 rot_f4;
 
-float4x3 rot\_vf1;  // very-fast-changing.
-float4x3 rot\_vf2;
-float4x3 rot\_vf3;
-float4x3 rot\_vf4;
+float4x3 rot_vf1;  // very-fast-changing.
+float4x3 rot_vf2;
+float4x3 rot_vf3;
+float4x3 rot_vf4;
 
-float4x3 rot\_uf1;  // ultra-fast-changing.
-float4x3 rot\_uf2;
-float4x3 rot\_uf3;
-float4x3 rot\_uf4;
+float4x3 rot_uf1;  // ultra-fast-changing.
+float4x3 rot_uf2;
+float4x3 rot_uf3;
+float4x3 rot_uf4;
 
-float4x3 rot\_rand1; // random every frame
-float4x3 rot\_rand2;
-float4x3 rot\_rand3;
-float4x3 rot\_rand4;
+float4x3 rot_rand1; // random every frame
+float4x3 rot_rand2;
+float4x3 rot_rand3;
+float4x3 rot_rand4;
 ```
 
 #### TEXTURE SAMPLING
@@ -955,14 +954,14 @@ We've already used one texture: the internal canvas, also called "Main". Because
 
 ```
                                             BEHAVIOR OUTSIDE
-SAMPLER NAME       FILTERING METHOD      \[0..1\] UV RANGE
+SAMPLER NAME       FILTERING METHOD      [0..1] UV RANGE
 ------------       ----------------      ----------------
-sampler\_fw\_main\*   bilinear filtering    wrap
-sampler\_fc\_main    bilinear filtering    clamp
-sampler\_pw\_main    point sampling        wrap
-sampler\_pc\_main    point sampling        clamp
+sampler_fw_main*   bilinear filtering    wrap
+sampler_fc_main    bilinear filtering    clamp
+sampler_pw_main    point sampling        wrap
+sampler_pc_main    point sampling        clamp
 
-\* you can also just use "sampler\_main" for this one,
+* you can also just use "sampler_main" for this one,
     since it's by far the most common.
 ```
 
@@ -1002,9 +1001,9 @@ float3 blurry = GetBlur2(uv);
 You could add this to your sample from the Main texture to produce a softer-looking image, for example. Or, you could do an edge detect in the composite shader, by taking the \[absolute value of the\] difference between the crisp and blurred main textures:
 
 ```
-float3 crisp = tex2D(sampler\_main, uv).xyz;
+float3 crisp = tex2D(sampler_main, uv).xyz;
 float3 blurry = GetBlur1(uv);
-ret = abs( crisp - blurry )\*4;
+ret = abs( crisp - blurry )*4;
 ```
 
 The "skin dots" effect in some of the presets (it makes spots and stripes like you might see on fish or leopards, in nature) is based on a very mild edge-detect in the \*warp\* shader, and uses it to enforce a certain amount of variance in the color values. It also serves to break up large areas of solid white pixels.
@@ -1014,7 +1013,7 @@ Note that you can do some cool glow effects by raising the "min" values above 0.
 However, if you do set a min and then subtract it off, you can also get some great glow effects, where only really bright pixels contribute to the "glow"  If you set the min to 0.7, for example, and then sample like this:
 
 ```
-ret += (GetBlur1(uv) - blur1\_min)\*2;
+ret += (GetBlur1(uv) - blur1_min)*2;
 ```
 
 It will subtract off the 0.7 minimum threshold, but because of the clipping, you will basically just see the bright pixels "glowing". The \*2 is just for a little extra glow.
@@ -1028,12 +1027,12 @@ Here are the details on the six textures:
 ```
 NAME           DIMS  PIXELS    QUALITY
 ----           ----  ------    ---------
-noise\_lq       2D    256x256   low
-noise\_lq\_lite  2D    32x32     low
-noise\_mq       2D    64x64     medium
-noise\_hq       2D    32x32     high
-noisevol\_lq    3D    32x32x32  low
-noisevol\_hq    3D    8x8x8     high
+noise_lq       2D    256x256   low
+noise_lq_lite  2D    32x32     low
+noise_mq       2D    64x64     medium
+noise_hq       2D    32x32     high
+noisevol_lq    3D    32x32x32  low
+noisevol_hq    3D    8x8x8     high
 ```
 
 Notice that four of them are two-dimensional (use tex2D(float2 uv) to sample them), and two of them are three-dimensional (use tex3D(float3 uvw) to sample them).
@@ -1050,7 +1049,7 @@ If using Noise textures with the default sampler settings (filtering and wrap), 
 To sample a color value from a noise texture, add code like this:
 
 ```
-float4 noiseVal = tex2D(sampler\_noise\_lq, uv\_orig );
+float4 noiseVal = tex2D(sampler_noise_lq, uv_orig );
 ```
 
 This returns a float4 of values in the \[0..1\] range. However, the noise image will be stretched up so the 64x64 pixels cover the screen. What we'd really like is to tile it so the noise values map 1:1 to pixels on the screen.
@@ -1058,7 +1057,7 @@ This returns a float4 of values in the \[0..1\] range. However, the noise image 
 To do this, we need to invoke another handy feature: you can fetch the size of any texture in MilkDrop. Just declare a float4 (still outside the shader body) with the name of the texture, preceded by "texsize\_" - like this:
 
 ```
-float4  texsize\_noise\_lq;  // .xy = (w,h); .zw = (1/(float)w, 1/(float)h)
+float4  texsize_noise_lq;  // .xy = (w,h); .zw = (1/(float)w, 1/(float)h)
 ```
 
 Also, recall that the size of the Main canvas is universally available to all shaders, and looks like this: (this is auto-declared for you, by the way)
@@ -1069,7 +1068,7 @@ float4 texsize       // .xy = (w,h); .zw = (1/(float)w, 1/(float)h)
 So, if we change our sampling code to look like this:
 
 ```
-float4 noiseVal = tex2D(sampler\_noise\_lq, uv\_orig\*texsize.xy\*texsize\_noise\_lq.zw );
+float4 noiseVal = tex2D(sampler_noise_lq, uv_orig*texsize.xy*texsize_noise_lq.zw );
 ```
 
 It's going to do exactly that. This is a very common and useful technique. uv\_orig gives you the original (unwarped) UV coordinates \[0..1\]. If we then multiply by texsize.xy, we get the pixel number we are on. For example, if the screen was 1280 x 1024 pixels, we'd get float2 in the range \[0..1279, 0..1023\]. If we then multiply by texsize\_noise\_lq.zw, we're dividing by the size of the noise texture, in pixels (this one is 256x256). So, we'd end up with UV coords roughly in the range \[0..5, 0..4\] - our image has been perfect tiled onto the screen, with the pixels displaying 1:1.
@@ -1077,17 +1076,17 @@ It's going to do exactly that. This is a very common and useful technique. uv\_o
 This can be used to mix a bit of random noise into the image each frame, which can increase image quality - it's similar to error diffusion dithering (which is one of the things that set the original Geiss plugin/screensaver apart from the others, image-quality wise!). You can ponder the reasons why. Also, further adding "rand\_frame.xy" to the UV coords will reposition the noise values every frame, making it seem like truly random \[changing\] noise:
 
 ```
-float2 noise\_uv = uv\_orig\*texsize.xy\*texsize\_noise\_lq.zw + rand\_frame.xy;
-float4 noiseVal = tex2D(sampler\_noise\_lq, noise\_uv);
+float2 noise_uv = uv_orig*texsize.xy*texsize_noise_lq.zw + rand_frame.xy;
+float4 noiseVal = tex2D(sampler_noise_lq, noise_uv);
 ```
 
 To add random dithering (which, statistically, is the same as error-diffusion dithering), try this:
 
 ```
-float2 uv\_noise = uv\_orig\*texsize.xy\*texsize\_noise\_lq.zw + rand\_frame.xy;
-half4 noiseVal = tex2D(sampler\_noise\_lq, uv\_noise);
-ret = tex2D(sampler\_main, uv);
-ret += (noiseVal.xyz\*2-1) \* 0.01;
+float2 uv_noise = uv_orig*texsize.xy*texsize_noise_lq.zw + rand_frame.xy;
+half4 noiseVal = tex2D(sampler_noise_lq, uv_noise);
+ret = tex2D(sampler_main, uv);
+ret += (noiseVal.xyz*2-1) * 0.01;
 ```
 
 This will add a good deal of noise into the image each frame. Adding 'rand\_frame.xy' to the UV coordinate serves to randomly place the noise texture each frame, preventing the noise imprint from being exactly the same each frame, which would cause artifact buildup.
@@ -1101,7 +1100,7 @@ Declaring and sampling from your own textures is easy. First, create your textur
 Save the texture to the folder:
 
 ```
-c:\\program files\\winamp\\plugins\\milkdrop2\\textures
+c:\program files\winamp\plugins\milkdrop2\textures
 ```
 
 or wherever you installed Winamp and MilkDrop to. Let's imagine you called your texture billy.jpg.
@@ -1109,7 +1108,7 @@ or wherever you installed Winamp and MilkDrop to. Let's imagine you called your 
 Then, in any shader, above the shader\_body section, declare a sampler for the texture:
 
 ```
-sampler sampler\_billy;
+sampler sampler_billy;
 ```
 
 That's all you have to do. It will find the file (billy.jpg) and load it. Note that the sampler name DOES have to start with "sampler\_", and if you want, you could prefix it with "sampler\_pc\_" or "sampler\_fw\_" (or whatever) to turn on texture clamp and/or point sampling.
@@ -1128,7 +1127,7 @@ dib   (puke)
 Now that you've declared the texture, you can sample it like this, from within the shader\_body section:
 
 ```
-float3 mypixel = tex2D(sampler\_billy, uv2).xyz;
+float3 mypixel = tex2D(sampler_billy, uv2).xyz;
 ```
 
 So first it will try to find billy.jpg; then billy.dds; and so on, until it finds a valid texture. If the texture can not be found in the "milkdrop2\\textures" directory, it will then also try to find it \*\*in the current preset directory\*\*; this is done so that preset downloaders can be lazy and just put the presets, along with the textures that come with them, into the same directory.
@@ -1136,7 +1135,7 @@ So first it will try to find billy.jpg; then billy.dds; and so on, until it find
 If your shader wants to know how big the texture is, declare this (also above the shader\_body section):
 
 ```
-float4 texsize\_billy;    // .xy = (w,h); .zw = (1/w, 1/h)
+float4 texsize_billy;    // .xy = (w,h); .zw = (1/w, 1/h)
 ```
 
 MilkDrop will see the "texsize\_" prefix and automatically know what to do. (You don't have to include the //comment, of course.)
@@ -1144,31 +1143,31 @@ MilkDrop will see the "texsize\_" prefix and automatically know what to do. (You
 To stretch this texture to cover the screen, do this (in the shader body):
 
 ```
-ret = tex2D(sampler\_billy, uv).xyz;
+ret = tex2D(sampler_billy, uv).xyz;
 ```
 
 Or to map it fitted to the screen, aspect-aware:
 
 ```
-ret = tex2D(sampler\_billy, uv \* aspect.xy).xyz;
+ret = tex2D(sampler_billy, uv * aspect.xy).xyz;
 ```
 
 Or to tile it so the pixels are represented 1:1:
 
 ```
-ret = tex2D(sampler\_billy, uv \* texsize.xy \* texsize\_billy.zw).xyz;
+ret = tex2D(sampler_billy, uv * texsize.xy * texsize_billy.zw).xyz;
 ```
 
 Or to map it tiled exactly 5 times:
 
 ```
-ret = tex2D(sampler\_billy, uv \* 5).xyz;
+ret = tex2D(sampler_billy, uv * 5).xyz;
 ```
 
 Or to zoom into the center 20% of the image:
 
 ```
-ret = tex2D(sampler\_billy, (uv-0.5)\*0.2 + 0.5 ).xyz;
+ret = tex2D(sampler_billy, (uv-0.5)*0.2 + 0.5 ).xyz;
 ```
 
 Of course, you could also declare sampler\_pw\_billy, to do point sampling, or sampler\_fc\_billy, for clamping, and so on.
@@ -1178,13 +1177,13 @@ Of course, you could also declare sampler\_pw\_billy, to do point sampling, or s
 You can also load in a random texture. Just use the name "rand00" through "rand15" as the filename, and MilkDrop will pick a random file and do the rest. The texsize\_ parameters work too. For example:
 
 ```
-sampler sampler\_rand07;
-float4  texsize\_rand07;
+sampler sampler_rand07;
+float4  texsize_rand07;
 
-shader\_body
+shader_body
 {
     ...
-    float3 color = tex2D(sampler\_rand07, uv);
+    float3 color = tex2D(sampler_rand07, uv);
     ...
 }
 ```
@@ -1192,13 +1191,13 @@ shader\_body
 You can also choose from random subsets of textures on disk! Say you have a whole slew of random textures in your textures\\ subdirectory, but you have a subset in there that begin with the word "smalltiled". If you specify:
 
 ```
-sampler sampler\_rand02\_smalltiled;
-float4  texsize\_rand02;    // ...it's smart enough to get it from just this.
+sampler sampler_rand02_smalltiled;
+float4  texsize_rand02;    // ...it's smart enough to get it from just this.
 
-shader\_body
+shader_body
 {
     ...
-    float3 color = tex2D(sampler\_rand07\_smalltiled, uv);
+    float3 color = tex2D(sampler_rand07_smalltiled, uv);
     ...
 }
 ```
@@ -1218,7 +1217,7 @@ You can actually find it algorithmically. Wherever on the screen you have warped
 
 ```
 // this darkens the pixels at the center of the zoom, only
-ret \*= 0.97 + 0.03\*saturate( length(uv - uv\_orig)\*200 );
+ret *= 0.97 + 0.03*saturate( length(uv - uv_orig)*200 );
 ```
 
 ##### RANDOM DIFFUSION DITHER
@@ -1230,7 +1229,7 @@ See above, in the "noise" section.
 The max(a,b) function returns the max. value for each channel of the two inputs, however, this can have a discontinuous look sometimes, as it switches from a to b or back suddenly. If you want a not-so-accurate, but smoother, max function, try this:
 
 ```
-a + b - a\*b
+a + b - a*b
 ```
 
 Note that the inputs must be in the \[0..1\] range.
@@ -1251,9 +1250,9 @@ Note that the inputs must be in the \[0..1\] range.
   - also avoid doing motion/warping calculations in the warp shader, that you could do in the per-vertex equations. Those run on the CPU, which is a huge resource that is almost never completely used; the GPU, although processing 1,000 times as much math because it works per-pixel instead of per-vertex, can use as much of a break as it can get. Any low-frequency effects (values that vary slowly over the screen) should go in the per-vertex equations, and only the high-frequency component of the motion or warping should come from the pixel shader.
   - keep in mind that the DirectX shader compiler is superb at optimizing; anything that can be thrown out, will be. Things like
 ```
-ret \*= 1.0;
+ret *= 1.0;
 ret += 0;
-ret += tex2D(mytex, uv).xyz \* 0;
+ret += tex2D(mytex, uv).xyz * 0;
 ```
   will completely disappear. If you sample a texture and then the sample doesn't end up making it into the final output color value, the texture will never even get bound (or loaded from disk), let alone sampled. And so on.
   - you can use the 'half' type wherever you don't need full 'float' precision. Generally use 'float' for UVs and time values, and 'half' for almost everything else. However, don't stress about it too much, because most GPUs run everything at full-precision & full-speed nowadays - and for the older GPUs that don't, the driver is probably very smart (if it's an Nvidia or ATI card) about auto-substituting halfs for floats wherever possible.
@@ -1272,7 +1271,7 @@ The overall design goal in MilkDrop, concerning aspect ratio, is to fit the pres
   * any time you perturb the UV coordinates in the warp shader, prior to sampling the Main texture, you should multiply the "delta" you are applying by aspect.xy. Otherwise, in a widescreen window, the "delta" will actually be dramatically squished, or in a tall window, the change would be elongated very vertically.
   * the 'ang' value is aspect-aware, in the per-vertex equations, as well as in the warp and composite shaders. However, if you generate your own high-quality "ang" value using atan2(), beware - you really should multiply the UV's by aspect.xy beforehand, like this:
 ```
-float2 uv2 = (uv-0.5)\*aspect.xy;
+float2 uv2 = (uv-0.5)*aspect.xy;
 float ang = atan2(uv2.y,uv2.x);
 ```
 
@@ -1312,18 +1311,18 @@ The list was blatently ripped from the help box of Justin Frankels' AVS plug-in,
 Format your expressions using a semicolon (;) to delimit between statements. Use parenthesis \['(' and ')'\] to denote precedence if when in doubt. The following operators are available (listed from highest precedence to lowest):
 
 ```
-\[ \] -- brackets are used to index memory. The sum of the value to the left of the brackets and the value within the brackets is used to index memory. If a value in the brackets is omitted then only the value to the left of the brackets is used.
+[ ] -- brackets are used to index memory. The sum of the value to the left of the brackets and the value within the brackets is used to index memory. If a value in the brackets is omitted then only the value to the left of the brackets is used.
 !value -- returns the logical NOT of the parameter (if the parameter is 0.0, returns 1.0, otherwise returns 0.0).
--value -- returns value with a reversed sign (-1 \* value).
+-value -- returns value with a reversed sign (-1 * value).
 +value -- returns value unmodified.
 base ^ exponent -- returns the first parameter raised to the power of the second parameter. This is also available the function pow(x,y)
 numerator % denominator -- divides two values as integers and returns the remainder.
-value << shift\_amt -- converts both values to 32 bit integers, bitwise left shifts the first value by the second. Note that shifts by more than 32 or less than 0 produce undefined results.
-value >> shift\_amt -- converts both values to 32 bit integers, bitwise right shifts the first value by the second, with sign-extension (negative values of y produce non-positive results). Note that shifts by more than 32 or less than 0 produce undefined results.
+value << shift_amt -- converts both values to 32 bit integers, bitwise left shifts the first value by the second. Note that shifts by more than 32 or less than 0 produce undefined results.
+value >> shift_amt -- converts both values to 32 bit integers, bitwise right shifts the first value by the second, with sign-extension (negative values of y produce non-positive results). Note that shifts by more than 32 or less than 0 produce undefined results.
 value / divisor -- divides two values and returns the quotient.
-value \* another\_value -- multiplies two values and returns the product.
-value - another\_value -- subtracts two values and returns the difference.
-value + another\_value -- adds two values and returns the sum.
+value * another_value -- multiplies two values and returns the product.
+value - another_value -- subtracts two values and returns the difference.
+value + another_value -- adds two values and returns the sum.
 a | b -- converts both values to integer, and returns bitwise OR of values.
 a & b -- converts both values to integer, and returns bitwise AND of values.
 a ~ b -- converts both values to 32 bit integers, bitwise XOR the values.
@@ -1339,7 +1338,7 @@ y || z -- returns logical OR of values. If 'y' is nonzero, 'z' is not evaluated.
 y && z -- returns logical AND of values. If 'y' is zero, 'z' is not evaluated.
 y ? z or y ? z : x -- if y is non-zero, executes and returns z, otherwise executes and returns x (or 0.0 if ': x' is not specified).
 y = z -- assigns the value of 'z' to 'y'. 'z' can be a variable or an expression.
-y \*= z -- multiplies two values and stores the product back into 'y'.
+y *= z -- multiplies two values and stores the product back into 'y'.
 y /= divisor -- divides two values and stores the quotient back into 'y'.
 y %= divisor -- divides two values as integers and stores the remainder back into 'y'.
 base ^= exponent -- raises first parameter to the second parameter-th power, saves back to 'base'
@@ -1360,7 +1359,7 @@ asin(x) -- returns the Arc Sine of the value specified (return value is in radia
 acos(x) -- returns the Arc Cosine of the value specified (return value is in radians).
 atan(x) -- returns the Arc Tangent of the value specified (return value is in radians).
 atan2(x,y) -- returns the Arc Tangent of x divided by y (return value is in radians).
-sqr(x) -- returns the square of the parameter (similar to x\*x, though only evaluating x once).
+sqr(x) -- returns the square of the parameter (similar to x*x, though only evaluating x once).
 sqrt(x) -- returns the square root of the parameter.
 pow(x,y) -- returns the first parameter raised to the second parameter-th power. Identical in behavior and performance to the ^ operator.
 exp(x) -- returns the number e (approx 2.718) raised to the parameter-th power. This function is significantly faster than pow() or the ^ operator
@@ -1388,7 +1387,7 @@ equal(var,var2) : returns 1 if var = var2, else 0
 above(var,var2) : returns 1 if var > var2, else 0
 below(var,var2) : returns 1 if var < var2, else 0
 
-1: 'below' undefined: '1\*(0.99\*1-rad)\*sin(0.733\*time)\* below(sin(time),0);sy = sy + 0.01\*(0.99\*1-rad)\*cos(0.953\*tim'
+1: 'below' undefined: '1*(0.99*1-rad)*sin(0.733*time)* below(sin(time),0);sy = sy + 0.01*(0.99*1-rad)*cos(0.953*tim'
 ```
 
 [return to top](#wiki-wrapper)  
