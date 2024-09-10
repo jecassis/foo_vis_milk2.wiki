@@ -256,11 +256,9 @@ The "Custom Message" feature of MilkDrop allows you to display short text messag
 
 #### CREATING THE MESSAGES
 
-You can save up to 100 messages in the file `milk2_msg.ini` under the `profile\milkdrop2\` directory inside the foobar2000 installation location. To open this file, go to the Milkdrop Preferences Page screen (`CTRL + P`) and click the _Edit Custom Messages_ button. Or, you can just edit it
-manually; it's plain text.
+You can save up to 100 messages in the file `milk2_msg.ini` under the `profile\milkdrop2\` directory inside the foobar2000 installation location. To open this file, go to the Milkdrop Preferences Page screen (`CTRL + P`) and click the _Edit Custom Messages_ button. Or, you can just edit it manually; it's plain text.
 
-The first thing you see when you open the file is a bunch of lines that start with two forward slashes (`//`). These are comment lines, and they explain the syntax for adding a font or a message to the file. This is your main reference for finding out what all the parameters do for the fonts and messages; it is recommended that you leave this information in the file, although it can be removed (or modified) and the messages will
-still work.
+The first thing you see when you open the file is a bunch of lines that start with two forward slashes (`//`). These are comment lines, and they explain the syntax for adding a font or a message to the file. This is your main reference for finding out what all the parameters do for the fonts and messages; it is recommended that you leave this information in the file, although it can be removed (or modified) and the messages will still work.
 
 After the comments the fonts are defined first, then the messages. The fonts are simply a way to specify a typeface, bold state, italics state, and red/green/blue color for the font. You can configure up to 16 fonts (numbered 00-15) this way. These fonts will serve as template fonts for the custom messages.
 
@@ -287,8 +285,7 @@ Note that if you change the `milk2_msg.ini` file while MilkDrop is running, you 
 
 #### ABOUT SPRITES
 
-The "Sprite" feature of MilkDrop allows you to display any image of your choice in the foreground (on top of MilkDrop) while it runs. The sprites can fade in and out, move around, respond to the music, and so on. You define them in the file `milk2_img.ini` under the `profile\milkdrop2\` directory inside the foobar2000 installation location—much like you define custom messages—each having an identifying code number from 00 through 99 (used
-to invoke them). However, the way the individual sprites are defined is different; _you write code for them_, instead of just setting parameter values. This is a little bit tougher to do (it's very much like preset authoring), but adds a great deal of flexibility to what you can do with the sprites.
+The "Sprite" feature of MilkDrop allows you to display any image of your choice in the foreground (on top of MilkDrop) while it runs. The sprites can fade in and out, move around, respond to the music, and so on. You define them in the file `milk2_img.ini` under the `profile\milkdrop2\` directory inside the foobar2000 installation location—much like you define custom messages—each having an identifying code number from 00 through 99 (used to invoke them). However, the way the individual sprites are defined is different; _you write code for them_, instead of just setting parameter values. This is a little bit tougher to do (it's very much like preset authoring), but adds a great deal of flexibility to what you can do with the sprites.
 
 For *album art*, specifically, define a `img100` entry. Here is an example for a spinning animation:
 
@@ -329,17 +326,16 @@ If you want to clear sprites by their 2-digit code, press `SHIFT + K` to enter "
 
 ## 5. TROUBLESHOOTING
 
-If MilkDrop has a critical problem (e.g., fails to load, freezes, etc...) or if the image is distorted, torn, corrupted, or all one solid color,
-try the following two suggestions to resolve the problem. In 90% of these cases it can be fixed. If you have a different problem, scroll down past this part and try to find the appropriate symptom and its solution.
+If MilkDrop has a critical problem (e.g., fails to load, freezes, etc...) or if the image is distorted, torn, corrupted, or all one solid color, try the following two suggestions to resolve the problem. In 90% of these cases it can be fixed. If you have a different problem, scroll down past this part and try to find the appropriate symptom and its solution.
 
-1. CHANGE THE PRESET  
+1. Change the Preset  
 Some presets might contain errors or use features that are no longer supported. So, using a different one might make the errors disappear.
 
-2. \[RE\]INSTALL THE COMPONENT  
+2. \[Re\]Install the Component  
 If you're having a non-critical problem, browse the following list of common problems and their causes and solutions. Note that for each symptom-cause-solution block, there can be multiple symptoms with the same cause and solution, and the same symptom might be listed in multiple blocks.  
 If the solutions below don't work for you, please visit the forums at [Hydrogen Audio](https://hydrogenaud.io/index.php/topic,125418.0.html), where you can read the most recent troubleshooting issues and solutions.
 
-3. UPDATE YOUR VIDEO DRIVER
+3. Update Your Video Driver  
 Almost all display problems are caused by buggy video drivers!  
 A "driver" is a piece of software that translates graphics-related commands from programs, like MilkDrop, into the native language of your specific graphics hardware. Use only Microsoft-certified WHQL drivers for your video card.
 
@@ -351,9 +347,9 @@ A "driver" is a piece of software that translates graphics-related commands from
 
 #### CAUSE
 
-1. Your video card might not have enough memory to run MilkDrop at the resolution (screen width and height) you've picked,
-2. Your drivers might be out of date,
-3. You might need to reinstall DirectX (very, very rare), or
+1. Your video card might not have enough memory to run MilkDrop at the resolution (screen width and height) you've picked.
+2. Your drivers might be out of date.
+3. You might need to reinstall DirectX (very, very rare).
 4. Your graphics card might be too crappy to _actually_ run pixel shaders well.
 
 #### SOLUTION
@@ -423,7 +419,7 @@ Two ways to fix this:
 
 You're probably running MilkDrop fullscreen and Windows isn't properly handling MilkDrop's request for topmost access to the screen, and is still letting other applications paint (draw) themselves.
 
-#### SOLUTION:
+#### SOLUTION
 
 Not much to do since foobar2000 does not use "fullscreen exclusive" (FSE) mode when fullscreen.
 
@@ -457,57 +453,51 @@ Use the SCROLL LOCK key while MilkDrop is running to toggle the preset lock on o
 - `bWarningsDisabled2` (false, unchecked): Check this box to disable all errors and warning messages that appear in the upper-right corner of the screen.
 - `bEnableRating` (true, checked): Check this box to turn off the preset rating system. Normally, when MilkDrop randomly selects presets, it weighs them based on their ratings. This setting will bypass the weighing so all presets to have an equal chance of being chosen.
 - `bShowPressF1ForHelp` (true, checked): Uncheck this box to prevent the "Press F1 for Help" message from appearing when MilkDrop starts.
-- max_fps_fs (30 fps): This selection controls the maximum number of times the image will be updated, per second. Frame rate is also commonly called "FPS", or "frames per second".  
+- `max_fps_fs` (30 fps): This selection controls the maximum number of times the image will be updated, per second. Frame rate is also commonly called "FPS", or "frames per second".  
 If MilkDrop is running too quickly for your taste, you can lower the maximum framerate to slow it down. You might also want to do this if it is 'hogging the CPU' and slowing down other applications.  
 Typically, a framerate of 30 looks good; 60 looks great. The human eye has a hard time processing more than 60 frames per second, though.
 Note that if the animation is rendering below the maximum framerate here, your CPU will likely be in 100% use, leaving your computer somewhat unresponsive. If this is the case, try lowering the maximum. frame rate until it takes effect, and then your computer should become more responsive.
 Also keep in mind that it's a good idea to try and set the maximum framerate to the current refresh rate of your monitor (e.g., 60 Hz, 72 Hz, etc.) or an integer factor of that number; for example, at a 72 Hz monitor refresh rate, good maximum framerates would be 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, or 72.
-- allow_page_tearing_fs (false, unchecked)
-- fTimeBetweenPresets (16.0): The minimum amount of time that elapses between preset changes (excluding hard cuts, which take priority). The old preset will begin to blend or fade into a new preset after this amount of time, plus some random amount of time (as specified below in the 'additional random time' box). Add these two values together to get the maximum amount of time that will elapse between preset changes.
-fTimeBetweenPresetsRand (10.0): The additional random maximum number of seconds between preset fades (a.k.a., preset changes or soft cuts).
-
-```
-fBlendTimeAuto = 2.7f
-    The duration, in seconds, of a soft cut (a normal fade from one preset to another) that is initiated because some amount of time has passed." //A value less than 1 will make for a very quick transition, while a value around 3 or 4 will allow you to see some interesting behavior during the blend.
-fBlendTimeUser = 1.7f
-    The duration, in seconds, of a soft cut (a normal fade from one preset to another) that is initiated when the 'H' key (for a hard cut) is pressed." //A value less than 1 will make for a very quick transition, while a value around 3 or 4 will allow you to see some interesting behavior during the blend.
-fHardCutHalflife = 60.0f
-    The amount of time, in seconds, between hard cuts. Hard cuts are set off by loud beats in the music, with (ideally) about this much time in between them.
-fHardCutLoudnessThresh = 2.5f
-    Use this loudness slider to adjust the sensitivity of the beat detection algorithm used to detect the beats that cause hard cuts." //A value close to 'min' will cause the algorithm to be very sensitive (so even small beats will trigger it); a value close to 'max' will cause only the largest beats to trigger it."
-bHardCutsDisabled = true
-    Check this box to disable hard cuts; a loud beat will never cause the preset to change.
-n16BitGamma = 2
-    Use this brightness slider to control the overall brightness of the image for 16-bit color modes." //If the image is continually washed out to bright purple or white, crank this down to (probably) zero. If the image is chronically dark, crank this up.\n\nNote that the slider is not visible when the nearby 'guess' checkbox is checked. Uncheck it to manually set the brightness.\n\nAlso note that this brightness adjustment is only a concern in 16-bit color modes; 32-bit doesn't have this problem. So, if you're running Windows in 16-bit color, this slider will affect\nwindowed, desktop, and 'fake' fullscreen modes. And if you've selected a 16-bit fullscreen display mode, it will affect that too.
-bAutoGamma = true
-    Check this box to ask MilkDrop to make an educated guess for the 'brightness control for 16-bit color' setting, based on the video card vendor." //This usually gets it, but not always.\n\nThe slider is only visible when this option is unchecked.\n\nSee the help for the slider for more information.
-nMaxImages = 32
-nMaxBytes = 16000000
-    Use these selections to limit how much video RAM MilkDrop will try to use to cache textures. They only become relevant when there are a large number of textures in the 'milkdrop2\\textures' directory." //Say you set up some kind of art kiosk with thousands of large images, this\noption lets you tweak how much video RAM MilkDrop will try to use to\ncache textures. The only point of cacheing textures is so that \nwhen loading a new preset, if the preset needs to load textures,\nif they were already loaded once and are still cached in memory, \nthe load will be much smoother.\n\nGo ahead and crank this up; MilkDrop's core internal textures will\nalways take precedence over disk textures anyway, so it's pretty safe.
-nMaxPSVersion = -1 // -1 = auto, 0 = disable shaders, 2 = ps_2_0, 3 = ps_3_0
-    This setting is not relevant for DirectX 11 MilkDrop, pixel shaders are compiled with Shader Model 4.0 ('ps_4_0_level_9_1') at minimum." //MilkDrop 1 did not use programmable pixel shaders - instead, it used the fixed-function graphics pipeline. If your graphics chip is older and doesn't support pixel shaders, or doesn't support the ideal pixel shader version (2.0) for MilkDrop 2, then this should be auto-detected without a problem, and MilkDrop will simply skip over any presets that can't run on your graphics chip. (These presets will also be hidden from view, in the preset list.)\n\nIf you'd like to force MilkDrop to try and allow higher (or lower) versions of pixel shaders, use this option.\n\nFinally, if you want to prevent MilkDrop from running any pixel shader 3.0 presets (because it's too slow for them), you can just set this option to version 2.0, and MilkDrop will avoid those presets.
-bSongTitleAnims = true
-    Check this box to automatically launch song title animations whenever the track changes."
-fSongTitleAnimDuration = 1.7f
-    The duration, in seconds, of song title animations."
-fTimeBetweenRandomSongTitles = -1.0f
-    The mean (average) time, in seconds, between randomly-launched song title animations. Set to a negative value to disable random launching."
-fTimeBetweenRandomCustomMsgs = -1.0f
-    The mean (average) time, in seconds, between randomly-launched custom messages (from 'milk_msg.ini'). Set to a negative value to disable random launching."
-nCanvasStretch = 0
-    MilkDrop works with an internal texture, or canvas, to do all of its graphics rendering. The speed (framerate) that MilkDrop runs at is inversely proportional to the number of pixels that are in this canvas." //So, to render things internally at a smaller resolution, but stretch them up for display, you can use this option. It will\nmake the image look a bit softer and less crisp or detailed,\nbut - especially for older graphics hardware - things will run\nmuch faster.\n\nKeep in mind, a stretch factor of 2X, for example, means that there\nwill be half as manypixels to simulate on both the X and Y axes, \nso MilkDrop will actually run FOUR TIMES as fast. With a stretch\nfactor of 3X, it will run 9X as fast (hypothetically). And so on.
-nGridX = 48 //32
-nTexSizeX = -1 // -1 means "auto"
-nTexBitsPerCh = 8
-    This setting determines the precision of the colors displayed. It is not relevant for DirectX 11 MilkDrop, all textures use 32-bit color depth." //This setting determines the precision of the colors displayed. Higher bit depths are better. A bit depth of 8, for example,\nmeans that in the graphics hardware, the image can have 2^8, or 256,\npossible shades (each) of red, green, and blue.\n\nA bit depth of 8 looks decent, but 16 is much better.\nHOWEVER, only high-end video cards (as of 2007) usually support\nit properly.  Older cards can't do 'bilinear interpolation'\nwith 16-bit render targets, meaning that the image will get\nvery grainy and 'digital' looking, so PLEASE WATCH OUT FOR THIS.\n\n32 bits is excessive and slow, don't ever use it.\n\nNote that your monitor can only show 256 shades of each color;\nhowever, if the internal image (that is repeatedly warped and modified\nfrom frame to frame) has better color precision (~16 bits), then \nthe colors in the image will maintain their fidelity as they slowly\nerode and warp, over time.
-szTitleFormat = "%title%"
-    Set a song title format string using foobar2000 script."
-szArtworkFormat = ""
-    If nothing is set, then foobar2000 will use the album metadata. To override, set either a fully-qualified path or a foobar2000 script that returns the file path of the artwork to display."
-bSkipCompShader = false
-    Check this box to skip composite shader blending to minimize the strobing effect on the bottom and right edges of the screen."
-stFontInfo = _stFonts.fontinfo
-```
+- `allow_page_tearing_fs` (false, unchecked)
+- `fTimeBetweenPresets` (16.0): The minimum amount of time that elapses between preset changes (excluding hard cuts, which take priority). The old preset will begin to blend or fade into a new preset after this amount of time, plus some random amount of time (as specified below in the 'additional random time' box). Add these two values together to get the maximum amount of time that will elapse between preset changes.
+- `fTimeBetweenPresetsRand` (10.0): The additional random maximum number of seconds between preset fades (a.k.a., preset changes or soft cuts).
+- `fBlendTimeAuto` (2.7): The duration, in seconds, of a soft cut (a normal fade from one preset to another) that is initiated because some amount of time has passed. A value less than 1 will make for a very quick transition, while a value around 3 or 4 will allow you to see some interesting behavior during the blend.
+- `fBlendTimeUser` (1.7f): 
+    The duration, in seconds, of a soft cut (a normal fade from one preset to another) that is initiated when the 'H' key (for a hard cut) is pressed. A value less than 1 will make for a very quick transition, while a value around 3 or 4 will allow you to see some interesting behavior during the blend.
+- `fHardCutHalflife` (60.0): The amount of time, in seconds, between hard cuts. Hard cuts are set off by loud beats in the music, with (ideally) about this much time in between them.
+- `fHardCutLoudnessThresh` (2.5): Use this loudness slider to adjust the sensitivity of the beat detection algorithm used to detect the beats that cause hard cuts. A value close to 'min' will cause the algorithm to be very sensitive (so even small beats will trigger it); a value close to 'max' will cause only the largest beats to trigger it.
+- `bHardCutsDisabled` (true): Check this box to disable hard cuts; a loud beat will never cause the preset to change.
+- `n16BitGamma` (2): Use this brightness slider to control the overall brightness of the image for 16-bit color modes. If the image is continually washed out to bright purple or white, crank this down to (probably) zero. If the image is chronically dark, crank this up.  
+Note that the slider is not visible when the nearby 'guess' checkbox is checked. Uncheck it to manually set the brightness.  
+Also note that this brightness adjustment is only a concern in 16-bit color modes; 32-bit doesn't have this problem. So, if you're running Windows in 16-bit color, this slider will affect windowed, desktop, and 'fake' fullscreen modes. And if you've selected a 16-bit fullscreen display mode, it will affect that too.
+- `bAutoGamma` (true): Check this box to ask MilkDrop to make an educated guess for the 'brightness control for 16-bit color' setting, based on the video card vendor. This usually gets it, but not always.  
+The slider is only visible when this option is unchecked.
+- `nMaxImages` (32): See `nMaxBytes`.
+- `nMaxBytes` (16000000): Use these selections to limit how much video RAM MilkDrop will try to use to cache textures. They only become relevant when there are a large number of textures in the 'milkdrop2\\textures' directory.  
+Say you set up some kind of art kiosk with thousands of large images, this option lets you tweak how much video RAM MilkDrop will try to use to cache textures. The only point of cacheing textures is so that when loading a new preset, if the preset needs to load textures, if they were already loaded once and are still cached in memory, the load will be much smoother.  
+Go ahead and crank this up; MilkDrop's core internal textures will always take precedence over disk textures anyway, so it's pretty safe.
+- `nMaxPSVersion` (-1): This setting is not relevant for DirectX 11 MilkDrop, pixel shaders are compiled with Shader Model 4.0 ('ps_4_0_level_9_1') at minimum.  
+MilkDrop 1 did not use programmable pixel shaders - instead, it used the fixed-function graphics pipeline. If your graphics chip is older and doesn't support pixel shaders, or doesn't support the ideal pixel shader version (2.0) for MilkDrop 2, then this should be auto-detected without a problem, and MilkDrop will simply skip over any presets that can't run on your graphics chip. (These presets will also be hidden from view, in the preset list.)  
+    If you'd like to force MilkDrop to try and allow higher (or lower) versions of pixel shaders, use this option.  
+    Finally, if you want to prevent MilkDrop from running any pixel shader 3.0 presets (because it's too slow for them), you can just set this option to version 2.0, and MilkDrop will avoid those presets. // -1 = auto, 0 = disable shaders, 2 = ps_2_0, 3 = ps_3_0
+- `bSongTitleAnims` (true): Check this box to automatically launch song title animations whenever the track changes.
+- `fSongTitleAnimDuration` (1.7): The duration, in seconds, of song title animations.
+- `fTimeBetweenRandomSongTitles` (-1.0): The mean (average) time, in seconds, between randomly-launched song title animations. Set to a negative value to disable random launching.
+- `fTimeBetweenRandomCustomMsgs` (-1.0): The mean (average) time, in seconds, between randomly-launched custom messages (from 'milk_msg.ini'). Set to a negative value to disable random launching.
+- `nCanvasStretch` (0): MilkDrop works with an internal texture, or canvas, to do all of its graphics rendering. The speed (framerate) that MilkDrop runs at is inversely proportional to the number of pixels that are in this canvas.  
+So, to render things internally at a smaller resolution, but stretch them up for display, you can use this option. It will make the image look a bit softer and less crisp or detailed, but - especially for older graphics hardware - things will run much faster.  
+Keep in mind, a stretch factor of 2X, for example, means that there will be half as manypixels to simulate on both the X and Y axes, so MilkDrop will actually run FOUR TIMES as fast. With a stretch factor of 3X, it will run 9X as fast (hypothetically). And so on.
+- `nGridX` (48):  //32
+- `nTexSizeX` (-1):  // -1 means "auto"
+- `nTexBitsPerCh` (8): This setting determines the precision of the colors displayed. It is not relevant for DirectX 11 MilkDrop, all textures use 32-bit color depth.  
+Higher bit depths are better. A bit depth of 8, for example, means that in the graphics hardware, the image can have 2^8, or 256, possible shades (each) of red, green, and blue.  A bit depth of 8 looks decent, but 16 is much better. HOWEVER, only high-end video cards (as of 2007) usually support it properly.  
+Older cards can't do 'bilinear interpolation' with 16-bit render targets, meaning that the image will get very grainy and 'digital' looking, so PLEASE WATCH OUT FOR THIS.  
+32 bits is excessive and slow, don't ever use it.  
+Note that your monitor can only show 256 shades of each color; however, if the internal image (that is repeatedly warped and modified from frame to frame) has better color precision (~16 bits), then the colors in the image will maintain their fidelity as they slowly erode and warp, over time.
+- `szTitleFormat` ("%title%"): Set a song title format string using foobar2000 script."
+- `szArtworkFormat` (""): If nothing is set, then foobar2000 will use the album metadata. To override, set either a fully-qualified path or a foobar2000 script that returns the file path of the artwork to display.
+- `bSkipCompShader` (false): Check this box to skip composite shader blending to minimize the strobing effect on the bottom and right edges of the screen.
+- `stFontInfo` (_stFonts.fontinfo):
 
 Settings controlled in the foobar2000 Advanced Preferences page:
 
@@ -515,61 +505,61 @@ Settings controlled in the foobar2000 Advanced Preferences page:
 - `szPresetDir`
 
 State settings saved on close and restored on launch. Several of these are controlled in either the context menu or via the keyboard shortcuts:
-```
-bShowFPS = false from F5
-bShowRating = false from F6
-bShowPresetInfo = false from F4
-//bShowDebugInfo = false
-bShowSongTitle = false from F2
-bShowSongTime = false from F3
-bShowSongLen = false from F3 twice
-bShowShaderHelp = false F9 (in shader edit mode)
-bPresetLockedByCode from ScrlLck
-bEnableDownmix = false from right-click menu
-bShowAlbum = false from right-click menu / empty art title above
-```
+
+- `bShowFPS` (false from F5): 
+- `bShowRating` (false from F6): 
+- `bShowPresetInfo` (false from F4): 
+- `//bShowDebugInfo` (false): 
+- `bShowSongTitle` (false from F2): 
+- `bShowSongTime` (false from F3): 
+- `bShowSongLen` (false from F3 twice): 
+- `bShowShaderHelp` (false F9 (in shader edit mode)): 
+- `bPresetLockedByCode` (from ScrlLck): 
+- `bEnableDownmix` (false from right-click menu): 
+- `bShowAlbum` (false from right-click menu / empty art title above): 
 
 Preferences derived from other settings or hidden altogether:
-```
-//bTexSizeWasAutoPow2 = false
-//bTexSizeWasAutoExact = false
-//nTexSizeY = -1 // -1 means "auto"
-//nGridY = 36 //24
-nBackBufferFormat = DXGI_FORMAT_B8G8R8A8_UNORM
-nDepthBufferFormat = DXGI_FORMAT_D24_UNORM_S8_UINT
-nBackBufferCount = 2
-nMinFeatureLevel = D3D_FEATURE_LEVEL_9_1
-bEnableHDR = false
-szPluginsDirPath
-szConfigIniFile progile/milkdrop2/milk2.ini
-szMilkdrop2Path progile/milkdrop2
-szMsgIniFile progile/milkdrop2/milk2_msg.ini
-szImgIniFile progile/milkdrop2/milk2_img.ini
 
-//nFpsLimit = -1
-//bShowSongInfo
-//bShowMenuToolTips
-//bFixPinkBug = -1
-//bAlways3D = false
-fStereoSep = 1.0f
-//bFixSlowText = true
-//bAlwaysOnTop = false
-//bWarningsDisabled = false
-//bAnisotropicFiltering = true
-bPresetLockedByCode = false
+- `//bTexSizeWasAutoPow2` (false)
+- `//bTexSizeWasAutoExact` (false)
+- `//nTexSizeY` (-1) // -1 means "auto"
+- `//nGridY` (36) //24
+- `nBackBufferFormat` (DXGI_FORMAT_B8G8R8A8_UNORM)
+- `nDepthBufferFormat` (DXGI_FORMAT_D24_UNORM_S8_UINT)
+- `nBackBufferCount` (2)
+- `nMinFeatureLevel` (D3D_FEATURE_LEVEL_9_1)
+- `bEnableHDR` (false)
+- `szPluginsDirPath`
+- `szConfigIniFile` profile/milkdrop2/milk2.ini
+- `szMilkdrop2Path` profile/milkdrop2
+- `szMsgIniFile` profile/milkdrop2/milk2_msg.ini
+- `szImgIniFile` profile/milkdrop2/milk2_img.ini
+
+```
+- `//nFpsLimit` (-1)
+- `//bShowSongInfo`
+- `//bShowMenuToolTips`
+- `//bFixPinkBug` (-1)
+- `//bAlways3D` (false)
+- `fStereoSep` (1.0f)
+- `//bFixSlowText` (true)
+- `//bAlwaysOnTop` (false)
+- `//bWarningsDisabled` (false)
+- `//bAnisotropicFiltering` (true)
+- `bPresetLockedByCode` (false)
 ```
 
 ## 8. Using Line-In
 
 If you want to use your sound card's Line-In or CD Audio inputs for sound data (instead of pre-recorded files), you need to leverage a different foobar2000's functionality to do so. One component with such capability is [_foo_record_](https://foobar.hyv.fi/?view=foo_record). Do the following:
 
-1. CONNECT WIRES  
+1. Connect Wires  
 Connect the audio source (a stereo, a live feed, whatever) into the line-in (or microphone) 1/8" jack on your sound card. You might want to test and verify that your cable is good before doing this.
-2. SELECT SOUND INPUT CHANNEL AND ADJUST VOLUME  
+2. Select Sound Input Channel and Adjust Volume  
 In Windows, right click the speaker icon in the System Tray (where the clock is). Select "Volume mixer". Use the "Input device" dropdown to select the input device, possibly Line-In or Microphone) input channel. Ensure that the volume slider is close to, or at, the maximum.
-3. TELL FOOBAR2000 TO USE LINE-IN  
+3. Tell foobar2000 to Use Line-In  
 Open foobar2000, and hit `CTRL + U` (the "_File > Add location..._" hotkey). Now type in "record://" as the location you want to open and press "OK". Press _Play_ and the little built-in oscilloscope (or spectrum analyzer) in foobar2000 should be showing your signal.
-4. RUN MILKDROP  
+4. Run MilkDrop  
 Run MilkDrop as usual. If the waves are too small or large, either adjust the volume in foobar2000, the Windows Volume Control, or adjust the sound level at the source.
 
 ## 9. Acknowledgements
@@ -578,16 +568,15 @@ Thank you to everyone who has contributed.
 
 *foo_vis_milk2* is released under the Mozilla Public License (MPL) version 2.0. Component source code can be obtained from:
 
-- https://github.com/jecassis/foo_vis_milk2 (Mozilla Public License 2.0, BSD 3-Clause License, MIT License)
-- https://www.geisswerks.com/milkdrop/ (Nullsoft BSD License)
-- https://www.foobar2000.org/SDK (foobar2000 SDK License, zlib License)
-- https://wtl.sourceforge.io/ (Microsoft Public License)
-- https://www.cockos.com/EEL2/ (zlib License)
-- https://github.com/projectM-visualizer/projectm-eval (MIT License)
-- https://github.com/microsoft/DirectXTK (MIT License)
-- https://wtl.sourceforge.io/ (Microsoft Public License)
-- https://learn.microsoft.com/en-us/cpp/atl/atl-com-desktop-components (Proprietary License)
-- https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/ (Proprietary License)
+- [*foo_vis_milk2*](https://github.com/jecassis/foo_vis_milk2) (Mozilla Public License 2.0, BSD 3-Clause License, MIT License)
+- [MilkDrop](https://www.geisswerks.com/milkdrop/) (Nullsoft BSD License)
+- [foobar2000 Software Development Kit (SDK)](https://www.foobar2000.org/SDK) (foobar2000 SDK License, zlib License)
+- [Windows Template Library (WTL)](https://wtl.sourceforge.io/) (Microsoft Public License)
+- [Expression Evaluation Library 2](https://www.cockos.com/EEL2/) (zlib License)
+- [projectM Expression Evaluation Library](https://github.com/projectM-visualizer/projectm-eval) (MIT License)
+- [DirectXTK](https://github.com/microsoft/DirectXTK) (MIT License)
+- [Active Template Library (ATL)](https://learn.microsoft.com/en-us/cpp/atl/atl-com-desktop-components) (Proprietary License)
+- [Windows Software Development Kit (SDK)](https://developer.microsoft.com/en-us/windows/downloads/windows-sdk/) (Proprietary License)
 
 ## 10. Version History
 
@@ -601,7 +590,7 @@ Thank you to everyone who has contributed.
 0.0.226-alpha - 2024-02-04  
 0.0.225-alpha - 2024-02-02
 
-**MILKDROP**  
+**MilkDrop**  
 &nbsp;&nbsp;&nbsp;&nbsp;a Winamp visualization plug-in by Ryan Geiss  
 &nbsp;&nbsp;&nbsp;&nbsp;copyright (c) 2001-2013 Nullsoft, Inc.  
 2.25c - 15 May 2013  
