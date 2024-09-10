@@ -457,16 +457,16 @@ Use the SCROLL LOCK key while MilkDrop is running to toggle the preset lock on o
 - `bWarningsDisabled2` (false, unchecked): Check this box to disable all errors and warning messages that appear in the upper-right corner of the screen.
 - `bEnableRating` (true, checked): Check this box to turn off the preset rating system. Normally, when MilkDrop randomly selects presets, it weighs them based on their ratings. This setting will bypass the weighing so all presets to have an equal chance of being chosen.
 - `bShowPressF1ForHelp` (true, checked): Uncheck this box to prevent the "Press F1 for Help" message from appearing when MilkDrop starts.
+- max_fps_fs (30 fps): This selection controls the maximum number of times the image will be updated, per second. Frame rate is also commonly called "FPS", or "frames per second".  
+If MilkDrop is running too quickly for your taste, you can lower the maximum framerate to slow it down. You might also want to do this if it is 'hogging the CPU' and slowing down other applications.  
+Typically, a framerate of 30 looks good; 60 looks great. The human eye has a hard time processing more than 60 frames per second, though.
+Note that if the animation is rendering below the maximum framerate here, your CPU will likely be in 100% use, leaving your computer somewhat unresponsive. If this is the case, try lowering the maximum. frame rate until it takes effect, and then your computer should become more responsive.
+Also keep in mind that it's a good idea to try and set the maximum framerate to the current refresh rate of your monitor (e.g., 60 Hz, 72 Hz, etc.) or an integer factor of that number; for example, at a 72 Hz monitor refresh rate, good maximum framerates would be 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, or 72.
+- allow_page_tearing_fs (false, unchecked)
+- fTimeBetweenPresets (16.0): The minimum amount of time that elapses between preset changes (excluding hard cuts, which take priority). The old preset will begin to blend or fade into a new preset after this amount of time, plus some random amount of time (as specified below in the 'additional random time' box). Add these two values together to get the maximum amount of time that will elapse between preset changes.
+fTimeBetweenPresetsRand (10.0): The additional random maximum number of seconds between preset fades (a.k.a., preset changes or soft cuts).
 
 ```
-max_fps_fs = 30
-    This selection controls the maximum number of times the image will be updated, per second." //\nFramerate is also commonly called 'FPS', or 'frames per second.'\n\nIf the plug-in is running too quickly for your taste, you can lower the maximum framerate to slow it down. You might also want to do this if the plug-in is 'hogging the CPU' and slowing down other applications.\n\nTypically, a framerate of 30 looks good; 60 looks great. The human eye has a hard time processing more than 60 frames per second, though.\n\nNote that if the animation is rendering below the maximum framerate here, your CPU will likely be in 100%% use, leaving your computer somewhat unresponsive. If this is the case, try lowering the maximum. framerate until it takes effect, and then your computer should become more responsive.\n\nAlso keep in mind that it's a good idea to try and set the maximum framerate to the current refresh rate of your monitor (e.g., 60 Hz, 72 Hz, etc.) or an integer factor of that number; for example, at a 72 Hz monitor refresh rate, good maximum framerates would be 2, 3, 4, 6, 8, 9, 12, 18, 24, 36, or 72.
-
-allow_page_tearing_fs = false
-fTimeBetweenPresets = 16.0f
-    The minimum amount of time that elapses between preset changes (excluding hard cuts, which take priority). The old preset will begin to blend or fade into a new preset after this amount of time, plus some random amount of time." //(as specified below in the 'additional random time' box). Add these two values together to get the maximum amount of time that will elapse between preset changes."
-fTimeBetweenPresetsRand = 10.0f
-    The additional random maximum number of seconds between preset fades (a.k.a., preset changes or soft cuts).
 fBlendTimeAuto = 2.7f
     The duration, in seconds, of a soft cut (a normal fade from one preset to another) that is initiated because some amount of time has passed." //A value less than 1 will make for a very quick transition, while a value around 3 or 4 will allow you to see some interesting behavior during the blend.
 fBlendTimeUser = 1.7f
@@ -564,11 +564,11 @@ bPresetLockedByCode = false
 If you want to use your sound card's Line-In or CD Audio inputs for sound data (instead of pre-recorded files), you need to leverage a different foobar2000's functionality to do so. One component with such capability is [_foo_record_](https://foobar.hyv.fi/?view=foo_record). Do the following:
 
 1. CONNECT WIRES  
-   Connect your audio source (a stereo, a live feed, whatever) into the line-in (or microphone) 1/8" jack on your sound card. You might want to test and verify that your cable is good before doing this.
+Connect the audio source (a stereo, a live feed, whatever) into the line-in (or microphone) 1/8" jack on your sound card. You might want to test and verify that your cable is good before doing this.
 2. SELECT SOUND INPUT CHANNEL AND ADJUST VOLUME  
 In Windows, right click the speaker icon in the System Tray (where the clock is). Select "Volume mixer". Use the "Input device" dropdown to select the input device, possibly Line-In or Microphone) input channel. Ensure that the volume slider is close to, or at, the maximum.
 3. TELL FOOBAR2000 TO USE LINE-IN  
-Open foobar2000, and hit `CTRL + U` (the "_File > Add location..._" hotkey). Now type in "record://" as the location you want to open and press "OK". Hit Press Play ('x' key for the lazy), and the little built-in oscilloscope (or spectrum analyzer) in foobar2000 should be showing your signal.
+Open foobar2000, and hit `CTRL + U` (the "_File > Add location..._" hotkey). Now type in "record://" as the location you want to open and press "OK". Press _Play_ and the little built-in oscilloscope (or spectrum analyzer) in foobar2000 should be showing your signal.
 4. RUN MILKDROP  
 Run MilkDrop as usual. If the waves are too small or large, either adjust the volume in foobar2000, the Windows Volume Control, or adjust the sound level at the source.
 
@@ -600,8 +600,6 @@ Thank you to everyone who has contributed.
 0.0.227-alpha - 2024-02-05  
 0.0.226-alpha - 2024-02-04  
 0.0.225-alpha - 2024-02-02
-
-***
 
 **MILKDROP**  
 &nbsp;&nbsp;&nbsp;&nbsp;a Winamp visualization plug-in by Ryan Geiss  
