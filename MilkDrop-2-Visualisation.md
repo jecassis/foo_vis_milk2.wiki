@@ -6,9 +6,9 @@
 
 **MilkDrop 2** is a major upgrade to the original MilkDrop visualizer, opening up the power of modern graphics chips and programmable pixel shaders to the realm of music visualization. Pixel shaders allow dozens, even hundreds of complex instructions to be executed for every pixel on the screen, every frame. Other new features include JPG textures, gaussian blurring, a preset "mash-up" feature, and a preset "history". MilkDrop 2 is backwards-compatible with presets from MilkDrop 1.
 
-## Why *foo_vis_milk*?
+## Why *foo_vis_milk2*?
 
-The **Milkdrop 2** dynamically-linked library (DLL) [called *vis_milk2.dll*] requires both installing Winamp and the legacy DirectX runtime. Porting the library to DirectX 11 allows the visualization to be used with the DirectX runtimes included with Windows since version 7 SP1 and take advantage of better hardware rendering on modern GPUs. DirectX 11.1 in *foo_vis_milk* refers to a collection of multimedia application programming interfaces (APIs) which includes Direct3D 11.1, DXGI 1.6, Direct2D 1.1, and DirectWrite 1.1 included with Windows. Further, *foo_vis_milk* runs on both 32- and 64-bit operating systems (OSes) and on Intel and ARM instruction set architectures (ISAs) and, importantly, leverages foobar2000's rich feature set and extensibility.
+The **Milkdrop 2** dynamically-linked library (DLL) [called *vis_milk2.dll*] requires both installing Winamp and the legacy DirectX runtime. Porting the library to DirectX 11 allows the visualization to be used with the DirectX runtimes included with Windows since version 7 SP1 and take advantage of better hardware rendering on modern GPUs. DirectX 11.1 in *foo_vis_milk* refers to a collection of multimedia application programming interfaces (APIs) included with Windows consisting of Direct3D 11.1, DXGI 1.6, Direct2D 1.1, and DirectWrite 1.1. Further, *foo_vis_milk2* runs on both 32- and 64-bit operating systems (OSes) and on Intel and ARM instruction set architectures (ISAs) and, importantly, leverages foobar2000's rich feature set and extensibility.
 
 ### Useful *foo_vis_milk2* Links
 
