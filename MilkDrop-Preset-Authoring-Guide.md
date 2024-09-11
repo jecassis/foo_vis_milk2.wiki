@@ -7,12 +7,12 @@ This guide gives the bare technical specifications for writing your own presets.
 ## Section Listing
 
 1. [About Presets](#1-about-presets)
-2. [Preset Authoring - Basic](#2-preset-authoring---basic)
-3. [Preset Authoring - Advanced](#3-preset-authoring---advanced)
+2. [Preset Authoring — Basic](#2-preset-authoring---basic)
+3. [Preset Authoring — Advanced](#3-preset-authoring---advanced)
    1. [Per-Frame Equations](#3a-per-frame-equations)
    2. [Per-Vertex Equations](#3b-per-vertex-equations)
-   3. [Variable Pools, Declaring Your Own Variables, Persistence of Values](#3c-variable-pools-declaring-your-own-variables-persistence-of-values)
-   4. [Preset Init Code; Carrying Values Between Variable Pools, Using q1-q32](#3d-preset-init-code-carrying-values-between-variable-pools-using-q1-q32)
+   3. [Variable Pools, Declaring Custom Variables, Persistence of Values](#3c-variable-pools-declaring-your-own-variables-persistence-of-values)
+   4. [Preset Init Code, Carrying Values Between Variable Pools, Using `q1-q32`](#3d-preset-init-code-carrying-values-between-variable-pools-using-q1-q32)
    5. [Custom Shapes and Waves](#3e-custom-shapes-and-waves)
    6. [Pixel Shaders](#3f-pixel-shaders)
       - [Conceptual Overview](#conceptual-overview)
@@ -46,53 +46,57 @@ into your preset files and come up with things that MilkDrop has never done befo
 
 Each preset is saved as a file with the ".milk" extension, so you can easily send them to your friends or post them on the web.
 
-## 2. Preset Authoring - Basic
+## 2. Preset Authoring — Basic
 
-You can edit the properties of the current preset by hitting 'M', which brings up the "preset-editing menu". From this menu you can use the up and down arrow keys to select an item. Press the RIGHT arrow key to move forward through the menu and select the item (note: you can also hit SPACE or RETURN to do this); \*\*\*press the LEFT arrow key to go back to the previous menu.\*\*\*
+You can edit the properties of the current preset by hitting `M`, which brings up the "preset-editing menu". From this menu you can use the up and down arrow keys to select an item. Press the RIGHT arrow key to move forward through the menu and select the item (note: you can also hit SPACE or RETURN to do this); **press the LEFT arrow key to go back to the previous menu**.
 
-Pressing 'M' while the menu is already showing will hide the menu; pressing ESCAPE will do the same thing. Press 'M' again to bring the menu back.
+Pressing `M` while the menu is already showing will hide the menu; pressing `ESC` will do the same thing. Press `M` again to bring the menu back.
 
-Once you've reached an item on the menu whose value can be edited, use the UP and DOWN arrow keys to increase or decrease its value, respectively. Changes will register immediately. Use PAGE UP and PAGE DOWN to increase the value more quickly. Hold down SHIFT and use the UP/DOWN arrow keys to change the value very slowly. Hit RETURN To keep the new value, or ESC to abort the change.
+Once you've reached an item on the menu whose value can be edited, use the `UP` and `DOWN` arrow keys to increase or decrease its value, respectively. Changes will register immediately. Use `PAGE UP` and `PAGE DOWN` to increase the value more quickly. Hold down `SHIFT` and use the `UP`/`DOWN` arrow keys to change the value very slowly. Hit `RETURN` to keep the new value, or `ESC` to abort the change.
 
-If the item you're editing is a text string, you can use the arrow keys to move around. The Insert key can be used to toggle between insert and overtype modes. You can hold shift and use the arrow keys (home, end, left, right) to make a selection, which will be identified by brackets \[\]. You can then use CTRL-C or CTRL-X to copy or cut text. CTRL-P pastes. When finished editing, hit RETURN To keep the new string, or ESC to abort the change.
+If the item you're editing is a text string, you can use the arrow keys to move around. The `INS` key can be used to toggle between insert and overtype modes. You can hold `SHIFT` and use the arrow keys (`HOME`, `END`, `LEFT`, `RIGHT`) to make a selection, which will be identified by brackets `[]`. You can then use `CTRL + C` or `CTRL + X` to copy or cut text, respectively. `CTRL + P` pastes. When finished editing, hit `ENTER` to keep the new string or `ESC` to abort the change.
 
-You'll want to get into the habit of using SCROLL LOCK whenever you're making changes to a preset that you intend to save; otherwise, MilkDrop is sure to move you along to a new (random) preset, over time. When the menus are showing, the preset is automatically temporarily locked, but BE CAREFUL - if you're not also using SCROLL LOCK, then 0.1 seconds after you hide the menu to take a look at your new masterpiece, MilkDrop might load a random new preset on you, and you'd lose your changes! And you might then ask me: "how large is large?" And I will tell you: "thirty."
+You'll want to get into the habit of using `SCROLL LOCK` whenever you're making changes to a preset that you intend to save; otherwise, MilkDrop is sure to move you along to a new (random) preset, over time. When the menus are showing, the preset is automatically temporarily locked, but BE CAREFUL - if you're not also using `SCROLL LOCK`, then 0.1 seconds after you hide the menu to take a look at your new masterpiece, MilkDrop might load a random new preset on you, and you'd lose your changes! And you might then ask me: "how large is large?" And I will tell you: "thirty."
 
-There are also some hotkeys that will allow you to change certain common parameters to the current preset. These are listed below.
+There are also some hotkeys that will allow you to change certain common parameters to the current preset. These are listed below:
 
 ```
 MOTION
-    i/I - zoom in/out
-    [ / ] - push motion to the left/right (dx)
-    { / } - push motion up/down (dy)
-    < / > - rotate left/right (rot)
-    o/O - shrink/grow the amplitude of the warp effect
+  i / I: zoom in / out
+  [ / ]: push motion (`dx`) left / right
+  { / }: push motion (`dy`) up / down
+  < / >: rotate (`rot`) left / right
+  o / O: shrink / grow the amplitude of the warp effect
 
 WAVEFORM
-    W   - cycle through waveforms
-    j/J - scale waveform down/up
-    e/E - make the waveform more transparent/more solid
+  w / W: cycle through waveforms forward / back
+  j / J: scale waveform down / up
+  e / E: make the waveform more transparent / solid
 
-BRIGHTNESS **
-    g/G - decrease, increase gamma (brightness) **
+BRIGHTNESS
+  g / G: decrease / increase gamma (brightness) **
 
-VIDEO ECHO effect **
-    q/Q - scale 2nd graphics layer down/up **
-    F - flip 2nd graphics layer (cycles through 4 fixed orientations) **
+VIDEO ECHO EFFECT
+  q / Q: scale second graphics layer down / up **
+  F: flip second graphics layer (cycles through 4 fixed orientations) **
 
-** these keys only have an effect if you are running a
-    MilkDrop 1-era preset. In MilkDrop 2-era presets,
-    these values are embedded in the shader, so you need
-    to go into the composite shader and tweak the code.
+SHADERS
+  !: randomize warp shader
+  @: randomize composite shader
+
+** These keys only have an effect on MilkDrop 1-era presets.
+   In MilkDrop 2-era presets, these values are embedded in
+   the shader, so you need to go into the composite shader
+   and modify the code.
 ```
 
-## 3. Preset Authoring - Advanced
+## 3. Preset Authoring — Advanced
 
 This section describes how to use the 'per-frame' and 'per-vertex' equations to develop unique new presets.
 
-### 3a. PER-FRAME EQUATIONS
+### 3a. Per-Frame Equations
 
-When you hit 'm' to show the preset-editing menu, several items show up. If you explore the sub-menus, you'll see that all of the properties that make up the preset you're currently viewing are there. The values you can specify here (such as zoom amount, rotation amount, wave color, etc.) are all static values, meaning that they don't change in time. For example, take the 'zoom amount' option under the 'motion' submenu. If this value is 1.0, there is no zoom. If the value is 1.01, the image zooms in 1% every frame. If the value is 1.10, the image zooms in 10% every frame. If the value is 0.9, the image zooms out 10% every frame; and so on.
+When you hit `M` to show the preset-editing menu, several items show up. If you explore the sub-menus, you'll see that all of the properties that make up the preset you're currently viewing are there. The values you can specify here (such as zoom amount, rotation amount, wave color, etc.) are all static values, meaning that they don't change in time. For example, take the 'zoom amount' option under the 'motion' submenu. If this value is 1.0, there is no zoom. If the value is 1.01, the image zooms in 1% every frame. If the value is 1.10, the image zooms in 10% every frame. If the value is 0.9, the image zooms out 10% every frame; and so on.
 
 However, presets get far more interesting if you can take these parameters (such as the zoom amount) and animate them (make them change over time). For example, if you could take the 'zoom amount' parameter and make it oscillate (vary) between 0.9 and 1.1 over time, the image would cyclically zoom in and out, in time.
 
@@ -105,16 +109,16 @@ zoom = zoom + 0.1*sin(time);
 ...then the zoom amount would oscillate between 0.9 and 1.1 over time. (Recall from your geometry classes that sin() returns a value between -1 and 1.) The equation says: "take the static value of 'zoom', then replace it with that value, plus some variation." This particular equation would oscillate (cycle) every 6.28 seconds, since the sin() function's period is 6.28 (PI\*2) seconds. If you wanted it to make it cycle every 2 seconds, you could use:
 
 ```
-zoom = zoom + 0.1*sin(time*3.14);
+zoom = zoom + 0.1 * sin(time * 3.14);
 ```
 
 Now, let's say you wanted to make the color of the waveform (sound wave) that gets plotted on the screen vary through time.
 The color is defined by three values, one for each of the main color components (red, green, and blue), each in the range 0 to 1 (0 is dark, 1 is full intensity). You could use something like this:
 
 ```
-wave_r = wave_r + 0.5*sin(time*1.13);
-wave_g = wave_g + 0.5*sin(time*1.23);
-wave_b = wave_b + 0.5*sin(time*1.33);
+wave_r = wave_r + 0.5 * sin(time * 1.13);
+wave_g = wave_g + 0.5 * sin(time * 1.23);
+wave_b = wave_b + 0.5 * sin(time * 1.33);
 ```
 
 It's nice to stagger the frequencies (1.13, 1.23, and 1.33) of the sine functions for the red, green, and blue color components of the wave so that they cycle at different rates, to avoid them always being all the same (which would create a greyscale wave).
