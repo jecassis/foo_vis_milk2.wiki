@@ -7,8 +7,8 @@ This guide gives the bare technical specifications for writing your own presets.
 ## Section Listing
 
 1. [About Presets](#1-about-presets)
-2. [Preset Authoring — Basic](#2-preset-authoring---basic)
-3. [Preset Authoring — Advanced](#3-preset-authoring---advanced)
+2. [Preset Authoring — Basic](#2-preset-authoring--basic)
+3. [Preset Authoring — Advanced](#3-preset-authoring--advanced)
    1. [Per-Frame Equations](#3a-per-frame-equations)
    2. [Per-Vertex Equations](#3b-per-vertex-equations)
    3. [Variable Pools, Declaring Custom Variables, Persistence of Values](#3c-variable-pools-declaring-your-own-variables-persistence-of-values)
@@ -96,24 +96,23 @@ This section describes how to use the 'per-frame' and 'per-vertex' equations to 
 
 ### 3a. Per-Frame Equations
 
-When you hit `M` to show the preset-editing menu, several items show up. If you explore the sub-menus, you'll see that all of the properties that make up the preset you're currently viewing are there. The values you can specify here (such as zoom amount, rotation amount, wave color, etc.) are all static values, meaning that they don't change in time. For example, take the 'zoom amount' option under the 'motion' submenu. If this value is 1.0, there is no zoom. If the value is 1.01, the image zooms in 1% every frame. If the value is 1.10, the image zooms in 10% every frame. If the value is 0.9, the image zooms out 10% every frame; and so on.
+When you hit `M` to show the preset-editing menu, several items show up. If you explore the sub-menus, you'll see that all of the properties that make up the preset you're currently viewing are there. The values you can specify here (such as zoom amount, rotation amount, wave color, etc...) are all static values, meaning that they don't change in time. For example, take the 'zoom amount' option under the 'motion' submenu. If this value is 1.0, there is no zoom. If the value is 1.01, the image zooms in 1% every frame. If the value is 1.10, the image zooms in 10% every frame. If the value is 0.9, the image zooms out 10% every frame; and so on.
 
 However, presets get far more interesting if you can take these parameters (such as the zoom amount) and animate them (make them change over time). For example, if you could take the 'zoom amount' parameter and make it oscillate (vary) between 0.9 and 1.1 over time, the image would cyclically zoom in and out, in time.
 
 You can do this - by writing 'per-frame' and 'per-vertex' equations. Let's start with 'per-frame' equations. These are executed once per frame. So, if you were to type the following equation in:
 
 ```
-zoom = zoom + 0.1*sin(time);
+zoom = zoom + 0.1 * sin(time);
 ```
 
-...then the zoom amount would oscillate between 0.9 and 1.1 over time. (Recall from your geometry classes that sin() returns a value between -1 and 1.) The equation says: "take the static value of 'zoom', then replace it with that value, plus some variation." This particular equation would oscillate (cycle) every 6.28 seconds, since the sin() function's period is 6.28 (PI\*2) seconds. If you wanted it to make it cycle every 2 seconds, you could use:
+...then the zoom amount would oscillate between 0.9 and 1.1 over time. Recall that `sin()` returns a value between -1 and 1. The equation says: "take the static value of 'zoom', then replace it with that value, plus some variation." This particular equation would oscillate (cycle) every 6.28 seconds, since the sin() function's period is 6.28 (π\*2) seconds. If you wanted it to make it cycle every 2 seconds, you could use:
 
 ```
 zoom = zoom + 0.1 * sin(time * 3.14);
 ```
 
-Now, let's say you wanted to make the color of the waveform (sound wave) that gets plotted on the screen vary through time.
-The color is defined by three values, one for each of the main color components (red, green, and blue), each in the range 0 to 1 (0 is dark, 1 is full intensity). You could use something like this:
+Now, let's say you wanted to make the color of the waveform (sound wave) that gets plotted on the screen vary through time. The color is defined by three values, one for each of the main color components (red, green, and blue), each in the range 0 to 1 (0 is dark, 1 is full intensity). You could use something like this:
 
 ```
 wave_r = wave_r + 0.5 * sin(time * 1.13);
@@ -128,12 +127,12 @@ Here is a full list of the variables available for writing per-frame equations:
 ```
 NAME       WRITABLE? RANGE  DESCRIPTION
 ----       ---------  -----  -----------
-zoom           yes    >0     controls inward/outward motion. 0.9=zoom out 10% per frame, 1.0=no zoom, 1.1=zoom in 10%
-zoomexp        yes    >0     controls the curvature of the zoom; 1=normal
-rot            yes           controls the amount of rotation. 0=none, 0.1=slightly right, -0.1=slightly clockwise, 0.1=CCW
-warp           yes    >0     controls the magnitude of the warping; 0=none, 1=normal, 2=major warping...
-cx             yes    0..1   controls where the center of rotation and stretching is, horizontally. 0=left, 0.5=center, 1=right
-cy             yes    0..1   controls where the center of rotation and stretching is, vertically. 0=top, 0.5=center, 1=bottom
+zoom           yes    >0     Controls inward/outward motion;  0.9=zoom out 10%, 1.0=no zoom, 1.1=zoom in 10%
+zoomexp        yes    >0     Controls the curvature of the zoom;  1=normal
+rot            yes           Controls the amount of rotation;  0=none, 0.1=slightly right, -0.1=slightly clockwise, 0.1=counter-clockwise
+warp           yes    >0     Controls the magnitude of the warping;  0=none, 1=normal, 2=major warping, ...
+cx             yes    0..1   Controls where the center of rotation is, horizontally;  0=left, 0.5=center, 1=right
+cy             yes    0..1   Controls where the center of rotation is, vertically;  0=top, 0.5=center, 1=bottom
 dx             yes           controls amount of constant horizontal motion; -0.01 = move left 1% per frame, 0=none, 0.01 = move right 1%
 dy             yes           controls amount of constant vertical motion; -0.01 = move up 1% per frame, 0=none, 0.01 = move down 1%
 sx             yes    >0     controls amount of constant horizontal stretching; 0.99=shrink 1%, 1=normal, 1.01=stretch 1%
@@ -222,7 +221,7 @@ q4             yes    any    }    to the preset per-vertex code;
 q5             yes    any    }    or to the custom shape per-frame code,
 q6             yes    any    }    or to the custom wave per-frame code,
 q7             yes    any    }      then to the custom wave per-vertex code;
-...                        }    or to the [pixel] shader code.
+...                          }    or to the [pixel] shader code.
 q31            yes    any    } **[Click here to see a diagram for the Q vars](q_vars.gif).**
 q32            yes    any    }
 ```
@@ -1142,10 +1141,12 @@ So first it will try to find billy.jpg; then billy.dds; and so on, until it find
 If your shader wants to know how big the texture is, declare this (also above the shader_body section):
 
 ```
-float4 texsize_billy;    // .xy = (w,h); .zw = (1/w, 1/h)
+float4 texsize_billy;  // .xy = (w, h); .zw = (1/w, 1/h)
 ```
 
-MilkDrop will see the "texsize\_" prefix and automatically know what to do. (You don't have to include the //comment, of course.)
+MilkDrop will see the `texsize_` prefix and automatically know what to do.
+
+> You don't have to include the `//` comment, of course.
 
 To stretch this texture to cover the screen, do this (in the shader body):
 
@@ -1174,14 +1175,14 @@ ret = tex2D(sampler_billy, uv * 5).xyz;
 Or to zoom into the center 20% of the image:
 
 ```
-ret = tex2D(sampler_billy, (uv-0.5)*0.2 + 0.5 ).xyz;
+ret = tex2D(sampler_billy, (uv - 0.5) * 0.2 + 0.5).xyz;
 ```
 
-Of course, you could also declare sampler_pw_billy, to do point sampling, or sampler_fc_billy, for clamping, and so on.
+Of course, you could also declare `sampler_pw_billy`, to do point sampling, or `sampler_fc_billy`, for clamping, and so on.
 
-#### RANDOM TEXTURE SELECTION
+#### Random Texture Selection
 
-You can also load in a random texture. Just use the name "rand00" through "rand15" as the filename, and MilkDrop will pick a random file and do the rest. The texsize\_ parameters work too. For example:
+You can also load in a random texture. Just use the name "rand00" through "rand15" as the filename, and MilkDrop will pick a random file and do the rest. The `texsize_` parameters work too. For example:
 
 ```
 sampler sampler_rand07;
