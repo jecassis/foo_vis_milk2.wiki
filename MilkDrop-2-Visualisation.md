@@ -314,7 +314,7 @@ The second type of code—marked by `code_1=...`, `code_2=...`, etc...—is exec
 
 See the comments included in the `milk2_img.ini` for full details and examples on how to author sprites.
 
-#### INVOCATION AND USAGE
+#### Invocation and Usage
 
 There is currently only one way to invoke sprites (other than album art): manually. To do this, first press `K` to enter "sprite mode" (while running MilkDrop). Now, whenever you type in a two-digit code (00-99), MilkDrop will try to find and launch the sprite you've requested, from the `milk2_img.ini` file. If there is an error, it will display an error message in the upper-right corner.
 
@@ -324,7 +324,7 @@ If you make an error entering the first digit of the code, just press `*` to sta
 
 If you want to clear sprites by their 2-digit code, press `SHIFT + K` to enter "sprite kill mode." Now, when you enter a two-digit code, instead of invoking the sprite, MilkDrop clears all running sprites with that two-digit code.
 
-## 5. TROUBLESHOOTING
+## 5. Troubleshooting
 
 If MilkDrop has a critical problem (e.g., fails to load, freezes, etc...) or if the image is distorted, torn, corrupted, or all one solid color, try the following two suggestions to resolve the problem. In 90% of these cases it can be fixed. If you have a different problem, scroll down past this part and try to find the appropriate symptom and its solution.
 
