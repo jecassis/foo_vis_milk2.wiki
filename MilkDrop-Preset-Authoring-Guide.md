@@ -1,7 +1,5 @@
 ---
-
 This guide gives the bare technical specifications for writing your own presets. Other guides that complement it are very highly recommended to anyone who wishes to learn more about creating their own presets.
-
 ---
 
 ## Section Listing
@@ -29,7 +27,7 @@ This guide gives the bare technical specifications for writing your own presets.
         3. [Noise](#noise)
       - [Reading Textures from Disk](#reading-textures-from-disk)
       - [Random Texture Selection](#random-texture-selection)
-      - [Misc. Cool Shader Tricks](#misc-cool-shader-tricks)
+      - [Cool Shader Tricks](#cool-shader-tricks)
       - [Quality Assurance for Shaders](#quality-assurance-for-shaders)
    7. [Quality Assurance](#3g-quality-assurance)
    8. [Debugging](#3h-debugging)
@@ -222,7 +220,7 @@ q5             yes    any    }    or to the custom shape per-frame code,
 q6             yes    any    }    or to the custom wave per-frame code,
 q7             yes    any    }      then to the custom wave per-vertex code;
 ...                          }    or to the [pixel] shader code.
-q31            yes    any    } **[Click here to see a diagram for the Q vars](q_vars.gif).**
+q31            yes    any    } See the diagram for the Q vars below.
 q32            yes    any    }
 ```
 
@@ -231,22 +229,22 @@ Some of the variables are read-only, meaning that you shouldn't change their val
 You can also make up to 30 of your own variables. For example:
 
 ```
-my_volume = (bass + mid + treb)/3;
-zoom = zoom + 0.1*(my_volume - 1);
+my_volume = (bass + mid + treb) / 3;
+zoom = zoom + 0.1 * (my_volume - 1);
 ```
 
 This would make the zoom amount increase when the music is loud, and decrease when the music is quiet.
 
 HOWEVER, custom variables do not carry over from per-frame equations to per-vertex equations; if you set a custom variable's value in the per-frame equations, and try to read it in the per-vertex equations, you will not get the correct value. Instead, you have to "bridge the gap" using 32 special variables: q1 through q32. This is usually only used when you want to precompute some custom values in the per-frame equations for later use in the per-vertex equations (or for use in the pixel shaders). For a good example of this, see the 'dynamic swirls' preset. See below for more information on q1-q32.
 
-### 3b. PER-VERTEX EQUATIONS
+### 3b. Per-Vertex Equations
 
 So far we've discussed only how to change parameters based on time. What if you wanted to also vary a parameter, such as the zoom amount, in different ways, for different locations on the screen? For example, normally, the result of the 'zoom' parameter is to just do a flat zoom. This doesn't look very realistic, because you don't see any perspective in the zoom. It would be better if we could give a unique zoom amount to each pixel on the screen; we could make the pixels far away from the center zoom more, and this would give it more perspective. In order to do this, we use "per-vertex" equations, instead of per-frame equations.
 
 The code for this per-vertex equation is simple:
 
 ```
-zoom = zoom + rad*0.1;
+zoom = zoom + rad * 0.1;
 ```
 
 Where 'rad' is the radius of the pixel if it were cast into polar coordinates; from another perspective, 'rad' is the distance of the pixel from the center of the screen. 'rad is zero at the center, and 1 at the corners. So if we run the above code, the image will be zoomed into 10% more at the edges of the screen than at the center.
@@ -305,22 +303,22 @@ q4         yes    any      }    to the preset per-vertex code;
 q5         yes    any      }    or to the custom shape per-frame code,
 q6         yes    any      }    or to the custom wave per-frame code,
 q7         yes    any      }      then to the custom wave per-vertex code;
-...                      }    or to the [pixel] shader code.
-q31        yes    any      } **[Click here to see a diagram for the Q vars](q_vars.gif).**
+...                        }    or to the [pixel] shader code.
+q31        yes    any      } See the diagram for the Q vars below.
 q32        yes    any      }
 ```
 
 The main reason for distinction between per-frame and per-vertex equations is simple: SPEED. If you have a per-vertex equation that doesn't make use of the x, y, rad, or ang variables, then there's no reason for it to be executed per-vertex; it could be executed once per frame, and the result would be the same. So, here's a maxim to write on the wall:
 
 ```
-    "If a per-vertex equation doesn't use at least one of the variables
-        { x, y, rad, ang }, then it should be actually be a per-frame
-        equation."
+"If a per-vertex equation doesn't use at least one of the variables
+    { x, y, rad, ang }, then it should be actually be a per-frame
+    equation."
 ```
 
 You might be wondering how on earth all these formulas could be computed for every pixel on the screen, every frame, and still yield a high frame rate. Well, that's the magic of the hamster. And the fact that it really does the processing only at certain points on the screen, then interpolates the results across the space between the points. In the config panel, the "mesh size" option defines how many points (in X and Y) there are at which the per-vertex equations are actually computed. When you crank this option up, you start eating up CPU cycles rather quickly.
 
-### 3c. VARIABLE POOLS; DECLARING YOUR OWN VARIABLES; PERSISTENCE OF VALUES
+### 3c. Variable Pools, Declaring Custom Variables, Persistence of Values
 
 Declaring and using your own variables is easy - in some bit of code (init equations, per-frame equations, etc.) you just write something like the following:
 
@@ -349,7 +347,7 @@ You might notice that there are two other types of equations that weren't listed
 
 For these two code sections, persistent values don't really make sense, because there is no way to properly initialize them. Any user-defined variables in these code sections should just be treated as scratch variables, not persisting from frame to frame, from vertex to vertex, or from point to point (even though technically, they will... but it probably won't be what you want). The only thing that really makes sense here is when you want to carry values along from point to point as you run the custom wave per-point code; to do this, use q1-q32. (See the next section for a more detailed explanation.)
 
-### 3d. PRESET INIT CODE; CARRYING VALUES BETWEEN VARIABLE POOLS, USING q1-q32
+### 3d. Preset Init Code, Carrying Values Between Variable Pools, Using `q1-q32`
 
 As we've just seen, you can't normally pass values around between variable pools. However, there is one mechanism for bridging this gap: the 'Q' variables. They are named q1, q2, q3, and so on, through q32. Their main function is to bridge the gap between various variable pools.
 
@@ -361,7 +359,7 @@ In MilkDrop 1.03 and later, you can write code that is executed only once, when 
 
 See the flow chart below for a brief, and complete, glance at how the values of the Q variables flow throughout MilkDrop.
 
-![](q_vars.gif)
+![Q variables](https://raw.githubusercontent.com/jecassis/foo_vis_milk2/master/external/winamp/docs/q_vars.gif)
 
 Let's walk through the flow of the chart.
 
@@ -376,7 +374,7 @@ If you change per-frame/per-vertex code and want to re-execute the initializatio
 
 (Historical note: nothing here has changed since MilkDrop 1; these diagrams were just re-designed to be much simpler to read. Actually, there was a bug in the old diagrams that is now fixed: on frame 0, they showed the Q values going straight from the (frame 0!?) per-_frame_ code, into the custom wave/shape init code. On frame 0, those Q values actually come straight from the preset init code. HOWEVER, they are virtually useless, as discussed above.)
 
-### 3e. CUSTOM SHAPES AND WAVES
+### 3e. Custom Shapes and Waves
 
 As of MilkDrop 1.04, two new features are available: custom shapes, and custom waves. A preset can have up to 4 of each.
 
@@ -390,11 +388,11 @@ For custom waves and shapes, you can modify q1-q32, if you like, in the per-fram
 
 For custom waves, you also have one more link in the chain: per-point (aka per-vertex) code. This code is executed once for each data point in the waveform. The initial values of q1-q32 coming in (for the first point) are the values that stood at the end of the custom wave per-frame code, this frame. If you then modify q1-q32 in the per-point code (or even if you don't), the values will pass on to the next point. You could, for example, smooth out a waveform using this.
 
-#### THE 'T' VARIABLES
+#### 'T' Variables
 
 There are 8 additional variables available for custom waves and shapes: **t1-t8**. These are very similar to the Q variables, but they exist only for custom waves & shapes. To see how the data flows from variable pool to variable pool for the T vars, take a look at the diagram below. Like the Q variables, they exist to help you bridge some gaps between variable pools. However, the T variables are a bit simpler to understand than the Q's. The diagram below should explain it all.
 
-![](t_vars.gif)
+![T variables](https://raw.githubusercontent.com/jecassis/foo_vis_milk2/master/external/winamp/docs/t_vars.gif)
 
 ```
 CUSTOM SHAPE PER-FRAME VARIABLES
@@ -446,14 +444,14 @@ q4         yes    any      }    to the preset per-vertex code;
 q5         yes    any      }    or to the custom shape per-frame code,
 q6         yes    any      }    or to the custom wave per-frame code,
 q7         yes    any      }      then to the custom wave per-vertex code;
-...                      }    or to the [pixel] shader code.
-q31        yes    any      } **[Click here to see a diagram for the Q vars](q_vars.gif).**
+...                        }    or to the [pixel] shader code.
+q31        yes    any      } See the Q vars diagram above.
 q32        yes    any      }
 
 t1         yes    any      } Used to carry information
 t2         yes    any      }  from the custom shape init code
 t3         yes    any      }    to the custom shape per-frame code.
-t4         yes    any      } **[Click here to see a diagram for the T vars](t_vars.gif).**
+t4         yes    any      } See the T vars diagram above.
 t5         yes    any      }
 t6         yes    any      }
 t7         yes    any      }
@@ -492,8 +490,8 @@ q4         yes    any      }    to the preset per-vertex code;
 q5         yes    any      }    or to the custom shape per-frame code,
 q6         yes    any      }    or to the custom wave per-frame code,
 q7         yes    any      }      then to the custom wave per-vertex code;
-...                      }    or to the [pixel] shader code.
-q31        yes    any      } **[Click here to see a diagram for the Q vars](q_vars.gif).**
+...                        }    or to the [pixel] shader code.
+q31        yes    any      } See the Q vars diagram above.
 q32        yes    any      }
 
 t1         yes    any      } Used to carry information
@@ -502,7 +500,7 @@ t3         yes    any      }    to the custom wave per-frame code,
 t4         yes    any      }      then on to the custom wave per-point code
 t5         yes    any      }      (and from point to point, too, if you write
 t6         yes    any      }      to the values from the per-point equations).
-t7         yes    any      } **[Click here to see a diagram for the T vars](t_vars.gif).**
+t7         yes    any      } See the T vars diagram above.
 t8         yes    any      }
 ```
 
@@ -541,8 +539,8 @@ q4         yes    any      }    to the preset per-vertex code;
 q5         yes    any      }    or to the custom shape per-frame code,
 q6         yes    any      }    or to the custom wave per-frame code,
 q7         yes    any      }      then to the custom wave per-vertex code;
-...                      }    or to the [pixel] shader code.
-q31        yes    any      } **[Click here to see a diagram for the Q vars](q_vars.gif).**
+...                        }    or to the [pixel] shader code.
+q31        yes    any      } See the Q vars diagram above.
 q32        yes    any      }
 
 t1         yes    any      } Used to carry information
@@ -551,11 +549,11 @@ t3         yes    any      }    to the custom wave per-frame code,
 t4         yes    any      }      then on to the custom wave per-point code
 t5         yes    any      }      (and from point to point, too, if you write
 t6         yes    any      }      to the values from the per-point equations).
-t7         yes    any      } **[Click here to see a diagram for the T vars](t_vars.gif).**
+t7         yes    any      } See the T vars diagram above.
 t8         yes    any      }
 ```
 
-### 3f. PIXEL SHADERS
+### 3f. Pixel Shaders
 
 The world of realtime computer graphics made a huge stride around 2002-2003, with the advent of pixel shaders. Lots of people want to learn how to use pixel shaders; writing presets for MilkDrop is a _great_ way to learn them, because you get to see the effects of your code instantly, on the screen.
 
@@ -564,7 +562,7 @@ MilkDrop 1 ran on what is called the "fixed function" graphics pipeline. That me
 Newer presets (MilkDrop 2 and later) can take advantage of _programmable pixel shaders_. GPUs (graphics processing units) are now capable of executing dozens, even thousands (on more expensive hardware) of instructions per pixel. To tell the GPU what to do at each pixel, you write some code called a "pixel shader". It looks a lot like C, except you'll see the types float3 (...often representing a color, or maybe a 3D coordinate), as well as float2 and float4, as often as you'll see the simple "float" type. There is also a lot of emphasis on sampling from textures. Textures can either be procedural (like the image from the previous frame, or a nicely gaussian-blurred version of it, or a procedurally-
 generated noise texture), or they can be loaded from disk. To sample from a texture on disk (...but cached in video memory, of course), in the shader, you simply specify the name of the image file you want to load, and how you want to sample it (what kind of filtering & wrapping) as well as where (the UV coordinates, like XY coordinates, always in the \[0..1\] range). It reads the sample (as a float4 - some image formats have four channels instead of just r/g/b). You can then do whatever you like (mathematically) with that sample, take other samples, combine them, and so on. The final output of the shader is always a color value, and it is this color value that is written to the render target (an internal texture, or the screen).
 
-#### SHADER MODELS - 2.0, 3.0, etc.
+#### Shader Models — 2.0, 3.0, etc.
 
 Since pixel shaders were born, there have been a few revisions. Each new model has more capabilities than the last.
 
@@ -575,7 +573,7 @@ Presets can be authored to use Shader Model 3, however. This shader model is not
 
 Shader Model 4.0 also exists, but only in DirectX 10; and DirectX 10 is only available with Windows Vista. Because not many people have Vista yet, we've decided to wait (a damn long time) until going down that path. Shader Model 3 has virtually everything we need in it anyway.
 
-#### PRESET FILE VERSIONS AND COMPATIBILITY
+#### Preset File Versions and Compatibility
 
 Note that if you load a MilkDrop 1 preset, you can save it back to disk (even after changing code, variables, etc.) and it will still be readable by MilkDrop 1. Only if you select the menu option to "Upgrade \[its\] Pixel Shader Version" will you be making it no longer backwards-compatible. Once you've done this, though, you'll notice that the menus look slightly different - some new shader-based options will appear, and some old stuff (video echo, gamma, etc. - all things that are now folded into the composite shader) are all gone. You'll also notice that two nice little default shaders (warp and composite) have been written for you, and that the relevant values and options from the old preset (gamma, decay, video echo, texture wrap, etc.) have all been set correctly in the new shaders, so that the preset does exactly what it did before. The only difference is that now, the preset takes advantage of the full programmability of pixel shaders (and you have a lot of freedom to tweak it), instead of being restricted by the highly restrictive DX8 fixed-function graphics pipeline.
 
@@ -583,7 +581,7 @@ Some of the mash-up functions (discussed later) will mix old and new presets tog
 
 One last note: keep in mind that MilkDrop 2 is smart enough to not show you any presets that your GPU can't support. MilkDrop 1, though, isn't so smart - it will let you look at MilkDrop 2 presets. It will ignore all the shader stuff, and probably not display correctly, though.
 
-#### CONCEPTUAL OVERVIEW
+#### Conceptual Overview
 
 Games are what have driven the Hardware Graphics revolution, and games work by projecting many thousands of 3D triangles onto your screen and rasterizing (pixelizing) & shading them. In MilkDrop, also, your graphics processing unit (GPU) is told to draw many triangle onto your screen. Each is described by three vertices (points). The interior of the triangle is a bunch of pixels. The GPU runs your "shader" code on each pixel to determine how to shade the pixel - i.e., light it, or determine its color. (The terminology is more geared toward the idea that these triangles were originally in 3D and require realistic lighting and shading.)
 
@@ -598,7 +596,7 @@ To edit or experiment with these shaders, while MilkDrop is running, hit 'M' to 
 
 Now go edit one of the two shaders. Once you're in there, editing, hit F9 - this will toggle the onscreen quick reference for writing shaders. It's very handy. Press F9 again to hide it.
 
-#### WARP SHADER
+#### Warp Shader
 
 Here is an example of a simple WARP shader. It is run over every pixel of the internal canvas, with the output being back to the canvas itself (it's a double-buffered texture). Any special effects that happen here get "baked" into the image, and will persist into the next frame.
 
@@ -639,12 +637,12 @@ The above darkening method will make the pixels go dark, although, sometimes too
 Probably the best thing is to combine the two:
 
 ```
-ret = (ret - 0.002)*0.99;
+ret = (ret - 0.002) * 0.99;
 ```
 
 This gives you a partially constant, partially linear darkening effect, and it tends to look the best. Tweak the values as needed.
 
-#### COMPOSITE SHADER
+#### Composite Shader
 
 Here is an example of a simple COMPOSITE shader. It is run over every pixel in the visualizer window, the output being the actual screen that you see. Anything you do here will NOT affect the subsequent frame - it will only affect the display of the _current_ frame.
 
@@ -667,16 +665,16 @@ Note that we could do other fancy stuff here instead, like:
 
 ```
 float2 uv_flipped = 1 - uv;    // '1' auto-replicates to float2(1,1)
-    ret = max( tex2D(sampler_main, uv).xyz,
-                tex2D(sampler_main, uv_flipped).xyz );
-    ret = pow(ret, float3(0.5, 1, 2));
+ret = max(tex2D(sampler_main, uv).xyz,
+                tex2D(sampler_main, uv_flipped).xyz);
+ret = pow(ret, float3(0.5, 1, 2));
 ```
 
 This would flip the image about its diagonal, always show you the brighter pixel from the two orientations, and then ramp the R/G/B channels at different exponents to create a bit of a sepia color tone. Not too tough!
 
 Now that you have an understanding of what the two shaders do, let's look at all the intrinsic types and operators you can use in shaders.
 
-#### PIXEL SHADER REFERENCE
+#### Pixel Shader Reference
 
 Here is a list of all the shader functions and operations at your disposal.
 
@@ -740,7 +738,7 @@ Unless otherwise noted, these instructions all work on float, float2, float3,
 or float4 operands.
 
 ```
-    math operations
+Math Operations
 ---------------
 abs(a)        Absolute value. Returns max(a, -a).
 frac(a)       Fractional value. Returns (a - (int)a). (the part after the decimal)
@@ -770,17 +768,17 @@ length(a)     Input is float2, float3, or float4 vector; returns the length of t
 normalize(a)  Input is float2, float3, or float4 vector; normalizes it to unit length (1.0).
                 Returns a / length(a).
 
-texture operations
+Texture Operations
 ------------------
-    tex2D(sampler_name, uv)
-                Samples a 2D texture at the coordinates 'uv', where UV is a float2.
-                Returns a float4 (r,g,b,alpha).
+tex2D(sampler_name, uv)
+              Samples a 2D texture at the coordinates 'uv', where UV is a float2.
+              Returns a float4 (r,g,b,alpha).
 
 tex3D(sampler_name, uvw)
-                Samples a volume (3D) texture at the coordinates 'uvw', where UVW is a float3.
-                You could use this to sample a built-in "noise volume" or a volume texture
-                from a .DDS texture (that holds a 3D texture).
-                Returns a float4 (r,g,b,alpha).
+              Samples a volume (3D) texture at the coordinates 'uvw', where UVW is a float3.
+              You could use this to sample a built-in "noise volume" or a volume texture
+              from a .DDS texture (that holds a 3D texture).
+              Returns a float4 (r,g,b,alpha).
 
 GetBlur1(uv)  Samples a slightly-blurred version of the main texture
                 (internal canvas). Input is float2; outputs (returns) a float3.
@@ -824,7 +822,7 @@ Note that the saturate() instruction, as well as multiplying by 2, 4, or 8, or d
 
 Also, you can divide by an integer constant without suffixing it with ".0"; in C/C++, "float x = 1/5;" will give you ZERO; but in shader language, it will give you what you expect: 0.2.
 
-#### PER-VERTEX SHADER INPUTS
+#### Per-Vertex Shader Inputs
 
 Warp shader:
 
@@ -859,7 +857,7 @@ float better_rad = length(uv - 0.5);
 
 The unwarped UV values will always be of impeccable quality, though, because they will be interpolated in the direction that they vary, and the rectilinear mesh is aligned perfectly for this.
 
-#### PER-FRAME SHADER INPUTS
+#### Per-Frame Shader Inputs
 
 MilkDrop feeds lots of data into the the shaders. Here is a list of everything that the shaders can access.
 
@@ -867,7 +865,7 @@ MilkDrop feeds lots of data into the the shaders. Here is a list of everything t
 float4 rand_preset;  // 4 random floats [0..1], updated once per preset
 float4 rand_frame;   // 4 random floats [0..1], updated each frame
 float  time;         // the time, in seconds, starting at zero when the *preset* starts.
-                    //   (wraps back to zero after 10,000 seconds locked on a single preset.)
+                     //   (wraps back to zero after 10,000 seconds locked on a single preset.)
 float  fps;          // the current framerate (frames per second).
 float  frame;        // the current frame #.
 float  progress;     // the progress through the current preset. [0..1]
@@ -883,7 +881,7 @@ float  vol_att;      //
 
 float4 aspect        // .xy: multiplier to use on UV's to paste an image fullscreen, *aspect-aware*; .zw = inverse.
 float4 texsize       // info about the size of the internal canvas, in pixels.
-                    //   .xy = (width,height); .zw = (1/(float)w, 1/(float)h)
+                     //   .xy = (width,height); .zw = (1/(float)w, 1/(float)h)
 
 // here are some values that roam around in the [0..1] range at varying speeds.
 float4 slow_roam_cos // .xyzw ~= 0.5 + 0.5*cos(time * float4(~0.005, ~0.008, ~0.013, ~0.022))
@@ -953,12 +951,12 @@ float4x3 rot_rand3;
 float4x3 rot_rand4;
 ```
 
-#### TEXTURE SAMPLING
+#### Texture Sampling
 
 We've already used one texture: the internal canvas, also called "Main". Because it's always being used, you don't have to declare it. You can just sample it. However, you have some options for how to sample it. There are four samplers tied to the Main canvas:
 
 ```
-                                            BEHAVIOR OUTSIDE
+                                         BEHAVIOR OUTSIDE
 SAMPLER NAME       FILTERING METHOD      [0..1] UV RANGE
 ------------       ----------------      ----------------
 sampler_fw_main*   bilinear filtering    wrap
@@ -976,21 +974,21 @@ Wrap vs. clamp is also pretty simple: if you specify a UV coord of float2(-0.1, 
 
 In general, other textures can be sampled similarly, using these same two-letter prefixes ("\_fw", "\_pc", etc.). Or, you can always just leave off the prefix, and MilkDrop will assume you want to do "\_fw" - bilinear filtering and wrap mode - the defaults.
 
-#### MILKDROP'S BUILT-IN TEXTURES - MAIN, BLUR, and NOISE
+#### MilkDrop's Built-In Textures - Main, Blur, and Noise
 
 MilkDrop has several built-in textures you can sample from.
 
-##### MAIN
+##### Main
 
 First, there is the Main texture (the internal canvas). As already mentioned, you can sample from it by using sampler_main or one of its variants.
 
-##### BLUR1, BLUR2, BLUR3
+##### Blur1, Blur2, Blur3
 
 Next, there are several blurred versions of the main texture. These are called Blur1, Blur2, and Blur3. Each one is progressively blurrier. You can access them using these special functions:
 
 ```
-GetBlur1(uv)     // these take a float2 as input
-GetBlur2(uv)     // & return a float3 color value
+GetBlur1(uv)  // these take a float2 as input
+GetBlur2(uv)  // & return a float3 color value
 GetBlur3(uv)
 ```
 
@@ -1008,7 +1006,7 @@ You could add this to your sample from the Main texture to produce a softer-look
 ```
 float3 crisp = tex2D(sampler_main, uv).xyz;
 float3 blurry = GetBlur1(uv);
-ret = abs( crisp - blurry )*4;
+ret = abs(crisp - blurry) * 4;
 ```
 
 The "skin dots" effect in some of the presets (it makes spots and stripes like you might see on fish or leopards, in nature) is based on a very mild edge-detect in the \*warp\* shader, and uses it to enforce a certain amount of variance in the color values. It also serves to break up large areas of solid white pixels.
@@ -1018,12 +1016,12 @@ Note that you can do some cool glow effects by raising the "min" values above 0.
 However, if you do set a min and then subtract it off, you can also get some great glow effects, where only really bright pixels contribute to the "glow". If you set the min to 0.7, for example, and then sample like this:
 
 ```
-ret += (GetBlur1(uv) - blur1_min)*2;
+ret += (GetBlur1(uv) - blur1_min) * 2;
 ```
 
-It will subtract off the 0.7 minimum threshold, but because of the clipping, you will basically just see the bright pixels "glowing". The \*2 is just for a little extra glow.
+It will subtract off the 0.7 minimum threshold, but because of the clipping, you will basically just see the bright pixels "glowing". The `* 2` is just for a little extra glow.
 
-##### NOISE
+##### Noise
 
 There are also "noise" (random value) textures built in to MilkDrop. They are generated when MilkDrop starts, but only so the large amount of (random) data wouldn't bloat the size of the MilkDrop download. They vary in the quality (smoothness) of the noise, as well as how often the pattern repeats itself. Always use the smallest possible noise texture (\_lite or \_lq versions) when possible.
 
@@ -1040,7 +1038,7 @@ noisevol_lq    3D    32x32x32  low
 noisevol_hq    3D    8x8x8     high
 ```
 
-Notice that four of them are two-dimensional (use tex2D(float2 uv) to sample them), and two of them are three-dimensional (use tex3D(float3 uvw) to sample them).
+Notice that four of them are two-dimensional (use `tex2D(float2 uv)` to sample them), and two of them are three-dimensional (use `tex3D(float3 uvw)` to sample them).
 
 They come in at various sizes. You should always use the smallest one necessary, to be video memory cache-friendly!
 
@@ -1048,13 +1046,12 @@ The \_lq, \_mq, and \_hq suffixes denote low, medium, or high quality. The \_lq 
 
 The higher-quality textures aren't any slower to use, as long as you're sampling them at the right frequency. If you sample any of these at too high a frequency (i.e. tile them like crazy / multiply the UV's by a large number) your video memory texture cache will bring your GPU to a grinding halt. Don't do it!
 
-If using Noise textures with the default sampler settings (filtering and wrap), you don't need to declare them above the shader_body; they are always available. However, if you want to sample them with special options (clamping or point sampling), then you do have to.
-(ex: "sampler sampler_fc_noise_lq", or "sampler_pw_noise_lq").
+If using Noise textures with the default sampler settings (filtering and wrap), you don't need to declare them above the shader_body; they are always available. However, if you want to sample them with special options (clamping or point sampling), then you do have to (e.g., "sampler sampler_fc_noise_lq", or "sampler_pw_noise_lq").
 
 To sample a color value from a noise texture, add code like this:
 
 ```
-float4 noiseVal = tex2D(sampler_noise_lq, uv_orig );
+float4 noiseVal = tex2D(sampler_noise_lq, uv_orig);
 ```
 
 This returns a float4 of values in the \[0..1\] range. However, the noise image will be stretched up so the 64x64 pixels cover the screen. What we'd really like is to tile it so the noise values map 1:1 to pixels on the screen.
@@ -1062,19 +1059,19 @@ This returns a float4 of values in the \[0..1\] range. However, the noise image 
 To do this, we need to invoke another handy feature: you can fetch the size of any texture in MilkDrop. Just declare a float4 (still outside the shader body) with the name of the texture, preceded by "texsize\_" - like this:
 
 ```
-float4  texsize_noise_lq;  // .xy = (w,h); .zw = (1/(float)w, 1/(float)h)
+float4 texsize_noise_lq;  // .xy = (w,h); .zw = (1 / (float)w, 1 / (float)h)
 ```
 
 Also, recall that the size of the Main canvas is universally available to all shaders, and looks like this: (this is auto-declared for you, by the way)
 
 ```
-float4 texsize       // .xy = (w,h); .zw = (1/(float)w, 1/(float)h)
+float4 texsize;  // .xy = (w,h); .zw = (1 / (float)w, 1 / (float)h)
 ```
 
 So, if we change our sampling code to look like this:
 
 ```
-float4 noiseVal = tex2D(sampler_noise_lq, uv_orig*texsize.xy*texsize_noise_lq.zw );
+float4 noiseVal = tex2D(sampler_noise_lq, uv_orig * texsize.xy * texsize_noise_lq.zw);
 ```
 
 It's going to do exactly that. This is a very common and useful technique. uv_orig gives you the original (unwarped) UV coordinates \[0..1\]. If we then multiply by texsize.xy, we get the pixel number we are on. For example, if the screen was 1280 x 1024 pixels, we'd get float2 in the range \[0..1279, 0..1023\]. If we then multiply by texsize_noise_lq.zw, we're dividing by the size of the noise texture, in pixels (this one is 256x256). So, we'd end up with UV coords roughly in the range \[0..5, 0..4\] - our image has been perfect tiled onto the screen, with the pixels displaying 1:1.
@@ -1089,27 +1086,21 @@ float4 noiseVal = tex2D(sampler_noise_lq, noise_uv);
 To add random dithering (which, statistically, is the same as error-diffusion dithering), try this:
 
 ```
-float2 uv_noise = uv_orig*texsize.xy*texsize_noise_lq.zw + rand_frame.xy;
+float2 uv_noise = uv_orig * texsize.xy * texsize_noise_lq.zw + rand_frame.xy;
 half4 noiseVal = tex2D(sampler_noise_lq, uv_noise);
 ret = tex2D(sampler_main, uv);
-ret += (noiseVal.xyz*2-1) * 0.01;
+ret += (noiseVal.xyz * 2 - 1) * 0.01;
 ```
 
-This will add a good deal of noise into the image each frame. Adding 'rand_frame.xy' to the UV coordinate serves to randomly place the noise texture each frame, preventing the noise imprint from being exactly the same each frame, which would cause artifact buildup.
+This will add a good deal of noise into the image each frame. Adding `rand_frame.xy` to the UV coordinate serves to randomly place the noise texture each frame, preventing the noise imprint from being exactly the same each frame, which would cause artifact buildup.
 
 Important: Note that the medium- and high-quality textures should never be used for 1:1 mapping! - it is a huge waste. You will only benefit from their higher quality if you are \*zoomed in\* on these textures, seeing them magnified, sampling them at a low frequency. If they are minified (sampled at a high frequency / zoomed out of) or even displayed at 1:1, you will thrash your video memory cache and the preset will run very slow.
 
-#### READING TEXTURES FROM DISK
+#### Reading Textures from Disk
 
 Declaring and sampling from your own textures is easy. First, create your texture. If you plan on sharing your presets with other people, please make your texture SMALL (256x256 or less) and save it as a JPG file at 95% quality. The file size should be between 10k and 50k (kilobytes). Of course, the textures could be huge, crisp photos if you want - they will just be heavy (to send to other people) and will cause a little delay when you switch to a preset that uses them (and loads the texture).
 
-Save the texture to the folder:
-
-```
-c:\program files\winamp\plugins\milkdrop2\textures
-```
-
-or wherever you installed Winamp and MilkDrop to. Let's imagine you called your texture billy.jpg.
+Save the texture to the folder `<foobar2000 profile directory>\milkdrop2\textures`. Let's imagine you called your texture `billy.jpg`.
 
 Then, in any shader, above the shader_body section, declare a sampler for the texture:
 
@@ -1117,18 +1108,15 @@ Then, in any shader, above the shader_body section, declare a sampler for the te
 sampler sampler_billy;
 ```
 
-That's all you have to do. It will find the file (billy.jpg) and load it. Note that the sampler name DOES have to start with "sampler\_", and if you want, you could prefix it with "sampler_pc\_" or "sampler_fw\_" (or whatever) to turn on texture clamp and/or point sampling.
+That's all you have to do. It will find the file (`billy.jpg`) and load it. Note that the sampler name DOES have to start with "sampler\_", and if you want, you could prefix it with "sampler_pc\_" or "sampler_fw\_" (or whatever) to turn on texture clamp and/or point sampling.
 
-Texture formats supported include: \[in order of priority\]
-
-```
-jpg   (great compression)
-dds   (a microsoft/directx format - very flexible - can even do 3D)
-png   (portable network graphics; can give you compress w/an alpha channel)
-tga   (truevision Targa - 1, 3, or 4 channels)
-bmp   (puke)
-dib   (puke)
-```
+Texture formats supported include: \[in order of priority\]  
+`jpg` (great compression)  
+`dds` (a microsoft/directx format - very flexible - can even do 3D)  
+`png` (portable network graphics; can give you compress w/an alpha channel)  
+`tga` (truevision Targa - 1, 3, or 4 channels)  
+`bmp` (puke)  
+`dib` (puke)
 
 Now that you've declared the texture, you can sample it like this, from within the shader_body section:
 
@@ -1214,9 +1202,9 @@ Then every time the preset loads (or the shader is recompiled), it's going to pi
 
 One last thing, a tip: if you are working in windowed mode (or multimon) and added textures to the directory and haven't yet exited the plugin, to force the list of textures to update itself, edit one of the shaders (any shader) and then hit CTRL+ENTER (accept). That will trigger it to rescan the directory (but only if it needs to, because your shaders ask for random textures).
 
-#### MISC. COOL SHADER TRICKS
+#### Cool Shader Tricks
 
-##### AUTO CENTER DARKENING
+##### Auto Center Darkening
 
 MilkDrop 1 had a cool feature, "center darken", that would quickly dampen bright pixels placed at the center of the screen, because in "zoomy"
 (forward motion) presets, the screen would quickly become all white if you didn't. As presets get more sophisticated, though, where the "center" of the zooming motion is can be very hard to pinpoint.
@@ -1228,45 +1216,42 @@ You can actually find it algorithmically. Wherever on the screen you have warped
 ret *= 0.97 + 0.03*saturate( length(uv - uv_orig)*200 );
 ```
 
-##### RANDOM DIFFUSION DITHER
+##### Random Diffusion Dither
 
 See above, in the "noise" section.
 
-##### SOFT MAX
+##### Soft Max
 
-The max(a,b) function returns the max. value for each channel of the two inputs, however, this can have a discontinuous look sometimes, as it switches from a to b or back suddenly. If you want a not-so-accurate, but smoother, max function, try this:
+The `max(a,b)` function returns the maximum value for each channel of the two inputs, however, this can have a discontinuous look sometimes, as it switches from `a` to `b` or back suddenly. If you want a not-so-accurate, but smoother, max function, try this:
 
 ```
-a + b - a*b
+a + b - a * b
 ```
 
 Note that the inputs must be in the \[0..1\] range.
 
-#### QUALITY ASSURANCE FOR SHADERS
+#### Quality Assurance for Shaders
 
-\*Please\* adhere to these guidelines when writing shaders...
+_Please_ adhere to these guidelines when writing shaders...
 
-1. use small (256x256 or less) textures; save as jpg 95%-so your presets are small to download, and so they load w/o a pause.
+1. Use small (256x256 or less) textures; save as `jpg` 95%—so your presets are small to download, and so they load without a pause.
 
-2. make sure your shaders are zippy.
+2. Make sure your shaders are zippy.
 
-   - avoid 'if' statements.
-   - avoid "massive zoom-outs" of any texture. Sampling textures at too high a frequency thrashes your texture cache and will drop your framerate like mad. Sample things near 1:1, or feel free to zoom in close on them, but avoid extreme zoom-outs.
-   - avoid sin() and cos() functions if you can. If their inputs don't vary from pixel to pixel, calculate the sin/cos values in the per-frame equations, then store them in q1-q32, and read them into your shader from there.
-   - any calculation that results in the same value for all pixels on the screen should be offloaded into MilkDrop's per-frame equations, then passed to the shader via the q1-q32 variables.  
+   - Avoid `if` statements.
+   - Avoid "massive zoom-outs" of any texture. Sampling textures at too high a frequency thrashes your texture cache and will drop your framerate like mad. Sample things near 1:1, or feel free to zoom in close on them, but avoid extreme zoom-outs.
+   - Avoid `sin()` and `cos()` functions if you can. If their inputs don't vary from pixel to pixel, calculate the sin/cos values in the per-frame equations, then store them in q1-q32, and read them into your shader from there.
+   - Any calculation that results in the same value for all pixels on the screen should be offloaded into MilkDrop's per-frame equations, then passed to the shader via the q1-q32 variables.  
      These variables are directly accessible from all shaders (q1, q2, etc.) and can also be read in as float4's for convenience (q1-q4 make up a float4 called \_qa; q5-q8 come together in \_qb; etc.).
-   - also avoid doing motion/warping calculations in the warp shader, that you could do in the per-vertex equations. Those run on the CPU, which is a huge resource that is almost never completely used; the GPU, although processing 1,000 times as much math because it works per-pixel instead of per-vertex, can use as much of a break as it can get. Any low-frequency effects (values that vary slowly over the screen) should go in the per-vertex equations, and only the high-frequency component of the motion or warping should come from the pixel shader.
-   - keep in mind that the DirectX shader compiler is superb at optimizing; anything that can be thrown out, will be. Things like
+   - Also avoid doing motion/warping calculations in the warp shader, that you could do in the per-vertex equations. Those run on the CPU, which is a huge resource that is almost never completely used; the GPU, although processing 1,000 times as much math because it works per-pixel instead of per-vertex, can use as much of a break as it can get. Any low-frequency effects (values that vary slowly over the screen) should go in the per-vertex equations, and only the high-frequency component of the motion or warping should come from the pixel shader.
+   - You can use the 'half' type wherever you don't need full 'float' precision. Generally use 'float' for UVs and time values, and 'half' for almost everything else. However, don't stress about it too much, because most GPUs run everything at full-precision & full-speed nowadays - and for the older GPUs that don't, the driver is probably very smart (if it's an Nvidia or ATI card) about auto-substituting halfs for floats wherever possible.
+   - Keep in mind that the DirectX shader compiler is superb at optimizing; anything that can be thrown out, will be. For example, if you sample a texture and then the sample doesn't end up making it into the final output color value, the texture will never even get bound (or loaded from disk), let alone sampled. Things like what follows will completely disappear:
 
-```
-ret *= 1.0;
-ret += 0;
-ret += tex2D(mytex, uv).xyz * 0;
-```
-
-will completely disappear. If you sample a texture and then the sample doesn't end up making it into the final output color value, the texture will never even get bound (or loaded from disk), let alone sampled. And so on.
-
-- you can use the 'half' type wherever you don't need full 'float' precision. Generally use 'float' for UVs and time values, and 'half' for almost everything else. However, don't stress about it too much, because most GPUs run everything at full-precision & full-speed nowadays - and for the older GPUs that don't, the driver is probably very smart (if it's an Nvidia or ATI card) about auto-substituting halfs for floats wherever possible.
+   ```
+   ret *= 1.0;
+   ret += 0;
+   ret += tex2D(mytex, uv).xyz * 0;
+   ```
 
 3. Before sharing your presets, please make sure they look good in a SQUARE or WIDESCREEN window. If they don't, scan these guidelines and you will probably be able to easily fix it.  
    The overall design goal in MilkDrop, concerning aspect ratio, is to fit the preset to the long axis of the window, and to crop the rest, but to do all of this without any stretching or zooming (so all internal canvas pixels map 1:1 to screen pixels).
@@ -1279,12 +1264,12 @@ will completely disappear. If you sample a texture and then the sample doesn't e
      - any time you perturb the UV coordinates in the warp shader, prior to sampling the Main texture, you should multiply the "delta" you are applying by aspect.xy. Otherwise, in a widescreen window, the "delta" will actually be dramatically squished, or in a tall window, the change would be elongated very vertically.
      - the 'ang' value is aspect-aware, in the per-vertex equations, as well as in the warp and composite shaders. However, if you generate your own high-quality "ang" value using atan2(), beware - you really should multiply the UV's by aspect.xy beforehand, like this:
 
-```
-float2 uv2 = (uv-0.5)*aspect.xy;
-float ang = atan2(uv2.y,uv2.x);
-```
+     ```
+     float2 uv2 = (uv-0.5)*aspect.xy;
+     float ang = atan2(uv2.y,uv2.x);
+     ```
 
-### 3g. QUALITY ASSURANCE
+### 3g. Quality Assurance
 
 When designing presets, please adhere to the pixel shader 'quality assurance' guidelines in the above section, as they are very important. But, in order to make sure the presets you create work well on other systems, please also keep in mind:
 
@@ -1300,7 +1285,7 @@ When designing presets, please adhere to the pixel shader 'quality assurance' gu
 
 6. if writing shaders, please also see the 'Quality Assurance for Shaders' section above.
 
-### 3h. DEBUGGING
+### 3h. Debugging
 
 One feature that preset authors should definitely be aware of is the variable monitoring feature, which lets you monitor (watch) the value of any per-frame variable you like. First, hit the 'N' key to show the monitor value, which will probably display zero. Then all you have to do is add a line like this to the per-frame equations:
 
@@ -1312,7 +1297,7 @@ where 'x' is the variable or expression you want to monitor. Once you hit CTRL+E
 
 Once again, note that it only works for \*per-frame\* equations, and NOT for per-vertex equations.
 
-### 3i. FUNCTION REFERENCE
+### 3i. Function Reference
 
 Following is a list of the functions supported by the expression evaluator (for preset init, per-frame, and per-vertex equations; NOT for pixel shaders).
 The list was blatently ripped from the help box of Justin Frankels' AVS plug-in, since MilkDrop uses the expression evaluator that he wrote.
@@ -1387,16 +1372,14 @@ invsqrt(x) -- returns a fast inverse square root (1/sqrt(x)) approximation of th
 Deprecated:
 
 ```
-int(var) : returns the integer value of 'var' (rounds toward zero)
-sigmoid(var,var2) : returns sigmoid function value of x=var (var2=constraint)
-bor(var,var2) : boolean or, returns 1 if var or var2 is != 0
-bnot(var) : boolean not, returns 1 if var == 0 or 0 if var != 0
-if(cond,vartrue,varfalse) : if condition is nonzero, returns valtrue, otherwise returns valfalse
-equal(var,var2) : returns 1 if var = var2, else 0
-above(var,var2) : returns 1 if var > var2, else 0
-below(var,var2) : returns 1 if var < var2, else 0
-
-1: 'below' undefined: '1*(0.99*1-rad)*sin(0.733*time)* below(sin(time),0);sy = sy + 0.01*(0.99*1-rad)*cos(0.953*tim'
+int(var) -- returns the integer value of 'var' (rounds toward zero)
+sigmoid(var,var2) -- returns sigmoid function value of x=var (var2=constraint)
+bor(var,var2) -- boolean or, returns 1 if var or var2 is != 0
+bnot(var) -- boolean not, returns 1 if var == 0 or 0 if var != 0
+if(cond,vartrue,varfalse) -- if condition is nonzero, returns valtrue, otherwise returns valfalse
+equal(var,var2) -- returns 1 if var = var2, else 0
+above(var,var2) -- returns 1 if var > var2, else 0
+below(var,var2) -- returns 1 if var < var2, else 0
 ```
 
 [return to top](#wiki-wrapper)  
