@@ -321,7 +321,7 @@ You might be wondering how on earth all these formulas could be computed for eve
 Declaring and using your own variables is easy - in some bit of code (init equations, per-frame equations, etc.) you just write something like the following:
 
 ```
-    billy = 5.3;
+billy = 5.3;
 ```
 
 This creates a variable called 'billy' and sets its value to 5.3. You can then freely read and/or modify the value of 'billy' within that section of code.
@@ -361,7 +361,7 @@ See the flow chart below for a brief, and complete, glance at how the values of 
 
 Let's walk through the flow of the chart.
 
-If you write to the values of q1..q32 from the "preset init code", the values you write will become the new 'base values' to which q1..q32 are initialized at the start of each frame, for the per-frame code. So when you access (read) q1-q32 in the per-frame code, you'll get the values that were \*initially\* set - over and over, every frame. You can then modify them (or not) in the per-frame code, and the (possibly modified values) will then be readable by the per-vertex code - as well as by all pixel shader code, and others. However, any modified values will not persist to the next frame; they will be reset again, at the start of the next frame, to the values they had at the end of the preset init code.
+If you write to the values of q1..q32 from the "preset init code", the values you write will become the new 'base values' to which q1..q32 are initialized at the start of each frame, for the per-frame code. So when you access (read) q1-q32 in the per-frame code, you'll get the values that were _initially_ set - over and over, every frame. You can then modify them (or not) in the per-frame code, and the (possibly modified values) will then be readable by the per-vertex code - as well as by all pixel shader code, and others. However, any modified values will not persist to the next frame; they will be reset again, at the start of the next frame, to the values they had at the end of the preset init code.
 
 In the **per-vertex code**, the q1-q32 values start (for the first vertex in any frame) as the values they had at the end of the per-frame code. If you modify q1-q32 in the per-vertex code, those modified values will carry over from vertex to vertex. (This isn't a very desireable effect; you should avoid writing to the Q variables from the per-vertex equations.) Next frame, they will be reset to whatever value they had at the end of the \[next frame's execution of the\] per-frame code. (It's all in the diagram... look at that, and you'll just get it.)
 
