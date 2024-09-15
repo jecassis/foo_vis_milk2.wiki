@@ -1,6 +1,4 @@
----
-This guide gives the bare technical specifications for writing your own presets. Other guides that complement it are very highly recommended to anyone who wishes to learn more about creating their own presets.
----
+_This guide gives the bare technical specifications for writing your own presets. Other guides that complement it are very highly recommended to anyone who wishes to learn more about creating their own presets._
 
 ## Section Listing
 
