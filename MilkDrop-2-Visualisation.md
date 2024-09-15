@@ -250,13 +250,13 @@ If a preset seems "lost" because its rating is 0 and it won't ever come back, yo
 
 ### 4.e. Custom Messages
 
-#### ABOUT CUSTOM MESSAGES
+#### About Custom Messages
 
 The "Custom Message" feature of MilkDrop allows you to display short text messages on the screen while MilkDrop is running. They are highly configurable; you can set all of the following parameters: the font, the size, the positioning, color, bold state, italic state, and so on; and you can even have it randomize some of these properties.
 
-#### CREATING THE MESSAGES
+#### Creating the Messages
 
-You can save up to 100 messages in the file `milk2_msg.ini` under the `profile\milkdrop2\` directory inside the foobar2000 installation location. To open this file, go to the Milkdrop Preferences Page screen (`CTRL + P`) and click the _Edit Custom Messages_ button. Or, you can just edit it manually; it's plain text.
+You can save up to 100 messages in the file `milk2_msg.ini` under the `<profile>\milkdrop2\` directory. To open this file, go to the Milkdrop Preferences Page screen (`CTRL + P`) and click the _Edit Custom Messages_ button. Or, you can just edit it manually; it's plain text.
 
 The first thing you see when you open the file is a bunch of lines that start with two forward slashes (`//`). These are comment lines, and they explain the syntax for adding a font or a message to the file. This is your main reference for finding out what all the parameters do for the fonts and messages; it is recommended that you leave this information in the file, although it can be removed (or modified) and the messages will still work.
 
@@ -268,7 +268,7 @@ You can also randomize some of these values: `randx` and `randy` will randomly p
 
 Finally, you can override any of the default properties for the font that this message uses: `face`, `bold`, `ital`, `r`, `g`, `b`.
 
-#### INVOCATION AND USAGE
+#### Invocation and Usage
 
 There are two ways to invoke custom messages: one automatic, the other manual.
 
@@ -283,9 +283,9 @@ Note that if you change the `milk2_msg.ini` file while MilkDrop is running, you 
 
 ### 4.f. Sprites
 
-#### ABOUT SPRITES
+#### About Sprites
 
-The "Sprite" feature of MilkDrop allows you to display any image of your choice in the foreground (on top of MilkDrop) while it runs. The sprites can fade in and out, move around, respond to the music, and so on. You define them in the file `milk2_img.ini` under the `profile\milkdrop2\` directory inside the foobar2000 installation location—much like you define custom messages—each having an identifying code number from 00 through 99 (used to invoke them). However, the way the individual sprites are defined is different; _you write code for them_, instead of just setting parameter values. This is a little bit tougher to do (it's very much like preset authoring), but adds a great deal of flexibility to what you can do with the sprites.
+The "Sprite" feature of MilkDrop allows you to display any image of your choice in the foreground (on top of MilkDrop) while it runs. The sprites can fade in and out, move around, respond to the music, and so on. You define them in the file `milk2_img.ini` under the `<profile>\milkdrop2\` directory—much like you define custom messages—each having an identifying code number from 00 through 99 (used to invoke them). However, the way the individual sprites are defined is different; _you write code for them_, instead of just setting parameter values. This is a little bit tougher to do (it's very much like preset authoring), but adds a great deal of flexibility to what you can do with the sprites.
 
 For *album art*, specifically, define a `img100` entry. Here is an example for a spinning animation:
 
@@ -300,7 +300,7 @@ code_5=new_alpha = .4 * min(0.9, max(0.2, 2 * max(treb - .05, treb_att) -1.1));
 code_6=a = a * 0.03 + 0.10 * new_alpha;
 ```
 
-#### CREATING THE SPRITES
+#### Creating the Sprites
 
 You can define up to 100 sprites in `milk2_img.ini`. To open this file, go to the Milkdrop Preferences Page screen (`CTRL+P`) and click the _Edit Sprites_ button. Or, you can just edit it manually; it's plain text.
 
@@ -339,54 +339,54 @@ If the solutions below don't work for you, please visit the forums at [Hydrogen 
 Almost all display problems are caused by buggy video drivers!  
 A "driver" is a piece of software that translates graphics-related commands from programs, like MilkDrop, into the native language of your specific graphics hardware. Use only Microsoft-certified WHQL drivers for your video card.
 
-### ENTRY 1
+### Entry 1
 
-#### SYMPTOM
+#### Symptom
 
 - Any error message saying "Failed to create ..." or "Not enough memory...", or only a portion of the screen displays correctly; the rest is either filled with garbage or badly flickering.
 
-#### CAUSE
+#### Cause
 
 1. Your video card might not have enough memory to run MilkDrop at the resolution (screen width and height) you've picked.
 2. Your drivers might be out of date.
 3. You might need to reinstall DirectX (very, very rare).
 4. Your graphics card might be too crappy to _actually_ run pixel shaders well.
 
-#### SOLUTION
+#### Solution
 
 1. To battle video memory problems:  
 You can try locking the texture size (or "canvas size") to 256x256 pixels, just to see if that fixes the problem. If it does, try to close other graphics-hungry applications.
 <!--
 2. Go to the MilkDrop Preferences Page (`CTRL + P`) and in the _Pixel Shaders_ box, select "None". Now, does MilkDrop run OK? If so, your video card probably just can't reliably run pixel shaders, due to either inferior hardware, or it could be the driver. You can always try setting _Pixel Shaders_ back to "Auto" and then installing a newer WHQL video driver. -->
 
-### ENTRY 2
+### Entry 2
 
-#### SYMPTOM
+#### Symptom
 
 - When I go to the Load Preset menu (`L`) in MilkDrop, some of the presets on disk are missing.
-- I put new presets in `<foobar2000 install folder>\profile\milkdrop2\presets` directory, but I can't access them from within MilkDrop.
+- I put new presets in `<foobar2000 profile folder>\milkdrop2\presets` directory, but I can't access them from within MilkDrop.
 
-#### CAUSE
+#### Cause
 
 You probably have an older video card that can't handle the pixel shaders needed to run some of the presets. MilkDrop automatically hides any presets from you that you can't run.
 
-#### SOLUTION
+#### Solution
 
 - This should be incredibly rare in *foo_vis_milk2* because all presets specifying Shader Model 2.0 can be compiled into Shader Model 4.0 which is a requirement to support DirectX 11.
 <!-- - You could try forcing MilkDrop to try to run these presets. Sometimes MilkDrop just hides them from you because it predicts they will run horribly slow on your graphics card; in case it is wrong about that, try this. Go into the MilkDrop preferences page (`CTRL + P`). Under the _Pixel Shaders_ option, change it from "Auto" to "Shader Model 2" or "Shader Model 3". Then try to run MilkDrop and see if the presets appear. If they do, you're in luck; if they don't, your GPU really doesn't support those shader models. -->
 - You could buy a new graphics card—one that meets the minimum recommendation for MilkDrop 2—actually you will have worse problems than MilkDrop if you get here.
 
-### ENTRY 3
+### Entry 3
 
-#### SYMPTOM
+#### Symptom
 
 MilkDrop always looks the same—it's always showing the same preset, and it never changes to a new preset unless I tell it to.
 
-#### CAUSE
+#### Cause
 
 Scroll Lock is on.
 
-#### SOLUTION
+#### Solution
 
 The Scroll Lock key is how you tell MilkDrop to lock the current preset—i.e., don't randomly transition to a new preset unless you do it. The state of the Scroll Lock key is remembered when you start or stop MilkDrop, too, so be careful of that. If you are experiencing this problem, you can fix it in any of the following three ways:
 
@@ -394,32 +394,32 @@ The Scroll Lock key is how you tell MilkDrop to lock the current preset—i.e., 
 2. Load up the MilkDrop Preferences Page (`CTRL + P`) and uncheck the "_Start MilkDrop with preset lock [Scroll Lock key] on_" box.
 3. Right click on the visualization window and click on the _Lock Preset_ option IF it has a tick mark next to it.
 
-### ENTRY 4
+### Entry 4
 
-#### SYMPTOM
+#### Symptom
 
 I was browsing for presets from within MilkDrop (`L`) key and got lost. How do I get back to my presets?
 
-#### SOLUTION:
+#### Solution:
 
 Two ways to fix this:
 
-1. To fix it manually (and preserve all your settings), run MilkDrop, hit `F8`, and paste in [the equivalent of] this path: `<foobar2000 install folder>\profile\milkdrop2\presets`.
+1. To fix it manually (and preserve all your settings), run MilkDrop, hit `F8`, and paste in [the equivalent of] this path: `<foobar2000 profile folder>\milkdrop2\presets`.
 2. Another way is to just reset MilkDrop to its defaults—load up the MilkDrop Preferences Page (`CTRL + P`), then click the "Reset page" button. The next time you launch MilkDrop, it will start you in the default preset directory.
-3. Load the Advanced Preferences Page (`CTRL + P`) in foobar2000, update the path under _Display > Visualisations > MilkDrop > Preset directory_. The next time you launch MilkDrop, it will start you in the default preset directory.
-4. Another way to fix it is to hit `L`, and browse to the root folder (repeatedly select ".."), then navigate every level into `<foobar2000 install folder>\profile\milkdrop2\presets`.
+3. Load the Advanced Preferences Page (`CTRL + P`) in foobar2000, update the path under **Display > Visualisations > MilkDrop > Preset** directory. The next time you launch MilkDrop, it will start you in the default preset directory.
+4. Another way to fix it is to hit `L`, and browse to the root folder (repeatedly select ".."), then navigate every level into `<foobar2000 profile folder>\milkdrop2\presets`.
 
-### ENTRY 5
+### Entry 5
 
-#### SYMPTOM
+#### Symptom
 
 - Things flicker through (such as taskbar clock, web page animations, etc...) when I'm running MilkDrop in fullscreen mode.
 
-#### CAUSE
+#### Cause
 
 You're probably running MilkDrop fullscreen and Windows isn't properly handling MilkDrop's request for topmost access to the screen, and is still letting other applications paint (draw) themselves.
 
-#### SOLUTION
+#### Solution
 
 Not much to do since foobar2000 does not use "fullscreen exclusive" (FSE) mode when fullscreen.
 
@@ -524,18 +524,16 @@ Preferences derived from other settings or hidden altogether:
 - `//bTexSizeWasAutoExact` (false)
 - `//nTexSizeY` (-1) // -1 means "auto"
 - `//nGridY` (36) //24
-- `nBackBufferFormat` (DXGI_FORMAT_B8G8R8A8_UNORM)
-- `nDepthBufferFormat` (DXGI_FORMAT_D24_UNORM_S8_UINT)
+- `nBackBufferFormat` (`DXGI_FORMAT_B8G8R8A8_UNORM`)
+- `nDepthBufferFormat` (`DXGI_FORMAT_D24_UNORM_S8_UINT`)
 - `nBackBufferCount` (2)
-- `nMinFeatureLevel` (D3D_FEATURE_LEVEL_9_1)
+- `nMinFeatureLevel` (`D3D_FEATURE_LEVEL_9_1`)
 - `bEnableHDR` (false)
 - `szPluginsDirPath`
-- `szConfigIniFile` profile/milkdrop2/milk2.ini
-- `szMilkdrop2Path` profile/milkdrop2
-- `szMsgIniFile` profile/milkdrop2/milk2_msg.ini
-- `szImgIniFile` profile/milkdrop2/milk2_img.ini
-
-```
+- `szConfigIniFile` `profile\milkdrop2/milk2.ini`
+- `szMilkdrop2Path` `<profile>\milkdrop2`
+- `szMsgIniFile` `<profile>\milkdrop2/milk2_msg.ini`
+- `szImgIniFile` `<profile>\milkdrop2/milk2_img.ini`
 - `//nFpsLimit` (-1)
 - `//bShowSongInfo`
 - `//bShowMenuToolTips`
@@ -547,7 +545,6 @@ Preferences derived from other settings or hidden altogether:
 - `//bWarningsDisabled` (false)
 - `//bAnisotropicFiltering` (true)
 - `bPresetLockedByCode` (false)
-```
 
 ## 8. Using Line-In
 
@@ -558,7 +555,7 @@ Connect the audio source (a stereo, a live feed, whatever) into the line-in (or 
 2. Select Sound Input Channel and Adjust Volume  
 In Windows, right click the speaker icon in the System Tray (where the clock is). Select "Volume mixer". Use the "Input device" dropdown to select the input device, possibly Line-In or Microphone) input channel. Ensure that the volume slider is close to, or at, the maximum.
 3. Tell foobar2000 to Use Line-In  
-Open foobar2000, and hit `CTRL + U` (the "_File > Add location..._" hotkey). Now type in "record://" as the location you want to open and press "OK". Press _Play_ and the little built-in oscilloscope (or spectrum analyzer) in foobar2000 should be showing your signal.
+Open foobar2000, and hit `CTRL + U` (the **File > Add location...** hotkey). Now type in "record://" as the location you want to open and press "OK". Press _Play_ and the little built-in oscilloscope (or spectrum analyzer) in foobar2000 should be showing your signal.
 4. Run MilkDrop  
 Run MilkDrop as usual. If the waves are too small or large, either adjust the volume in foobar2000, the Windows Volume Control, or adjust the sound level at the source.
 
@@ -581,6 +578,7 @@ Thank you to everyone who has contributed.
 ## 10. Version History
 
 **_foo_vis_milk2_**  
+[0.1.0-beta](https://github.com/jecassis/foo_vis_milk2/releases/tag/v0.1.0-beta) - 2024-09-14  
 [0.0.299-alpha](https://github.com/jecassis/foo_vis_milk2/releases/tag/v0.0.299-alpha) - 2024-09-08  
 0.0.260-alpha - 2024-08-18  
 0.0.250-alpha - 2024-08-16  
