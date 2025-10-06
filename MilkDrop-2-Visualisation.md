@@ -15,7 +15,7 @@ The **Milkdrop 2** dynamically-linked library (DLL) [called *vis_milk2.dll*] req
 - [*foo_vis_milk2* Download Page](https://www.foobar2000.org/components/view/foo_vis_milk2)
 - [foobar2000 Download Page](https://www.foobar2000.org/download)
 - [*foo_vis_milk2* Documentation Wiki](https://github.com/jecassis/foo_vis_milk2/wiki)
-- [*foo_vis_milk2* Discussion Thread](https://hydrogenaud.io/index.php/topic,125418.0.html)
+- [*foo_vis_milk2* Discussion Thread](https://hydrogenaudio.org/index.php/topic,125418.0.html)
 - [*foo_vis_milk2* Source Code](https://github.com/jecassis/foo_vis_milk2)
 - [Official Milkdrop Homepage](https://www.geisswerks.com/milkdrop/)
 - [MilkDrop Online Forums](https://forums.winamp.com/forum/visualizations/milkdrop?forumid=81)
@@ -548,7 +548,7 @@ Preferences derived from other settings or hidden altogether:
 
 ## 8. Using Line-In
 
-If you want to use your sound card's Line-In or CD Audio inputs for sound data (instead of pre-recorded files), you need to leverage a different foobar2000's functionality to do so. One component with such capability is [_foo_record_](https://foobar.hyv.fi/?view=foo_record). Do the following:
+If you want to use your sound card's Line-In or CD Audio inputs for sound data (instead of pre-recorded files), you need to leverage a different foobar2000's functionality to do so. One component with such capability is [_foo_record_](https://www.foobar2000.org/components/view/foo_record). Do the following:
 
 1. Connect Wires  
 Connect the audio source (a stereo, a live feed, whatever) into the line-in (or microphone) 1/8" jack on your sound card. You might want to test and verify that your cable is good before doing this.
@@ -577,7 +577,20 @@ Thank you to everyone who has contributed.
 
 ## 10. Version History
 
+
 **_foo_vis_milk2_**  
+[0.6.0](https://www.foobar2000.org/components/view/foo_vis_milk2/release/0.6.0) - 2025-10-03  
+[0.5.2](https://www.foobar2000.org/components/view/foo_vis_milk2/release/0.5.2) - 2025-09-13  
+[0.5.1](https://www.foobar2000.org/components/view/foo_vis_milk2/release/0.5.1) - 2025-09-12  
+[0.5.0](https://www.foobar2000.org/components/view/foo_vis_milk2/release/0.5.0) - 2025-09-05  
+[0.4.0](https://www.foobar2000.org/components/view/foo_vis_milk2/release/0.4.0) - 2025-08-03  
+[0.3.3](https://www.foobar2000.org/components/view/foo_vis_milk2/release/0.3.3) - 2025-04-05  
+[0.3.2](https://www.foobar2000.org/components/view/foo_vis_milk2/release/0.3.2) - 2025-03-08  
+[0.3.1](https://www.foobar2000.org/components/view/foo_vis_milk2/release/0.3.1) - 2025-02-11  
+[0.3.0](https://www.foobar2000.org/components/view/foo_vis_milk2/release/0.3.0) - 2025-02-06  
+[0.2.0](https://github.com/jecassis/foo_vis_milk2/releases/tag/v0.2.0.0) - 2024-11-16  
+[0.1.9-beta](https://github.com/jecassis/foo_vis_milk2/releases/tag/v0.1.9-beta) - 2024-09-24  
+[0.1.8-beta](https://github.com/jecassis/foo_vis_milk2/releases/tag/v0.1.8-beta) - 2024-09-22  
 [0.1.0-beta](https://github.com/jecassis/foo_vis_milk2/releases/tag/v0.1.0-beta) - 2024-09-14  
 [0.0.299-alpha](https://github.com/jecassis/foo_vis_milk2/releases/tag/v0.0.299-alpha) - 2024-09-08  
 0.0.260-alpha - 2024-08-18  
